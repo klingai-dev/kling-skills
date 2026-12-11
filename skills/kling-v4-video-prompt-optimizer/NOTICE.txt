@@ -1,0 +1,9 @@
+可灵 4.0 视频提示词优化 (kling-v4-video-prompt-optimizer)
+
+This package includes code adapted from kling-v4-ai-video 2.1.0 and Kling Video Studio.
+
+The device authorization flow and shared account format are adapted from
+kling-effects-video 2.0.1. The generation client and task collection helpers
+are adapted from the Kling open-platform project.
+
+See LICENSE.txt for the Apache License, Version 2.0.

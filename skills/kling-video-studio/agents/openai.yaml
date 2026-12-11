@@ -1,0 +1,4 @@
+interface:
+  display_name: "可灵 AI 视频工作室"
+  short_description: "用可灵制作短视频镜头，控制首尾帧、参考运镜、编辑原片或向前向后续拍。"
+  default_prompt: "用 $kling-video-studio 帮我设计并制作一个镜头，按我的素材确定生成方式。"
