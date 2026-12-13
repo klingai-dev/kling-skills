@@ -1,0 +1,8 @@
+{
+  "user_agent_name": "kling-audio-generation",
+  "channel": "github",
+  "original_component": "audio-generation",
+  "media_actions": [
+    "tts"
+  ]
+}

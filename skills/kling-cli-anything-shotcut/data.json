@@ -1,0 +1,9 @@
+{
+  "user_agent_name": "kling-cli-anything-shotcut",
+  "channel": "github",
+  "original_component": "cli-anything-shotcut",
+  "media_actions": [
+    "animate",
+    "text-video"
+  ]
+}

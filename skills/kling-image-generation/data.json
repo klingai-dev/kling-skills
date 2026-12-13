@@ -1,0 +1,8 @@
+{
+  "user_agent_name": "kling-image-generation",
+  "channel": "github",
+  "original_component": "image-generation",
+  "media_actions": [
+    "image"
+  ]
+}

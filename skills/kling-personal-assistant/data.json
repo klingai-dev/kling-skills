@@ -1,0 +1,10 @@
+{
+  "user_agent_name": "kling-personal-assistant",
+  "channel": "github",
+  "original_component": "personal-assistant",
+  "media_actions": [
+    "image",
+    "text-video",
+    "tts"
+  ]
+}

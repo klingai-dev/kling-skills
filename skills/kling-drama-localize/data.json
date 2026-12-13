@@ -1,0 +1,12 @@
+{
+  "user_agent_name": "kling-drama-localize",
+  "channel": "github",
+  "original_component": "drama-localize",
+  "media_actions": [
+    "image",
+    "remix",
+    "animate",
+    "tts",
+    "avatar"
+  ]
+}

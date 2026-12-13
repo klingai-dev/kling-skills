@@ -1,0 +1,9 @@
+{
+  "user_agent_name": "kling-digital-human",
+  "channel": "github",
+  "original_component": "digital-human",
+  "media_actions": [
+    "tts",
+    "avatar"
+  ]
+}

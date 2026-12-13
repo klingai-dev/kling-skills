@@ -1,0 +1,9 @@
+{
+  "user_agent_name": "kling-speed-edit",
+  "channel": "github",
+  "original_component": "speed-edit",
+  "media_actions": [
+    "text-video",
+    "animate"
+  ]
+}

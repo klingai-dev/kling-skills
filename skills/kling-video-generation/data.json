@@ -1,0 +1,10 @@
+{
+  "user_agent_name": "kling-video-generation",
+  "channel": "github",
+  "original_component": "video-generation",
+  "media_actions": [
+    "text-video",
+    "animate",
+    "remix"
+  ]
+}

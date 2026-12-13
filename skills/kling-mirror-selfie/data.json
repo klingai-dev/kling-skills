@@ -1,0 +1,10 @@
+{
+  "user_agent_name": "kling-mirror-selfie",
+  "channel": "github",
+  "original_component": "mirror-selfie",
+  "media_actions": [
+    "image",
+    "animate",
+    "video-bgm"
+  ]
+}

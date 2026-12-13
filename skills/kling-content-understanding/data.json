@@ -1,0 +1,9 @@
+{
+  "user_agent_name": "kling-content-understanding",
+  "channel": "github",
+  "original_component": "content-understanding",
+  "media_actions": [
+    "recognize",
+    "image"
+  ]
+}

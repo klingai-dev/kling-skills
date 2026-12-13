@@ -1,0 +1,10 @@
+{
+  "user_agent_name": "kling-video-frame-light-leak-cinema",
+  "channel": "github",
+  "original_component": "kling-video-frame-light-leak-cinema",
+  "media_actions": [
+    "image",
+    "text-video",
+    "animate"
+  ]
+}

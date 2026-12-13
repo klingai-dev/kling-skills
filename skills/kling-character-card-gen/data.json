@@ -1,0 +1,8 @@
+{
+  "user_agent_name": "kling-character-card-gen",
+  "channel": "github",
+  "original_component": "character-card-gen",
+  "media_actions": [
+    "image"
+  ]
+}

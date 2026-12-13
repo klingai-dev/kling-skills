@@ -1,0 +1,10 @@
+{
+  "user_agent_name": "kling-media-quality-check",
+  "channel": "github",
+  "original_component": "media-quality-check",
+  "media_actions": [
+    "recognize",
+    "image",
+    "remix"
+  ]
+}

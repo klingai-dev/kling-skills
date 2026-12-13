@@ -1,0 +1,8 @@
+{
+  "user_agent_name": "kling-scene-control",
+  "channel": "github",
+  "original_component": "scene-control",
+  "media_actions": [
+    "image"
+  ]
+}

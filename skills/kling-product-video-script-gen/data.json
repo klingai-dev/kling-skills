@@ -1,0 +1,10 @@
+{
+  "user_agent_name": "kling-product-video-script-gen",
+  "channel": "github",
+  "original_component": "product-video-script-gen",
+  "media_actions": [
+    "image",
+    "text-video",
+    "animate"
+  ]
+}

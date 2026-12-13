@@ -1,0 +1,10 @@
+{
+  "user_agent_name": "kling-video-editing",
+  "channel": "github",
+  "original_component": "video-editing",
+  "media_actions": [
+    "animate",
+    "text-video",
+    "tts"
+  ]
+}

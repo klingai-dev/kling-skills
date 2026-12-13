@@ -1,0 +1,8 @@
+{
+  "user_agent_name": "kling-writer",
+  "channel": "github",
+  "original_component": "writer",
+  "media_actions": [
+    "tts"
+  ]
+}

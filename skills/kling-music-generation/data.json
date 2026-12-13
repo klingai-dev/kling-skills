@@ -1,0 +1,9 @@
+{
+  "user_agent_name": "kling-music-generation",
+  "channel": "github",
+  "original_component": "music-generation",
+  "media_actions": [
+    "music",
+    "video-bgm"
+  ]
+}

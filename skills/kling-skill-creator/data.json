@@ -1,0 +1,9 @@
+{
+  "user_agent_name": "kling-skill-creator",
+  "channel": "github",
+  "original_component": "klingq-skill-creator",
+  "media_actions": [
+    "image",
+    "text-video"
+  ]
+}
