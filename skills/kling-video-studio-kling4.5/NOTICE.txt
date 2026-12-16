@@ -1,0 +1,32 @@
+kling-video-studio-kling4.5 2.1.2 — GitHub edition
+
+2026-12-16: Renamed the skill, its agent entry and request identifier.
+Updated SKILL.md, agents/openai.yaml, data.json, references/run.md and
+the access cache scope in scripts/model_access.py.
+
+2026-12-16: Updated the distribution metadata in SKILL.md and data.json,
+channel documentation in references/run.md and this notice.
+
+Shared client adapted from Kling Creative Studio
+
+The device authorization flow and shared account format are adapted from
+kling-effects-video 2.0.1. The generation client and task collection helpers
+are adapted from the Kling open-platform project.
+
+2026-12-07: Updated package identification, image and video request routing,
+task receipts and recovery, and creative workflows for this release.
+
+2026-12-15: Added Kling 4.5 Preview video and draft routing, consent and
+receipt handling. Updated studio.py, review.py, jobs.py, SKILL.md and
+references/runtime.md. Added preview45.py. Original 4.0 routes retained.
+
+See LICENSE.txt for the Apache License, Version 2.0.
+
+2026-12-15: Hardened account binding, authorization, logging, receipts,
+downloads, preview handling and documentation. Added release screening.
+
+2026-12-16: The 2.1.2 client adds scoped model selection in model_access.py.
+Updated studio.py, review.py, jobs.py, preview45.py, SKILL.md and runtime.md.
+Unknown or denied access defaults to Kling 4.0 before review. No paid probes.
+
+Kling Video Studio 2.1.2: integrates the above shared client with the Video Studio 2.0.3 workflows. Adjusted video routes, frame validation, access selection, review and documentation.
