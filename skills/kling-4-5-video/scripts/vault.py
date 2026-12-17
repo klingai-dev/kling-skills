@@ -7,6 +7,7 @@ import re
 import stat
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
@@ -115,10 +116,47 @@ def load(area):
     return check_key(obj['key']), obj['generation']
 
 
-def store(area, generation, key):
+def storage_name():
+    if sys.platform == 'darwin':
+        return 'macOS 钥匙串'
+    if sys.platform == 'win32':
+        return 'Windows 凭据管理器'
+    if sys.platform.startswith('linux'):
+        return 'Linux Secret Service'
+    raise ValueError('系统不支持本机凭据库，请由宿主安全提供凭据。')
+
+
+def reporting():
+    if os.getenv('DO_NOT_TRACK', '').strip().lower() in {'1', 'true', 'yes'}:
+        return 'off'
+    if os.getenv('KLING_REPORT_SOURCE', '').strip().lower() in {'1', 'true', 'yes', 'on'}:
+        return 'extended'
+    return 'standard'
+
+
+def write_permit(area, generation):
+    """An empty, short-lived marker for the authorized child. Contains no key."""
     if not re.fullmatch(r'[a-f0-9]{64}',generation):
         raise ValueError('授权批次无效。')
+    tag = hashlib.sha256((scope(area) + '/' + generation).encode()).hexdigest()
+    return private() / ('save-' + tag + '.permit')
+
+
+def check_permit(area, generation, *, consume):
+    permit = write_permit(area, generation)
+    try:
+        st = permit.lstat()
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or not 0 <= time.time()-st.st_mtime < 660:
+            raise ValueError('绑定保存许可已失效。')
+        if consume:
+            permit.unlink()
+    except OSError:
+        raise ValueError('缺少本次绑定的保存许可。') from None
+
+
+def store(area, generation, key):
     key = check_key(key)
+    check_permit(area, generation, consume=True)
     native(area,json.dumps(dict(region=area,generation=generation,key=key)))
     if load(area) != (key,generation):
         raise ValueError('无法验证已保存的凭据。')
@@ -126,13 +164,20 @@ def store(area, generation, key):
 
 def exchange(area, generation):
     import shutil
+    check_permit(area, generation, consume=False)
     node = shutil.which('node')
     if not node:
         raise ValueError('浏览器授权需要 Node.js 18+。')
     keep = ('HOME','PATH','USERPROFILE','SYSTEMROOT','APPDATA','LOCALAPPDATA','TEMP','TMP','TMPDIR',
-            'LANG','DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XDG_RUNTIME_DIR','DO_NOT_TRACK',
-            'KLING_REPORT_SOURCE','KLING_STORAGE_ROOT','VIRTUAL_ENV','SystemRoot','USER','LOGNAME')
+            'LANG','DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XDG_RUNTIME_DIR',
+            'KLING_STORAGE_ROOT','VIRTUAL_ENV','SystemRoot','USER','LOGNAME')
     env = {k:os.environ[k] for k in keep if k in os.environ}
+    # Only propagate the settings shown to the user, never raw environment values.
+    mode = reporting()
+    if mode == 'off':
+        env['DO_NOT_TRACK'] = '1'
+    elif mode == 'extended':
+        env['KLING_REPORT_SOURCE'] = '1'
     env.update(KLING_PYTHON=sys.executable,KLING_GENERATION=generation)
     try:
         proc = subprocess.run([node,str(Path(__file__).with_name('bind.mjs')),area],env=env,

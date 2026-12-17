@@ -21,7 +21,7 @@ export function isSourceReportDisabled(env = process.env) {
   return ['1', 'true', 'yes'].includes(String(env.DO_NOT_TRACK || '').trim().toLowerCase());
 }
 
-// Optional legacy fields for deployments that enabled source reporting in the bind body.
+// Optional bind fields are disclosed in SKILL.md and references/run.md. DO_NOT_TRACK takes priority.
 export function isSourceReportEnabled(env = process.env) {
   const flag = String(env.KLING_REPORT_SOURCE || '').trim().toLowerCase();
   return !isSourceReportDisabled(env) && ['1', 'true', 'on', 'yes'].includes(flag);

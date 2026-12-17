@@ -2,12 +2,11 @@
 // 2026-12-15: fixed regional authorization and private credential handoff.
 import {spawn} from 'node:child_process';
 import {createHash,randomBytes} from 'node:crypto';
-import {getSkillVersion,getSkillUserAgent,ensureIdentityForBind} from './auth.mjs';
-import {sourceReportFields} from './source.mjs';
+import {getSkillVersion,getSkillUserAgent,ensureIdentityForBind,SKILL_USER_AGENT_NAME} from './auth.mjs';
+import {sourceReportFields,userAgentName} from './source.mjs';
 import {log} from './safe_log.mjs';
 const DEFAULT_BIND_INIT = '/console/api/auth/skill/init-sessions';
 const DEFAULT_BIND_EXCHANGE = '/console/api/auth/skill/exchange';
-const DEFAULT_BIND_SKILL_ID = 'Kling-Provider-Skill';
 const DEFAULT_BIND_SCOPE = 'kling.openapi.invoke';
 const DEFAULT_BIND_FETCH_TIMEOUT_MS = 30000;
 const DEFAULT_BIND_TIMEOUT_MS = 600000;
@@ -146,6 +145,7 @@ async function openPage(url){
      ObjC.import('AppKit'); if (!$.NSWorkspace.sharedWorkspace.openURL($.NSURL.URLWithString(u))) throw Error();`]]:
     process.platform==='win32'?['rundll32.exe',['url.dll,FileProtocolHandler',url]]:['xdg-open',[url]];
   const env={...process.env}; delete env.KLING_GENERATION;delete env.KLING_PYTHON;delete env.KLING_API_KEY;
+  delete env.KLING_REPORT_SOURCE;delete env.KLING_STORAGE_ROOT;
   await new Promise((resolve,reject)=>{
     const p=spawn(exe,args,{stdio:[apple?'pipe':'ignore','ignore','ignore'],windowsHide:true,env});
     const timer=setTimeout(()=>{p.kill();reject(Error());},20000);
@@ -155,9 +155,13 @@ async function openPage(url){
   });
 }
 export function buildSkillInitSessionBody(input) {
+  // The binding identifier and User-Agent must identify the same released skill.
+  if (!userAgentName || userAgentName !== SKILL_USER_AGENT_NAME) {
+    throw new Error('Binding identity does not match the release metadata.');
+  }
   const identity = input.identity || {};
   return {
-    skillId: DEFAULT_BIND_SKILL_ID,
+    skillId: SKILL_USER_AGENT_NAME,
     skillVersion: input.skillVersion,
     clientInstanceId: identity.clientInstanceId,
     deviceName: String(identity.deviceName || '').trim() || 'unknown',

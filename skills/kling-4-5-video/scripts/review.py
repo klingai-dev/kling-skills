@@ -86,13 +86,77 @@ def load(path):
     return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
 
 
-def bind():
-    """Bind an account without transferring consent from an anonymous preview."""
-    if os.getenv('KLING_API_KEY', '').strip():
-        raise ValueError('当前已由宿主提供凭据，请先在宿主侧切换来源。')
+BIND_TTL = 600
+
+
+def binding_notice(area):
+    """Describe the effective policy before any browser or vault access."""
+    reporting = vault.reporting()
+    extra = reporting == 'extended'
+    system = vault.storage_name()
+    site = {'cn': 'klingai.com', 'sg': 'kling.ai'}[area]
+    meta = account.package_metadata()
+    if (meta.get('channel') != 'github' or meta.get('user_agent_name') != 'kling-4-5-video' or
+            not account.USER_AGENT.startswith(meta['user_agent_name'] + '/')):
+        raise ValueError('绑定包信息不一致，请使用完整的 GitHub 发行包。')
+    if reporting == 'off':
+        disclosure = '请求头只附包名和版本，不附渠道或宿主，绑定体也不附来源。'
+    else:
+        disclosure = '请求头会附包名、版本、GitHub 渠道和能识别的宿主类型。'
+        if extra:
+            disclosure += '本次还将向可灵发送绑定体字段 distributionChannel 和 callingPlatform。'
+        disclosure += '如不希望提供渠道或宿主，请设置 DO_NOT_TRACK=1 后重新预览。'
+    return {
+        'region': area, 'site': site, 'release': account.USER_AGENT,
+        'skillId': meta['user_agent_name'], 'storage': system, 'source_mode': reporting,
+        'additional_fields': ['distributionChannel', 'callingPlatform'] if extra else [],
+        'notice': f'将打开 {site} 进行可灵授权。可灵会收到应用标识 skillId={meta["user_agent_name"]}、版本、随机设备编号、通用设备名、系统类型和校验参数。'
+                  f'授权成功后，凭据将持续保存在本机的 {system}，'
+                  '会替换同一区域、同一存储位置的已有绑定，其他共用此位置的可灵工具也会受影响。'
+                  '本次不会生成或扣费。' + disclosure,
+        'question': '是否同意按上述范围绑定账号并保存凭据？也可以取消，或由宿主安全提供凭据。'
+    }
+
+
+def bind(*, confirm_save=None, cancel_id=None):
+    """A host must obtain an explicit reply to the notice before passing its ID."""
+    if confirm_save is not None and cancel_id is not None:
+        raise ValueError('请只选择确认或取消。')
+    if cancel_id is None and os.getenv('KLING_API_KEY', '').strip():
+        raise ValueError('当前已由宿主提供凭据，无需绑定。')
     area = account.region()
-    with jobs.state_lock(vault.private() / ('bind-' + area)):
-        vault.exchange(area, secrets.token_hex(32))
+    base = vault.private()
+    path = base / 'kling-4-5-video.bind-review.json'
+    with jobs.state_lock(path):
+        if confirm_save is None and cancel_id is None:
+            notice = binding_notice(area)
+            identifier = secrets.token_hex(16)
+            now = int(time.time())
+            jobs.save(path, {'created': now, 'id_hash': digest(identifier),
+                             'context': digest([vault.scope(area), notice])})
+            return dict(notice, status='awaiting_bind_consent', bind_id=identifier,
+                        expires_at_unix=now+BIND_TTL, generation_tasks=0)
+        saved = load(path)
+        requested = cancel_id if cancel_id is not None else confirm_save
+        if not secrets.compare_digest(digest(requested), saved.get('id_hash','')):
+            raise ValueError('绑定确认编号无效或已使用，请重新查看绑定说明。')
+        # Consume before any external effect. Cancellation and failures cannot be replayed.
+        path.unlink()
+        if cancel_id is not None:
+            return {'status': 'bind_cancelled', 'generation_tasks': 0}
+        created = saved.get('created')
+        notice = binding_notice(area)
+        if (type(created) is not int or not 0 <= time.time()-created < BIND_TTL or
+                saved.get('context') != digest([vault.scope(area), notice])):
+            raise ValueError('绑定预览过期或设置已变，请重新查看并确认。')
+        with jobs.state_lock(base / ('bind-' + area)):
+            generation = secrets.token_hex(32)
+            permit = vault.write_permit(area, generation)
+            permit.touch(mode=0o600, exist_ok=False)
+            try:
+                vault.exchange(area, generation)
+            finally:
+                permit.unlink(missing_ok=True)
     return {'status': 'bound', 'region': area, 'generation_tasks': 0,
             'requires_new_review': True}
 

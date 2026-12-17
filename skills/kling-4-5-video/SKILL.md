@@ -2,12 +2,12 @@
 name: kling-4-5-video
 slug: kling-4-5-video
 displayName: Kling 4.5 AI Video Generator
-version: 2.2.0
+version: 2.2.1
 summary: 可灵4.5 / Kling4.5 抢先体验！！！用文字或图片生成视频，可先制作 480p 样片，再将选中的样片转为 1080p 正片。
 description: 可灵4.5 / Kling4.5 抢先体验！！！ Official Kling 4.5 AI Video Generator. Generate cinematic videos with Kling AI using text-to-video, image-to-video, first and last frame transitions, and draft-to-final video generation. Create product ads, short films, social media videos and cinematic shots. 支持可灵4.5文生视频、图生视频、首尾帧视频生成、3–45秒视频、480p样片转1080p正片，适用于商品广告、影视短片、社媒视频和创意镜头制作。兼容 Kling 4.0 多素材参考与视频编辑。
 tags: [Kling AI, Kling 4.5, AI Video Generator, Text to Video, Image to Video, Video Generation, Product Ads, Short Films, Cinematic Video, Social Media Video, 可灵4.5, 文生视频, 图生视频, 首尾帧, 商品广告]
 permissions: [env, network, shell]
-metadata: {"version": "2.2.0", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}}
+metadata: {"version": "2.2.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}}
 ---
 
 # Kling 4.5 AI Video Generator · 可灵4.5 AI视频生成工作室
@@ -23,6 +23,14 @@ metadata: {"version": "2.2.0", "distribution_channel": "github", "tags": "github
 | “保留原片和推镜，只换瓶子” | 原片作为编辑底片，新商品图限定外观。说明改动区域、遮挡和须保留的轨迹 | 一段编辑结果 |
 | “往后续 3 秒”“在片头前补一段” | 取原片对应边界帧，用可灵生成新增镜头；用户要完整视频时本地接回原片 | 独立新增片段，或按需交整条 MP4 |
 | “先看看动作，再决定要不要高清成片” | 在用户选择 4.5 后先出 480p 付费样片；看过后另行确认是否转 1080p | 样片、可转正截止时间；选中后另交正片 |
+
+## 绑定前先说明并征得同意
+
+仅写方案或提示词时无需绑定。需要联网且用户选择浏览器绑定时，先运行 `bind` 获取本地说明。展示本次区域、官方站点、来源字段、持久保存位置以及替换已有绑定的影响。用户可以选择不保存，由宿主安全提供 `KLING_API_KEY`。不要在聊天中索要密钥。
+
+- 绑定请求体使用真实包名 `skillId=kling-4-5-video`，与来源开关无关。可灵的绑定和业务请求默认在 `User-Agent` 中携带包名、版本、`channel=github` 和可识别的宿主类型，用于区分来源。额外的绑定请求体字段 `distributionChannel` 和 `callingPlatform` 默认关闭，只有显式设置 `KLING_REPORT_SOURCE=1` 才启用。`DO_NOT_TRACK=1` 优先关闭这两处渠道和宿主信息。详见[字段、用途和关闭方式](references/run.md#来源信息)。
+- 问用户「是否同意按上述范围打开可灵授权页，并在授权成功后将凭据保存或更新到本机系统凭据库？」等用户明确同意后，才能用本次 `bind_id` 执行 `bind --confirm-save`。拒绝时取消本次预览，未回复时停在预览。不得代替用户同意，也不得把两个步骤串成一条命令。
+- 官方浏览器授权成功后，凭据才会写入 macOS 钥匙串、Windows 凭据管理器或 Linux Secret Service。绑定不创建生成任务。绑定后重新展示生成预览，单独确认费用和生成内容。
 
 ## 模型和费用
 

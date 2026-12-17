@@ -10,7 +10,7 @@ npx skills add klingai-dev/kling-skills --skill kling-4-5-video
 
 Run this command in your project and select your agent. For a manual install, download the [GitHub release ZIP](https://github.com/klingai-dev/kling-skills/releases), extract it and add the complete `kling-4-5-video` folder to your agent’s skills directory.
 
-在项目目录运行上面的命令，按提示选择 Codex、Claude Code、Cursor 等宿主。手动安装请下载 [Release](https://github.com/klingai-dev/kling-skills/releases) 中的 `kling-4-5-video-2.2.0-github.zip`，解压后保留完整目录。旧版用户请按新名称安装，在宿主中停用旧版以免重复触发。
+在项目目录运行上面的命令，按提示选择 Codex、Claude Code、Cursor 等宿主。手动安装请下载 [Release](https://github.com/klingai-dev/kling-skills/releases) 中的 `kling-4-5-video-2.2.1-github.zip`，解压后保留完整目录。旧版用户请按新名称安装，在宿主中停用旧版以免重复触发。
 
 ### Try a preview · 先看方案
 
@@ -18,9 +18,9 @@ Run this command in your project and select your agent. For a manual install, do
 
 > 用我上传的商品图做一段 5 秒竖屏视频。水珠沿冰凉的玻璃瓶滑下，镜头缓慢推进，最后停在标签上。先给我看完整提示词、模型、规格和计费说明，等我确认再生成。
 
-Planning and local request previews create no paid tasks. A 480p video draft and its 1080p conversion are two separately billed actions. Confirm each one before submission.
+Planning and local request previews create no paid tasks. A 480p video draft and its 1080p conversion are two separately billed actions. Confirm each one before submission. Before browser authorization, review the source information and approve saving the credential in your system credential store.
 
-本地方案和请求预览不产生生成费用。480p 样片与转 1080p 正片分别计费、分别确认。也可直接选择 1080p 生成。首次绑定请使用浏览器授权，绑定后重新预览确认。请勿在对话中粘贴密钥。
+本地方案和请求预览不产生生成费用。480p 样片与转 1080p 正片分别计费、分别确认。也可直接选择 1080p 生成。首次绑定前会说明来源信息和凭据保存位置。确认后再打开浏览器授权，绑定后重新预览并确认生成。请勿在对话中粘贴密钥。
 
 **Requirements · 运行环境** — Node.js with npx for installation, Python 3.9+ for generation, Node.js 18+ for browser authorization, and FFmpeg for local clip operations. [Setup, model selection and billing · 运行说明](skills/kling-4-5-video/references/run.md)
 
