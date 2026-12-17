@@ -1,4 +1,0 @@
-interface:
-  display_name: "kling-video-studio-kling4.5"
-  short_description: "用可灵做视频，支持 4.5 样片转正片、首尾帧续拍与 4.0 多素材编辑。"
-  default_prompt: "用 $kling-video-studio-kling4.5 按我的素材设计镜头，先展示模型、提示词、规格和预计计费任务数，等我确认再生成。"

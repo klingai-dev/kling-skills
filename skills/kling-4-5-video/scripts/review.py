@@ -86,36 +86,15 @@ def load(path):
     return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
 
 
-def bind(filename=None, rid=None):
-    if bool(filename) != bool(rid):
-        raise ValueError('请同时指定本次记录和预览编号。')
-    if os.getenv('KLING_API_KEY','').strip():
+def bind():
+    """Bind an account without transferring consent from an anonymous preview."""
+    if os.getenv('KLING_API_KEY', '').strip():
         raise ValueError('当前已由宿主提供凭据，请先在宿主侧切换来源。')
     area = account.region()
-    generation = secrets.token_hex(32)
-    with jobs.state_lock(vault.private()/('bind-'+area)):
-        if not filename:
-            vault.exchange(area,generation)
-            return {'status':'bound','region':area,'generation_tasks':0}
-        state = jobs.checked_path(filename)
-        path = preview_path(state)
-        with jobs.state_lock(path):
-            saved = load(path)
-            if (state.exists() or not fresh(saved) or saved.get('id') != rid or saved.get('region')!=area
-                or saved.get('release')!=account.USER_AGENT or saved.get('state_tag')!=digest(str(state))
-                or saved.get('source')!='missing' or saved.get('credential') is not None
-                or saved.get('binding') or account.snapshot()[0]):
-                raise ValueError('绑定与待确认记录不符，请重新预览。')
-            # A failed or interrupted exchange is never resumed by another bind.
-            saved['binding']=generation
-            jobs.save(path,saved)
-            key=vault.exchange(area,generation)
-            if (not fresh(saved) or load(path)!=saved or state.exists() or account.region()!=area
-                or account.snapshot()!=(key,'system',generation)):
-                raise ValueError('绑定期间预览已变化或过期，请重新确认。')
-            saved.update(credential=jobs.key_hash(key),source='system',epoch=generation,binding=None)
-            jobs.save(path,saved)
-            return {'status':'bound_to_review','region':area,'generation_tasks':0}
+    with jobs.state_lock(vault.private() / ('bind-' + area)):
+        vault.exchange(area, secrets.token_hex(32))
+    return {'status': 'bound', 'region': area, 'generation_tasks': 0,
+            'requires_new_review': True}
 
 
 def confirm(args,body,assets,route,api,preview,selection_identity=None):
@@ -157,7 +136,7 @@ def confirm(args,body,assets,route,api,preview,selection_identity=None):
         if not same or not args.submit_approved or saved.get('id')!=args.submit_approved:
             raise ValueError('预览已失效或与本次请求不符，请重新预览并确认。')
         if not key:
-            raise ValueError('请携带这项原预览编号和记录完成首次绑定，再按用户确认提交。')
+            raise ValueError('请先绑定账号，再重新预览并确认。')
         if args.action==v45.DRAFT:
             v45.verify_live(args.source_receipt,key,api)
         if not fresh(saved) or account.snapshot()!=(key,source,epoch) or account.region()!=area:

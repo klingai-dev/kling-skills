@@ -250,9 +250,7 @@ def main():
     parser = safe_log.Parser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("auth", help="只读查看账号状态与区域")
-    sub=commands.add_parser('bind',allow_abbrev=False,help='用浏览器绑定，可关联一次已确认的预览')
-    sub.add_argument('--state')
-    sub.add_argument('--review-id')
+    commands.add_parser('bind', allow_abbrev=False, help='用浏览器绑定账号，绑定后须重新预览确认')
     sub=commands.add_parser('reconcile',allow_abbrev=False,help='仅在人工核实原单后解除不明提交保护，不生成')
     sub.add_argument('--state',required=True)
     sub.add_argument('--confirmed-checked',required=True,metavar='TRACKING_ID')
@@ -301,7 +299,7 @@ def main():
     sub.add_argument("--wait", type=int, default=0)
     args = parser.parse_args()
     if args.action=='bind':
-        result=review.bind(args.state,args.review_id)
+        result=review.bind()
     elif args.action=='reconcile':
         result=jobs.reconcile(args.state,args.confirmed_checked)
     elif args.action=='auth':

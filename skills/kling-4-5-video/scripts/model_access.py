@@ -1,4 +1,4 @@
-# 2026-12-16: Scope the access cache to the new GitHub skill name.
+# 2026-12-17: Isolate permission evidence for kling-4-5-video.
 # Adapted for Video Studio: frames and legacy input constraints.
 """Per-credential, per-operation evidence for choosing Kling 4.5 Preview.
 No remote probing, no log of API responses, and no access based on login alone.
@@ -25,7 +25,7 @@ class ResourceDenied(Exception):
 
 def _scope(identity, action):
     key, source, epoch = identity
-    scope = json.dumps(["kling-video-studio-kling4.5", "cn", "kling-4.5-preview",
+    scope = json.dumps(["kling-4-5-video", "cn", "kling-4.5-preview",
                         source, epoch, action], separators=(",", ":")).encode()
     return hmac.digest(key.encode(), scope, "sha256")
 

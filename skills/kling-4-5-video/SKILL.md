@@ -1,16 +1,16 @@
 ---
-name: kling-video-studio-kling4.5
-slug: kling-video-studio-kling4.5
-displayName: kling-video-studio-kling4.5
-version: 2.1.2
-summary: 用可灵制作和续拍视频，支持 Kling 4.5 样片转正片与 4.0 多素材编辑。
-description: 从文字、商品图、关键帧或已有视频制作广告镜头、转场、社媒短片和前后续拍片段。北京区文生视频、图生视频和首尾帧过渡按账号权限与素材选择 Kling 4.5 Preview 或 4.0；4.5 支持单段 3–45 秒、480p 样片、1080p 直出和样片转正片。多素材参考、指定中间帧、原片局部编辑和关键帧生图使用 4.0。先明确素材用途，预览完整提示词、模型、规格与计费任务数，逐项确认后生成、查单、下载并核对动作和接缝，交付独立镜头或续拍拼接的 MP4，也可只写方案或按镜返修。
-tags: [Kling 4.5, 文生视频, 图生视频, 首尾帧, 视频编辑]
+name: kling-4-5-video
+slug: kling-4-5-video
+displayName: Kling 4.5 AI Video Generator
+version: 2.2.0
+summary: 可灵4.5 / Kling4.5 抢先体验！！！用文字或图片生成视频，可先制作 480p 样片，再将选中的样片转为 1080p 正片。
+description: 可灵4.5 / Kling4.5 抢先体验！！！ Official Kling 4.5 AI Video Generator. Generate cinematic videos with Kling AI using text-to-video, image-to-video, first and last frame transitions, and draft-to-final video generation. Create product ads, short films, social media videos and cinematic shots. 支持可灵4.5文生视频、图生视频、首尾帧视频生成、3–45秒视频、480p样片转1080p正片，适用于商品广告、影视短片、社媒视频和创意镜头制作。兼容 Kling 4.0 多素材参考与视频编辑。
+tags: [Kling AI, Kling 4.5, AI Video Generator, Text to Video, Image to Video, Video Generation, Product Ads, Short Films, Cinematic Video, Social Media Video, 可灵4.5, 文生视频, 图生视频, 首尾帧, 商品广告]
 permissions: [env, network, shell]
-metadata: {"version": "2.1.2", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}}
+metadata: {"version": "2.2.0", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}}
 ---
 
-# kling-video-studio-kling4.5
+# Kling 4.5 AI Video Generator · 可灵4.5 AI视频生成工作室
 
 以一条可审看的镜头为交付单位。先理解素材在这个镜头中的作用。一张商品图可能是必须保留的第一帧，也可能只限定商品长相；一段原片可能供借鉴运镜，也可能是客户要保留并局部修改的底片。这些选择会改变提交给可灵的请求。
 
@@ -35,7 +35,7 @@ metadata: {"version": "2.1.2", "distribution_channel": "github", "tags": "github
 
 - 用户只选「文生图」「图生视频」等类型时，先问想做什么、有没有参考素材。用户让你发挥时可以起草提示词。即使用户一开始说「直接生成」，也先展示本轮具体预览。
 - 用包内生成命令做本地预览。向用户说明所选模型、原因、区域、费用类型和时长，原样展示**提示词全文**（无提示词时注明；转正时标明沿用哪条样片），列出素材及用途、画幅、清晰度、视频时长和声音设置（如适用）。列清本轮共几张图、几段视频、对应几笔生成任务，以及会消耗的可灵图片或视频生成额度。未指定的参数照实写接口默认，金额以账号实际计费为准。
-- 问「确认按以上内容生成吗？」然后**结束本轮，等待用户下一条明确同意这份预览的消息**。仅在收到回复后，才把对应预览编号交给包内脚本提交。确认自预览创建起 15 分钟内有效，仅可用一次。用户无需抄编号。首次绑定只关联已获确认的那一项，不自动提交。选择类型、选择素材、完成绑定、同意构思、收到费用提醒或过去同意过其他任务，都只维持预览状态。不得自行补写确认、把预览与提交串在同一轮，或绕过脚本直接调用生成接口。
+- 问「确认按以上内容生成吗？」然后**结束本轮，等待用户下一条明确同意这份预览的消息**。仅在收到回复后，才把对应预览编号交给包内脚本提交。确认自预览创建起 15 分钟内有效，仅可用一次。用户无需抄编号。未绑定时可先看方案。征得授权后绑定账号，再为已绑定账号生成新预览并重新确认。绑定前的编号不能用于提交。选择类型、选择素材、完成绑定、同意构思、收到费用提醒或过去同意过其他任务，都只维持预览状态。不得自行补写确认、把预览与提交串在同一轮，或绕过脚本直接调用生成接口。
 - 同一批可一次确认。逐项展示镜号（不要公开内部预览编号）、完整提示词、参数和总数，仅提交用户勾选或点名的项。用户提出修改时先更新预览；换账号、模型、素材、画幅、时长、声音、提示词或新增任务都要再确认。下一阶段依赖用户尚未选定的图时，等选图后再展示视频预览。
 - 用户说「取消」时作废对应预览；犹豫或没有回复就停在预览。已提交的任务只查原单或重新下载，重做同样内容也须作为新任务重新确认。
 
