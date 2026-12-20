@@ -6,6 +6,7 @@ description: "可灵4.5抢先体验！！！给一张定妆照或一段人物介
 version: 2.2.2
 summary: "单选或组合角色三视图、表情图、换装图和试镜视频。"
 metadata:
+  tags: "github"
   display_name: "可灵4.5角色设定与三视图｜AI人物设计与试镜视频"
   distribution_channel: "github"
 tags: ["角色设定", "AI人物设计", "角色三视图", "人物三视图", "角色表情图", "试镜视频", "可灵4.5"]

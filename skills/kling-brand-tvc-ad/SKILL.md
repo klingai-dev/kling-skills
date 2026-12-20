@@ -11,7 +11,7 @@ description: >-
   支持参考生图、改图、图生视频与文生视频，并通过统一参考素材保持商品、人物和场景的跨镜头一致性。
   按品牌色、商品轮廓、商标呈现、动作连续性和结尾记忆点进行验收，交付镜头清单、母版素材与审核版本。
 summary: "从品牌简报到创意方向、关键视觉、表格分镜与视频制作，打造具有大牌质感的品牌调性 TVC 广告片，并以品牌与产品一致性验收。"
-metadata: {"version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 # 大牌品牌调性TVC广告片

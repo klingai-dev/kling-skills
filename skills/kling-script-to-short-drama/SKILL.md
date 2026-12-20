@@ -7,7 +7,7 @@ license: Apache-2.0
 description: >-
   面向 AI 短剧与短漫剧的按集制作，串联剧本整理、角色与场景设定、镜头拆解、关键帧制作和视频生成流程。根据剧本建立角色三视图、服装版本和场景多向视角，记录人物、门窗与道具的位置关系，支持跨镜头、跨剧集复用设定。以选定的角色和场景素材为参考逐镜制作，重点检查人物朝向、动作承接与声音归属，帮助保持连续镜头的视觉一致性与叙事连贯性。支持按集回放检查，并仅对用户选中的问题镜头重新生成；交付剧集、镜头对照表与原任务号，为每集保留可续查的生成记录，便于后续修改与版本管理。
 summary: "按集制作 AI 短剧，从剧本整理角色三视图、场景锚点和连续镜头，为每集保存可续查的生成记录。"
-metadata: {"version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 # AI短漫剧一站式制作

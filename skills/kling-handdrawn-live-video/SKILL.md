@@ -7,7 +7,7 @@ license: Apache-2.0
 description: >-
   将手绘线条、涂鸦或插画元素融入实拍人物、物体与空间，制作虚实互动的视频。支持基于有授权可读的原片进行视频编辑，也支持从照片生成融合关键帧，经用户确认后转成视频。围绕手绘元素的出现、接触、形变与离场设计动作，重点检查遮挡关系、接触阴影、透视和主体稳定性。适用于人物互动、产品展示与空间创意短片；生成前展示提示词、素材、参数和预计消耗，获批后再提交。
 summary: "将手绘线条、涂鸦或插画融入实拍画面，支持原片编辑与融合关键帧转视频，重点呈现接触互动、遮挡关系和自然运动。"
-metadata: {"version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 # 手绘实拍融合视频生成

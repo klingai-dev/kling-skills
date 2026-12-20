@@ -2,7 +2,7 @@
 name: kling-v4-image-prompt-optimizer
 version: 2.0.0
 description: 为 Kling Image 4.0 编写、优化和诊断图片生成提示词。适用于文生图、多图参考、角色设定、商品摄影、海报封面、连贯分镜、演示页组图、电商详情长图和网页视觉长图。当用户要求写可灵图片提示词、根据参考图组织创作需求、优化已有提示词，或分析生成结果并修改提示词时使用。默认返回可复制的提示词与生成设置建议，编写无需 API Key；用户仅要提示词时直接交付，若同时要求直接生成图片，先完成提示词优化，再检测并交接给已安装的 klingai 等执行技能，未安装时交付提示词与素材绑定说明。
-metadata: {"distribution_channel": "github", "version": "2.0.0"}
+metadata: {"tags": "github", "distribution_channel": "github", "version": "2.0.0"}
 slug: kling-v4-image-prompt-optimizer
 displayName: 可灵 4.0 图片提示词优化
 summary: 把创意和参考图整理为可复制的图片提示词、素材对应关系与生成设置建议。

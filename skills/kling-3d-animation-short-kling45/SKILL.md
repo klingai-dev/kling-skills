@@ -6,7 +6,7 @@ version: 2.3.2
 license: Apache-2.0
 description: "可灵4.5抢先体验！！！把一句故事或一张角色图做成 3D动画短片。先用三视图和表情卡确定造型，再把动作、对白和运镜写进动画分镜。根据每镜开头和结尾的角色记录，逐项核对发型、服装、道具和动作方向。比如上一镜右手举着钥匙，下一镜却换到左手，就会标出需要复查的镜号。可先试拍一镜，确认表演和衔接后再制作高清正片。"
 summary: "按角色记录比对相邻镜头的造型、持物、姿态和运动方向。"
-metadata: {"version": "2.3.2", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.2", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["3D 动画短片", "3D动画短片", "角色一致性", "动画分镜", "角色三视图", "动画短片", "可灵4.5"]
 ---
 

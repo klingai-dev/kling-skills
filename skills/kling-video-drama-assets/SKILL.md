@@ -6,7 +6,7 @@ version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！贴一集短剧，按场次列出角色、服化道、场景和关键道具。比如上一场妹妹把钥匙交给姐姐，下一场却又从自己口袋掏出钥匙，连戏表会标出需要复核的场次。改稿后按道具编号追踪受影响的镜头，选缺图的项目补参考图，或试拍一次交接动作。"
 summary: "贴一集短剧，按场次列出角色、服化道、场景和关键道具。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["短剧资产", "剧本拆解", "连戏表", "道具清单", "服化道", "分场表", "可灵4.5"]
 ---
 # 短剧资产拆解与剧本连戏表｜可灵4.5

@@ -6,7 +6,7 @@ version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！把一场对话拆成站位、走位和机位表。比如两人隔桌对坐，第三人推门打断，先看谁挡住了谁、镜头应从哪边切，再选正反打或跟拍。可根据平面图画俯视排演图，标出视线、出入口和跨轴风险。选最难的一段试拍，查看关键动作有没有被遮住。"
 summary: "把一场对话拆成站位、走位和机位表。"
-metadata: {"display_name": "视频多人走位与机位规划", "display_name_en": "Scene Blocking & Camera Planning", "distribution_channel": "github", "version": "2.3.0", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "display_name": "视频多人走位与机位规划", "display_name_en": "Scene Blocking & Camera Planning", "distribution_channel": "github", "version": "2.3.0", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["镜头调度", "分镜脚本", "多人走位", "正反打", "摄影机位", "轴线", "可灵4.5"]
 ---
 # 多人走位与镜头调度分镜｜可灵4.5

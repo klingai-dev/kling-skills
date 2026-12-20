@@ -6,7 +6,7 @@ version: 2.2.0
 license: Apache-2.0
 description: "面向海外发行与客户交付场景，结合目标市场、语言版本、剧本及客户验收规范，对视频短剧开展质量审核与本地化检查。覆盖字幕与对白表达、人物及服装道具一致性、动作表情、画面瑕疵、镜头剪辑、配音音效，以及时长、画幅等技术交付指标；基于实际视频或采样帧记录问题位置、证据、严重程度和整改建议，输出验收结论、问题清单与复检要求，并明确抽样范围及待复核项。经用户确认后，可按需制作本地化示范图或修改样片，辅助返修沟通与效果验证。"
 summary: "按目标市场与客户规范验收海外短漫剧，检查字幕对白、音画质量与交付指标，输出问题清单及整改建议，可按需制作本地化修改样片。"
-metadata: {"version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 # 海外视频短漫剧质量验收

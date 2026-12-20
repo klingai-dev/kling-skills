@@ -6,7 +6,7 @@ version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！把一章网文改成短剧剧本，先对照原文标出人物关系、关键对白和不能删的伏笔。把心理描写换成能拍到的动作，再给出分集大纲、分场对白和镜头表。比如把“他开始怀疑她”改成“他按住信封，没有递出去”。每场都能追溯到原文段落，支持对比改编前后、按镜号查进度，也能先拍一段验证节奏。"
 summary: "把一章网文改成短剧剧本，先对照原文标出人物关系、关键对白和不能删的伏笔。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["小说转短剧", "小说改编", "分集大纲", "剧本分镜", "小说转视频", "网文改编", "可灵4.5"]
 ---
 # 小说转短剧剧本与分集改编｜可灵4.5

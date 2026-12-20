@@ -6,7 +6,7 @@ version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！上传一段视频、一张截图，或直接给出选题，先比较人物特写、动作瞬间和结果展示三种封面。为抖音竖版和 B 站横版分别安排主体、标题留白和遮挡区，缩小后再看标题是否清楚。可以沿用上一期的字体与配色，只换主图，也能把定稿接成 5 秒片头。"
 summary: "上传一段视频、一张截图，或直接给出选题，先比较人物特写、动作瞬间和结果展示三种封面。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["视频封面", "封面设计", "短视频封面", "竖版封面", "缩略图", "标题排版", "可灵4.5"]
 ---
 # 视频封面设计与短视频标题排版｜可灵4.5

@@ -6,7 +6,7 @@ version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！说说品牌卖什么、希望顾客记住什么，先看三种吉祥物草案。比如给烘焙店设计一只耳朵像牛角包的小兔，把选中的造型画成正侧背三视图，再延展成表情包、杯贴和包装图。缩成头像时检查耳朵轮廓和招牌配色，还能让小兔从纸袋后探头，试拍一段 5 秒品牌开场。"
 summary: "说说品牌卖什么、希望顾客记住什么，先看三种吉祥物草案。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["品牌吉祥物", "IP设计", "三视图", "表情包", "品牌形象", "包装设计", "可灵4.5"]
 ---
 # 品牌吉祥物IP设计与三视图｜可灵4.5

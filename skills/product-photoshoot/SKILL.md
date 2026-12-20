@@ -6,7 +6,7 @@ version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！上传一张商品实拍，先选白底主图、棚拍广告图、模特展示图或生活场景图。每张都能单独改背景、光线和构图，核对商标、颜色、开孔和包装数量。比如一瓶香水，先拍出玻璃边缘的反光，再把选中的图接成 5 秒商品展示视频。适合淘宝、京东、亚马逊和 Shopify 商品页，也可以只做拍摄方案。"
 summary: "上传一张商品实拍，先选白底主图、棚拍广告图、模特展示图或生活场景图。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["商品摄影", "电商主图", "商品图生成", "白底图", "模特展示图", "商品图转视频", "可灵4.5"]
 ---
 # AI商品摄影与电商主图生成｜可灵4.5

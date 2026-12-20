@@ -7,7 +7,7 @@ summary: 可灵4.5抢先体验！！！导演模式安排动作与运镜，单�
 description: 可灵4.5抢先体验！！！用一句话、一张商品图或首尾两帧，拍出产品广告、剧情短片和创意转场。相比 4.0，可灵4.5 将单段视频的时长上限从 30 秒提升到 45 秒，给人物表演和连续运镜留出更多时间。用导演模式安排镜头节奏，比如「前 3 秒让光扫过瓶身，随后缓慢推近，最后 2 秒定格在商标上」。可以直接生成 1080p 正片，也可以先出 480p 样片，挑中满意的版本再转 1080p。样片与转正分别计费，生成前逐项确认。也支持续拍、局部编辑，或只写提示词。
 tags: [Kling 4.5, 文生视频, 图生视频, 首尾帧, 视频编辑]
 permissions: [env, network, shell]
-metadata: {"distribution_channel": "github", "openclaw":{"requires":{"bins":["python3"]},"primaryEnv":"KLING_API_KEY","homepage":"https://klingai.com/document-api/"}}
+metadata: {"tags": "github", "distribution_channel": "github", "openclaw":{"requires":{"bins":["python3"]},"primaryEnv":"KLING_API_KEY","homepage":"https://klingai.com/document-api/"}}
 ---
 
 # 可灵4.5视频工作室

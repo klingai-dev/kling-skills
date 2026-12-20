@@ -6,7 +6,7 @@ version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！把产品介绍、三组数据或一段科普文案做成可编辑的 HTML 动画。先看标题、图表和字幕按秒出现的时间轴，再打开预览调快慢、换文字或改配色。比如展示三年销量时，让数字逐年出现，最后停在同比变化上。适合产品演示、竖屏科普和 MG 动效视频。可以单独生成背景素材，文字与数字保留在本地排版。"
 summary: "把产品介绍、三组数据或一段科普文案做成可编辑的 HTML 动画。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["HTML动画", "动效视频", "MG动画", "产品演示", "数据可视化", "字幕动画", "可灵4.5"]
 ---
 # HTML 动画与图文动效视频｜可灵4.5

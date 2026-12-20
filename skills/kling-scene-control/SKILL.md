@@ -5,7 +5,7 @@ displayName: "同场景多机位九宫格分镜｜可灵4.5"
 version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！给一张场景图，规划同一空间的九个机位。比如咖啡馆从门口切到窗边，再从上方俯拍，逐格核对吧台、门窗和主光位置。先看带景别标签的九宫格方案，再选整张参考板或单独出图。选一格做推镜试拍时只用对应单图，有问题也能按格返修。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["场景一致性", "多机位", "九宫格分镜", "多视角", "镜头调度", "场景参考图", "可灵4.5"]
 summary: "给一张场景图，规划同一空间的九个机位。"
 ---

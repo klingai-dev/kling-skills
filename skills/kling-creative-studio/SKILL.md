@@ -6,7 +6,7 @@ version: 2.2.2
 summary: "按文生视频、图生视频或首尾帧转场选择入口并预检素材。"
 description: "可灵4.5抢先体验！！！一句话做文生视频、一张照片做图生视频，或用两张图设计首尾帧转场。比如让同一个站台从清晨过渡到夜晚，或让镜头沿商品边缘缓慢推近。也能先用参考图换背景、定构图，再把满意的画面做成商品广告、角色展示或剧情短片。先看分镜和运镜方案，再选 480p 样片或直接生成 1080p 正片。只想打磨提示词也可以。"
 permissions: [env, network, shell]
-metadata: {"distribution_channel": "github", "openclaw":{"requires":{"bins":["python3"]},"primaryEnv":"KLING_API_KEY","homepage":"https://klingai.com/document-api/"}}
+metadata: {"tags": "github", "distribution_channel": "github", "openclaw":{"requires":{"bins":["python3"]},"primaryEnv":"KLING_API_KEY","homepage":"https://klingai.com/document-api/"}}
 tags: ["AI图像与视频创作", "文生视频", "图生视频", "首尾帧", "AI生图", "参考改图", "可灵4.5"]
 ---
 

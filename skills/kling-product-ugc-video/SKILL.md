@@ -6,7 +6,7 @@ version: 2.3.2
 license: Apache-2.0
 description: "可灵4.5抢先体验！！！给一张商品图和真实卖点，选择开箱、试用、测评或真人口播，制作一条像日常分享的 UGC 商品种草视频。先看按秒对照的画面和台词，再把怎么拿、怎么打开、怎么用拍清楚。比如介绍随行杯，先拍手指翻起提手，再拉远展示单手提杯。测评结论由你提供真实使用结果，也可以单独生成旁白，或只重拍一个产品演示镜头。"
 summary: "选择开箱、试用、测评或真人口播，按秒对照画面与台词。"
-metadata: {"version": "2.3.2", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.2", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["真人感UGC", "UGC商品种草", "AI短片创作", "开箱视频", "产品演示", "种草视频", "可灵4.5"]
 ---
 

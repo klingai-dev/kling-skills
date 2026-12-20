@@ -6,6 +6,7 @@ description: "可灵4.5抢先体验！！！把短剧、漫剧或广告脚本按
 version: 2.2.2
 summary: "自动拆镜，导入 Excel 修改后按镜号选择返修。"
 metadata:
+  tags: "github"
   display_name: "可灵4.5可编辑故事板｜AI分镜生成与分镜脚本"
   distribution_channel: "github"
 tags: ["可编辑故事板", "AI分镜生成", "分镜脚本", "剧本分镜", "分镜表", "关键帧", "可灵4.5"]

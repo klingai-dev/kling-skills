@@ -6,7 +6,7 @@ summary: 把创意和参考素材整理为可复制的 V4 视频提示词，可�
 version: 2.0.2
 description: 为可灵 4.0 或 V4 Flash 编写、优化视频提示词，适用于文字创意、图生视频、关键帧、多素材参考、角色对白和原片局部编辑。默认直接交付可复制的提示词，无需账号。用户同时或随后要求生成视频时，使用随包脚本预览请求，经用户确认后通过可灵 B 端 API 提交、查单并下载成片。
 permissions: [env, network, shell]
-metadata: {"openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY"}, "distribution_channel": "github", "version": "2.0.2"}
+metadata: {"tags": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY"}, "distribution_channel": "github", "version": "2.0.2"}
 ---
 
 # 可灵 4.0 视频提示词优化

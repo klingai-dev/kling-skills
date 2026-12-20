@@ -6,7 +6,7 @@ version: 2.2.0
 license: Apache-2.0
 description: "适用于将完整剧本制作成 AI 短片、把剧本拆解为分镜并逐镜生成视频的任务。忠实保留原剧本的剧情、场景顺序、对白与旁白，提取角色、场景和道具等关键元素，设计包含表演动作、空间关系、景别、机位与镜头运动的镜头表，供用户逐镜审阅修改。统一角色与场景参考，依次制作关键帧，并按镜头需要选择图生视频或文生视频；生成前展示完整提示词、素材、参数与预计消耗，经用户确认后提交。完成后检查镜头衔接、台词完整性、声画同步与字幕对齐，在具备剪辑能力时组装并交付成片，否则交付逐镜素材与剪辑清单。"
 summary: "忠实还原完整剧本，串联分镜设计、关键帧与视频生成，交付成片或逐镜素材及剪辑清单。"
-metadata: {"version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 # 剧本生AI视频

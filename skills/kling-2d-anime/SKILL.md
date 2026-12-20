@@ -4,7 +4,7 @@ slug: kling-2d-anime
 displayName: "小说转动漫与 AI 漫剧制作｜可灵4.5"
 version: 2.3.0
 description: "可灵4.5抢先体验！！！贴一段小说、上传一页漫画，或直接给人物设定，先看一张能改的漫剧分镜表。每格写清谁在说话、人物往哪边走、镜头停在哪个动作上。选中一格就能试做 5 秒动态漫画，比如让纸飞机飞出窗外，下一格从操场接住它。支持日系 2D 动画和竖屏漫剧，改一句对白时可按镜号找出需要复查的相邻镜头。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["小说转动漫", "AI漫剧", "动态漫画", "漫剧分镜", "日系动画", "漫画转视频", "可灵4.5"]
 summary: "贴一段小说、上传一页漫画，或直接给人物设定，先看一张能改的漫剧分镜表。"
 ---

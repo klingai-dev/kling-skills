@@ -7,7 +7,7 @@ summary: "把一段古风小说或对手戏拍成 3D 国漫古装短剧。"
 description: "可灵4.5抢先体验！！！把一段古风小说或对手戏拍成 3D 国漫古装短剧。先定人物造型、服饰和道具，再拆成远景交代、双人过招、特写揭晓。比如师兄递出一枚玉佩，下一镜会核对接玉佩的是哪只手、剑还在谁腰间。可先用角色图试做一镜，选定后继续拍，支持按场次修改对白和镜头。适合仙侠、武侠和古装漫剧。"
 tags: ["3D国漫", "古装短剧", "仙侠短剧", "小说转漫剧", "国风动画", "角色一致性", "可灵4.5"]
 permissions: ["env", "network", "shell"]
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}}
 ---
 # 3D国漫古装短剧与仙侠分镜｜可灵4.5
 

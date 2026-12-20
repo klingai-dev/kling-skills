@@ -9,7 +9,7 @@ description: |-
   将长镜头拆段并串行生成，提取上一段真实尾帧作为下一段首帧，逐段复核产品朝向、相机运动与接点连续性。
   适合重视跨段衔接的连续长镜头制作；仅需单段独立视频、普通多镜头剪辑或转场特效时，不优先使用本技能。
 summary: "以真实尾帧作为下一段首帧，串行制作一镜到底式广告，保持产品方向、相机运动和接点连续。"
-metadata: {"version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 # 一镜到底广告短片视频生成

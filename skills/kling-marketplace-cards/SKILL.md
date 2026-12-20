@@ -6,7 +6,7 @@ version: 2.4.2
 license: Apache-2.0
 description: "可灵4.5抢先体验！！！用一张商品实拍图做电商套图。先看白底主图、卖点图、细节图、场景图和详情页横幅的五图方案，再选需要的图片生成。任选一张接拍 5 秒商品展示视频，比如让镜头沿杯身纹理移动，最后停在商标上。有现成主图就直接复用，也能参考改图，只换场景或返修一张。适合淘宝、天猫、京东新品上架以及亚马逊 A+ 和 Shopify 商品页。"
 summary: "用一张商品图规划五张上架图，任选一张接拍 5 秒展示视频。"
-metadata: {"version": "2.4.2", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.4.2", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["电商套图", "商品图转视频", "电商上架素材", "参考改图", "电商主图", "电商详情页", "可灵4.5"]
 ---
 

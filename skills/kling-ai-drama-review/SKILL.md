@@ -6,7 +6,7 @@ version: 2.3.2
 license: Apache-2.0
 description: "可灵4.5抢先体验！！！提交国内短剧、微短剧或漫剧成片，按集号和时间码排查角色变脸、服装穿帮、剧情断裂、字幕错误和音画不同步。每条问题附上原片证据、修改建议和复核条件，按严重程度排列，证据不足的片段单独标记。比如上一镜还戴着的耳环突然消失，可以对照前后镜头定位。拿到修改版后逐条复查，也可选一镜用可灵4.5试拍整改效果。"
 summary: "按严重程度、集号和时间码整理问题证据及复审清单。"
-metadata: {"version": "2.3.2", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.2", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["短剧审片", "穿帮检测", "字幕校对", "音画同步", "漫剧审片", "视频审片", "可灵4.5"]
 ---
 

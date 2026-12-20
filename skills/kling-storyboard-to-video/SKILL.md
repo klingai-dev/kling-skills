@@ -6,7 +6,7 @@ version: 2.2.0
 license: Apache-2.0
 description: "将已确认的剧本分镜或故事板转为视频制作任务，支持读取 Excel、Markdown、图片故事板，以及可灵可编辑故事板导出的清单。沿用原有镜号、镜头描述、动作顺序和剪辑切点，核对关键帧、参考素材、镜头时长与对白声音要求，按素材情况选择图生视频或文生视频。适用于按既定分镜逐镜制作、故事板动态化及指定镜头补做或返修；生成前展示提示词、任务数和预计消耗，经用户确认后提交，并按原顺序整理镜头素材、检查衔接与记录交付状态，不擅自重写已确认的剧情和镜头设计。"
 summary: "读取已确认的剧本分镜或故事板，可直接承接可灵可编辑故事板导出的清单；保留镜号、镜头描述、动作顺序和切点，核对参考图、时长与声音要求，经用户确认后逐镜生成视频，并按原顺序整理素材与返修记录。"
-metadata: {"version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 # 剧本故事板转视频

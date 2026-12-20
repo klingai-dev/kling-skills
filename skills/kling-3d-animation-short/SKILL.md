@@ -6,7 +6,7 @@ version: 2.2.0
 license: Apache-2.0
 description: "把一句话故事或已有剧本制作成 3D 动画短片，也可以沿用你提供的角色图。先用角色三视图和表情参考确定造型、服装与材质，再用空场景图确定布景和光线。分镜表逐镜写明时长、动作、机位和对白，还会记录角色从哪边出画、手里拿着什么，方便检查下一镜能否接上。你可以先审分镜，再选镜头调用可灵视频生成关键帧和视频片段。角色走样或动作不连贯时，可按镜号单独返修。"
 summary: "把故事或剧本逐镜做成 3D 动画。用角色三视图和场景参考统一造型与光线，交付可审改的分镜表、关键帧和视频片段。支持按镜号调整表演、机位或动作衔接。"
-metadata: {"version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 # 可灵3D 动画短片

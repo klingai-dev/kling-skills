@@ -5,7 +5,7 @@ displayName: "短剧剧本创作与真人短剧分镜｜可灵4.5"
 version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！用一句人物冲突写一集 90 秒竖屏短剧。先看悬念、误会、反转三个开场，再把选中的版本写成分场剧本、人物对白和短剧分镜表。比如“她刚签完辞职信，老板却叫了她一声董事长”，可以把身份揭晓放在开头，也可以留到结尾。支持按角色调整台词、检查每场时长，选一场做真人短剧试镜。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["短剧剧本", "真人短剧", "短剧分镜", "反转剧情", "竖屏短剧", "分场对白", "可灵4.5"]
 summary: "用一句人物冲突写一集 90 秒竖屏短剧。"
 ---

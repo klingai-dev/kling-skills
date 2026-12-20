@@ -5,7 +5,7 @@ displayName: "带货视频脚本与商品分镜｜可灵4.5"
 version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！给一张商品图和一个真实卖点，写出 15 秒、30 秒或 45 秒的带货视频脚本。15 秒突出一个卖点，30 秒演示怎么用，45 秒讲完整的使用体验。比如拍折叠伞，先看通勤包里还剩多少空间，再拍收伞、装包、拉上拉链和单手取伞。可选三种开场，导出商品分镜表和口播字幕。缺少依据的卖点会标出来，还能用可灵4.5 试拍或生成单段 45 秒视频。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["商品带货脚本", "带货脚本", "口播文案", "短视频脚本", "商品分镜", "产品演示", "可灵4.5"]
 summary: "给一张商品图和一个真实卖点，写出 15 秒、30 秒或 45 秒的带货视频脚本。"
 ---

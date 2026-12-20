@@ -5,7 +5,7 @@ displayName: "角色设定卡与人物三视图｜可灵4.5"
 version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！给一张定妆照或一段人物描写，整理成可交给画师和分镜师的角色卡。把脸型、发际线、体态和服装细节分开记录，照片里看不见的背面留给你确认。正面、侧面和背面共用一套识别特征，还能选一张定妆图试拍转头镜头，检查人物在不同角度是否像同一个人。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["角色卡", "角色设定", "人物三视图", "角色一致性", "定妆照", "漫剧", "可灵4.5"]
 summary: "给一张定妆照或一段人物描写，整理成可交给画师和分镜师的角色卡。"
 ---

@@ -5,7 +5,7 @@ displayName: "AI角色设计与人物换装｜可灵4.5"
 version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！从人物小传或定妆照出发，给同一角色做不同造型。比如给一位年轻修表师设计工作装、下班便服和雨天外套，保留脸型、发色和体态。先看换装对照表，再选一套生成全身图或表情特写。还可以用 5 秒抬手看表的动作，检查袖口、手表和脸部细节。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["角色设计", "AI换装", "人设图", "表情设计", "定妆照", "角色一致性", "可灵4.5"]
 summary: "从人物小传或定妆照出发，给同一角色做不同造型。"
 ---

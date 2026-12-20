@@ -5,7 +5,7 @@ displayName: "AI场景设计与空间改图｜可灵4.5"
 version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！用一段文字设计短剧场景，或在原图上只改布景和光线。比如把白天的旧书店改成雨夜，固定门窗、过道和柜台，只换窗外天气与台灯亮度。先看保留项和修改项，再选一个版本生成参考图，也能从门口缓慢推向柜台，试拍 5 秒空镜。"
-metadata: {"version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["场景设计", "场景一致性", "布景设计", "局部改图", "光影调整", "影视概念图", "可灵4.5"]
 summary: "用一段文字设计短剧场景，或在原图上只改布景和光线。"
 ---

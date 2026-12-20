@@ -6,7 +6,7 @@ version: 2.2.0
 license: Apache-2.0
 description: "诊断短剧剧本的首集钩子、人物动机、场次因果与制作可行性，适用于大纲评估、前三集打磨、全稿诊断及改稿复审。结合场号与原句定位问题，重点检查冲突建立、信息释放、情绪节奏、人物行为逻辑与后续伏笔衔接，区分结构缺口、节奏问题和制作成本风险。输出按优先级排序的诊断结论与可执行的修改建议，仅在用户要求时提供原句与改写对照，并在复审时核对修改对后续剧情的影响。如需验证关键场面的视觉表达，可按需提供概念帧或示范镜头，辅助比较场面调度与动作设计；所有诊断仍以原稿证据为依据。"
 summary: "诊断短剧剧本的首集钩子、人物动机、场次因果与制作可行性，提供带原文定位的改稿建议及可选示范镜头。"
-metadata: {"version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 # 短剧剧本医生

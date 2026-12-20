@@ -6,7 +6,7 @@ version: 2.2.0
 license: Apache-2.0
 description: "可以一句话把16:9横屏短剧、访谈或商品视频改成 9:16 竖版，也支持竖转横和 1:1 方版。可以从成片、分镜或单张画面开始。转换时逐镜检查人物的脸、手里的商品和字幕是否会被裁掉。单人近景优先用原画面重新取景，双人对话挤不进竖屏时可拆成两个近景，竖转横缺少两侧背景时可补画。你可以先看逐镜改版方案，只对确认的镜头调用可灵视频模型生成目标画幅关键帧或视频片段。有原片时按原时间码对齐原声和已有字幕，并标出重新生成的镜头。"
 summary: "将成片、分镜或静帧改为横屏、竖屏或方版。逐镜判断能否直接裁切，以及哪里需要拆镜或补背景，兼顾人物、商品和字幕。可先审构图方案，再选镜头生成关键帧或视频片段。"
-metadata: {"version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 # 可灵横竖屏智能转换
