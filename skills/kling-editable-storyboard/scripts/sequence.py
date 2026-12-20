@@ -40,8 +40,8 @@ def groups(doc):
         if key.casefold() in shot_ids or key.casefold() in {k.casefold() for k in groups_by_id}:
             raise ValueError(key + " 编号与镜号冲突，或包含不相邻的镜头。")
         duration = sum(timing(s) for s in group)
-        if duration != int(duration) or not 3 <= duration <= 30:
-            raise ValueError(f"{key} 共 {clock(duration)} 秒；当前视频入口需要 3–30 整秒，请调整分组。")
+        if duration != int(duration) or not 3 <= duration <= 45:
+            raise ValueError(f"{key} 共 {clock(duration)} 秒；规划需 3–45 整秒（4.0 提交最多 30 秒），请调整分组。")
         take = doc.get("clip_takes", {}).get(key, 1)
         if type(take) is not int or take < 1:
             raise ValueError(key + " 的版本必须是正整数")

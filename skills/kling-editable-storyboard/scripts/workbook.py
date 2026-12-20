@@ -199,5 +199,19 @@ def apply(path, doc, edited):
         if not sequence.approved(result):
             result.pop("approval", None)
         write_json(path, result)
+    # Compare by stable ID, not Excel row position. Only propose previews.
+    candidates = []
+    for shot in result["shots"]:
+        name = shot["id"]
+        old = original.get(name)
+        if not old or any(shot.get(k) != old.get(k) for k in VISUAL):
+            kinds = ["image", "video"]
+        elif any(shot.get(k) != old.get(k) for k in MOTION):
+            kinds = ["video"]
+        else:
+            continue
+        candidates.append({"shot": name, "clip": shot.get("clip_id"), "review": kinds,
+                           "preview_args": [[kind,"--project",str(path),"--item",name,"--dry-run"] for kind in kinds]})
     return {"changed": changed, "removed": removed, "reordered": [s["id"] for s in result["shots"]] != list(original),
-            "reused_frames_to_replace": needs_frame, "approved": sequence.approved(result)}
+            "reused_frames_to_replace": needs_frame, "approved": sequence.approved(result),
+            "regeneration_candidates": candidates, "generation_tasks": 0}

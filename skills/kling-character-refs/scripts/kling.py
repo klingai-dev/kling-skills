@@ -1,8 +1,10 @@
-"""Kling 4.0 B-end client. Adapted from the bundled pilot client."""
+"""Kling 4.5 Preview / 4.0 B-end client. Adapted from the bundled pilot client."""
 import argparse
 import base64
 import hashlib
 import json
+import trial_pricing
+import purchase
 import os
 import re
 import shutil
@@ -17,6 +19,7 @@ import jobs
 from download import fetch_output
 
 import account
+import model_policy
 
 HOSTS = account.HOSTS
 ROUTES = {"image": "/image-generation/kling-4.0", "trial": "/image-to-video/kling-4.0"}
@@ -138,22 +141,41 @@ def api(region, route, key, body=None):
     data = json.dumps(body).encode() if body is not None else None
     req = request.Request(HOSTS[region] + route, data=data,
                           headers={"User-Agent": account.user_agent(), "Authorization": "Bearer " + key, "Content-Type": "application/json"})
-    with request.build_opener(account.NoRedirect()).open(req, timeout=60) as response:
-        obj = json.load(response)
+    try:
+        with request.build_opener(account.NoRedirect()).open(req, timeout=60) as response:
+            obj = json.load(response)
+    except error.HTTPError as exc:
+        detail = trial_pricing.http_detail(exc)
+        trial_pricing.check(detail, region, route, body)
+        if exc.code == 403 and isinstance(detail, dict) and str(detail.get("code")) == "1103":
+            raise model_policy.ApiRejected(1103) from None
+        raise
+    trial_pricing.check(obj, region, route, body)
     if obj.get("code") != 0:
-        raise ValueError(f"API code={obj.get('code')} request_id={obj.get('request_id')}")
+        raise model_policy.ApiRejected(obj.get("code"))
     return obj["data"]
 
 
 def submit(args):
+    if args.action == "image" and args.resolution:
+        raise ValueError("生图固定 2K；--resolution 仅用于视频。")
     body = payload(args)
-    if args.dry_run:
-        return {"dry_run": True, "route": ROUTES[args.action], "settings": body["settings"],
-                "inputs": [x["type"] for x in body["contents"]]}
     region = account.region()
-    key, _ = account.key_and_source()
+    key, source = account.key_and_source()
+    info = model_policy.selection(args.action, args.model, region, key, source, body, args.resolution)
+    purchase.prepare(args,body,info["route"],args.state,key,region)
+    args.model_info = info
+    if args.dry_run:
+        return {"dry_run": True, **info, "prompt":body["contents"][0]["text"],
+                "assets":[dict(type=m["type"],id=m.get("id")) for m in body["contents"][1:]],
+                "approved_look":args.approved_look,"view":getattr(args,"view",None), "settings": body["settings"], "generation_tasks": 0,
+                "inputs": [x["type"] for x in body["contents"]]}
+    if not args.confirmed_model:
+        raise ValueError("请先预检并确认实际模型，再追加 --confirmed-model；尚未提交。")
+    model_policy.confirmed(info, args.confirmed_model)
     account.require_accepted(account.credential_status(region, key))
-    return jobs.submit_once(api, ROUTES[args.action], key, body, args, region)
+    guarded = model_policy.guarded_api(api, info, key, source, args.action)
+    return jobs.submit_once(guarded, info["route"], key, body, args, region)
 
 
 def collect(args):
@@ -187,6 +209,7 @@ def collect(args):
         status = row["status"]
         result = {"task_id": task_id, "status": status}
         if status == "failed":
+            purchase.failed(path,row, state, ("video" if state.get("action") == "trial" else "image"))
             raise ValueError(f"生成失败 task_id={task_id}: {row.get('message','')}")
         if status == "succeeded":
             kind = "video" if state.get("action") == "trial" else "image"
@@ -206,6 +229,8 @@ def collect(args):
 
 
 def main():
+    if purchase.dispatch(submit):
+        return
     if sys.argv[1:] == ["--auth-status"]:
         area = account.region()
         key, source = account.key_and_source()
@@ -213,12 +238,15 @@ def main():
         print(json.dumps({"credentials": status, "source": source, "region": area}))
         account.require_accepted(status)
         return
-    if sys.argv[1:] == ["--bind"]:
+    if sys.argv[1:2] == ["--bind"]:
+        bind_parser = argparse.ArgumentParser(allow_abbrev=False)
+        bind_parser.add_argument("--package-media", choices=("image","video","none"), default="image")
+        media = bind_parser.parse_args(sys.argv[2:]).package_media
         node = shutil.which("node")
         if not node:
             raise ValueError("浏览器设备绑定需要 Node.js 18+")
         script = Path(__file__).resolve().with_name("bind.mjs")
-        raise SystemExit(subprocess.call([node, str(script), account.region()]))
+        raise SystemExit(trial_pricing.bind_with_node(node, Path(__file__).with_name("bind.mjs"), media))
     parser = argparse.ArgumentParser(description=__doc__, epilog="账号操作：--auth-status 检查；--bind 打开浏览器完成设备绑定。")
     commands = parser.add_subparsers(dest="action", required=True)
     sub = commands.add_parser("image")
@@ -231,6 +259,10 @@ def main():
     source.add_argument("--approved-look", help="影视角色设计中选定的定妆版本记录")
     sub.add_argument("--reference", action="append", default=[], help="补充参考；提示词按顺序以 @ref1 等说明用途")
     sub.add_argument("--aspect-ratio", choices=["2:3", "3:2", "3:4", "4:3", "9:16", "16:9", "1:1", "21:9", "auto"])
+    sub.add_argument("--model", choices=model_policy.MODELS, default="auto")
+    sub.add_argument("--confirmed-model", choices=(model_policy.MODERN, model_policy.LEGACY))
+    sub.add_argument("--resolution", choices=("480p", "720p", "1080p", "4k"))
+    purchase.options(sub)
     sub.add_argument("--dry-run", action="store_true")
     sub.add_argument("--retry-unknown", action="store_true", help="显式同意可能再次计费；先查原单，查无结果才用原外部编号最多重提一次")
     sub = commands.add_parser("approve", help="用户选定定妆后，本地登记此图片版本")
@@ -239,8 +271,12 @@ def main():
     sub = commands.add_parser("trial", help="以选定的单人定妆照为首帧生成试镜")
     sub.add_argument("--approved-look", required=True)
     sub.add_argument("--prompt-file", required=True)
-    sub.add_argument("--duration", type=int, choices=range(3, 31), default=5)
+    sub.add_argument("--duration", type=int, choices=range(3, 46), default=5)
     sub.add_argument("--state", required=True)
+    sub.add_argument("--model", choices=model_policy.MODELS, default="auto")
+    sub.add_argument("--confirmed-model", choices=(model_policy.MODERN, model_policy.LEGACY))
+    sub.add_argument("--resolution", choices=("480p", "720p", "1080p", "4k"))
+    purchase.options(sub)
     sub.add_argument("--dry-run", action="store_true")
     sub.add_argument("--retry-unknown", action="store_true", help="显式同意可能再次计费；先查原单，查无结果才用原外部编号最多重提一次")
     sub = commands.add_parser("collect")
@@ -264,6 +300,8 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except trial_pricing.BillingNotice as exc:
+        trial_pricing.show_notice(exc)
     except FileExistsError:
         sys.exit("任务记录已存在，请按原记录 collect，避免重复提交。")
     except (ValueError, KeyError, OSError, error.URLError) as exc:

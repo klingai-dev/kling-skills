@@ -71,8 +71,8 @@ def payload(root, doc, shot, kind):
                             (shot.get("opening") or "本镜第一个可见动作发生前的姿态"), *notes])
         return image_request(root, prompt, refs, doc.get("aspect_ratio", "16:9"))
     seconds = shot["seconds"]
-    if int(seconds) != seconds or not 3 <= seconds <= 30:
-        raise ValueError("单个动态预览支持 3–30 整秒。保留故事板原时长，与用户确定如何拆镜或调整。")
+    if int(seconds) != seconds or not 3 <= seconds <= 45:
+        raise ValueError("动态预览规划支持 3–45 整秒，正式提交再按模型校验（4.0 最多 30 秒）。保留故事板原时长，与用户确定如何拆镜或调整。")
     first = frame_state(root, doc, shot)
     if not first.get("artifact"):
         raise ValueError("请先取得并核对本版首帧，再生成动态预览。")

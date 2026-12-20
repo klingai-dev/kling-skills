@@ -4,7 +4,7 @@ import { setSkillVersion } from './shared/auth.mjs';
 const consoles = { cn: 'https://klingai.com', sg: 'https://kling.ai' };
 const region = process.argv[2];
 if (!Object.hasOwn(consoles, region)) throw new Error('Region must be cn or sg');
-setSkillVersion('2.0.0');
+setSkillVersion();
 try {
   await runDeviceBindFlow({ bindBase: consoles[region] });
   console.log('凭证已保存，请运行 --auth-status 检查。');

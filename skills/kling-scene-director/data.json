@@ -4,5 +4,6 @@
   "original_component": "scene-director",
   "media_actions": [
     "image"
-  ]
+  ],
+  "version": "2.3.0"
 }

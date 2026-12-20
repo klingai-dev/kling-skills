@@ -15,7 +15,8 @@ import { bindRejectReason, logAuthStart, logSkillEvent } from './events.mjs';
 
 const DEFAULT_BIND_INIT = '/console/api/auth/skill/init-sessions';
 const DEFAULT_BIND_EXCHANGE = '/console/api/auth/skill/exchange';
-const DEFAULT_BIND_SKILL_ID = 'Kling-Provider-Skill';
+import { userAgentName as declaredName } from './source.mjs';
+const DEFAULT_BIND_SKILL_ID = declaredName || SKILL_USER_AGENT_NAME;
 const DEFAULT_BIND_SCOPE = 'kling.openapi.invoke';
 const DEFAULT_BIND_FETCH_TIMEOUT_MS = 30000;
 const DEFAULT_BIND_TIMEOUT_MS = 180000;
@@ -298,7 +299,7 @@ export async function runAccountBindInitVerify(options) {
   if (!clientInstanceId) {
     throw makeBindFlowError('identity.clientInstanceId is required / 缺少 identity.clientInstanceId', { code: 'MISSING_CLIENT_INSTANCE_ID' });
   }
-  const userAgent = String(options.userAgent || `${SKILL_USER_AGENT_NAME}/unknown`);
+  const userAgent = String(options.userAgent || `${SKILL_USER_AGENT_NAME}/${getSkillVersion()}`);
   const skillVersion = String(options.skillVersion || getSkillVersion());
   const onLog = typeof options.onLog === 'function' ? options.onLog : () => {};
   const onInitSession = options.onInitSession;
@@ -363,7 +364,7 @@ export async function runAccountBindHttpSequence(options) {
   const bindBase = normalizeBindBase(options.bindBase);
   const exchangePath = options.exchangePath || DEFAULT_BIND_EXCHANGE;
   const timeoutMs = Math.max(1000, Number(options.timeoutMs ?? DEFAULT_BIND_TIMEOUT_MS));
-  const userAgent = String(options.userAgent || `${SKILL_USER_AGENT_NAME}/unknown`);
+  const userAgent = String(options.userAgent || `${SKILL_USER_AGENT_NAME}/${getSkillVersion()}`);
   const onLog = typeof options.onLog === 'function' ? options.onLog : () => {};
   const {
     sessionId,

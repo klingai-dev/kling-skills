@@ -2,6 +2,7 @@
 import argparse
 import base64
 import json
+import trial_pricing
 import shutil
 import subprocess
 import sys
@@ -140,7 +141,9 @@ def api(region, route, key, body=None):
     try:
         with request.build_opener(account.NoRedirect()).open(req, timeout=60) as response:
             obj = json.load(response)
+            trial_pricing.check(obj, region, route, body)
     except error.HTTPError as exc:
+        trial_pricing.check(trial_pricing.http_detail(exc),region,route,body)
         raise ValueError(f"可灵接口返回 HTTP {exc.code}") from exc
     if str(obj.get("code")) != "0":
         raise ValueError(f"API code={obj.get('code')} request_id={obj.get('request_id')}")
@@ -207,6 +210,7 @@ def collect(args):
                         result["file"] = str(target.resolve())
                     return result
                 if status == "failed":
+                    trial_pricing.failed(row,state,"video")
                     raise ValueError(f"生成失败，任务号 {task_id}。{row.get('message') or ''}")
                 if status not in ("submitted", "processing"):
                     return result
@@ -220,7 +224,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("auth", help="只读查看账号状态与区域")
-    commands.add_parser("bind", help="用浏览器绑定当前账号")
+    commands.add_parser("bind", help="用浏览器绑定当前账号").add_argument("--package-media",choices=("image","video","none"),default="video")
     for name in ENDPOINTS:
         sub = commands.add_parser(name)
         sub.add_argument("--prompt-file", required=True)
@@ -262,7 +266,7 @@ def main():
         node = shutil.which("node")
         if not node:
             parser.error("浏览器绑定需要 Node.js 18+")
-        raise SystemExit(subprocess.call([node, str(Path(__file__).with_name("bind.mjs")), account.region()]))
+        raise SystemExit(trial_pricing.bind_with_node(node,Path(__file__).with_name("bind.mjs"),args.package_media))
     if args.action == "auth":
         region = account.region()
         key, source = account.key_and_source()
@@ -279,6 +283,8 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except trial_pricing.BillingNotice as exc:
+        trial_pricing.show_notice(exc)
     except FileExistsError:
         sys.exit("该任务记录已存在，请用 collect 查询原单。")
     except (ValueError, KeyError, OSError) as exc:

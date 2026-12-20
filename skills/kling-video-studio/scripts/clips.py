@@ -41,7 +41,10 @@ def inspect(binary, path):
 
 
 def boundary(binary, source, direction, dest):
-    output = ["-map", "0:V:0", "-an", "-vsync", "0", "-update", "1", str(dest)]
+    # Video Studio 2.1.2: modern FFmpeg removed the old global sync option.
+    options = run(binary, ['-h','full'], capture=True)
+    sync = ['-fps_mode','passthrough'] if b'-fps_mode' in options.stdout + options.stderr else ['-vsync','0']
+    output = ["-map", "0:V:0", "-an", *sync, "-update", "1", str(dest)]
     if direction == "before":
         run(binary, [*input_args(source), "-frames:v", "1", *output])
     else:

@@ -1,4 +1,5 @@
 {
   "user_agent_name": "product-photoshoot",
-  "channel": "github"
+  "channel": "github",
+  "version": "2.3.0"
 }

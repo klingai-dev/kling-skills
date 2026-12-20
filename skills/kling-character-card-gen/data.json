@@ -4,5 +4,6 @@
   "original_component": "character-card-gen",
   "media_actions": [
     "image"
-  ]
+  ],
+  "version": "2.3.0"
 }

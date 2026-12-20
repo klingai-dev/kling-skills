@@ -59,6 +59,6 @@ python3 "$VIDEO" collect --state jobs/text.json --wait 60 --output text-v1.mp4
 
 生成超时、状态处理中或下载中断时，用原 state 再次 collect。创建结果不明确时用外部任务号核对原单。若用户在控制台核实过系统任务号，可使用 `collect --state jobs/text.json --task-id "$TASK_ID"`。作废尚未提交的预览可用 `cancel-review --state jobs/text.json`。这条命令只撤销本地预览。领取成片时优先保存本地副本，媒体链接有有效期。
 
-## GitHub（skills.sh） 来源
+## GitHub 来源
 
-安装包 `data.json` 固定 `channel=github`。可灵绑定、账号检查、生成、查单请求的 User-Agent 均包含该渠道。宿主可识别时单独写入 `host`，例如 `kling-v4-video-prompt-optimizer/2.0.0 (host=cursor; channel=github)`。无法识别宿主时仅带渠道。`DO_NOT_TRACK=1` 关闭两项来源标记。单纯下载尚未运行的次数应查看 GitHub（skills.sh） 平台统计。
+安装包 `data.json` 固定 `channel=github`。可灵绑定、账号检查、生成、查单请求的 User-Agent 均包含该渠道。宿主可识别时单独写入 `host`，例如 `kling-v4-video-prompt-optimizer/2.0.2 (host=cursor; channel=github)`。无法识别宿主时仅带渠道。`DO_NOT_TRACK=1` 关闭两项来源标记。单纯下载尚未运行的次数应查看 GitHub 平台统计。

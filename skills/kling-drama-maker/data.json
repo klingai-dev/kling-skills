@@ -5,5 +5,6 @@
   "media_actions": [
     "image",
     "animate"
-  ]
+  ],
+  "version": "2.3.0"
 }

@@ -129,7 +129,7 @@ export function writeCredentialsProfile(profile, apiKey, extra = {}) {
   writePrivateFile(path, lines.join('\n').trimEnd() + '\n');
   return path;
 }
-const DEFAULT_SKILL_VERSION = '2.0.0';
+const DEFAULT_SKILL_VERSION = JSON.parse(readFileSync(new URL('../../_meta.json', import.meta.url), 'utf8')).version;
 let skillVersion = DEFAULT_SKILL_VERSION;
 export function setSkillVersion(version) {
   skillVersion = String(version || DEFAULT_SKILL_VERSION);

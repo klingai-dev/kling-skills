@@ -66,6 +66,9 @@ def assign_task(path, state, row):
     return state
 
 
+import trial_pricing
+
+
 def submit_once(api, route, key, body, args, region):
     path = Path(args.state)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -84,6 +87,10 @@ def submit_once(api, route, key, body, args, region):
             row = api(region, route, key, body)
             if not isinstance(row, dict) or not row.get("id"):
                 raise ValueError("未返回任务号")
+        except trial_pricing.BillingNotice as exc:
+            state.update(status="rejected", billing_reason=exc.info["billing_reason"])
+            save(path, state)
+            raise
         except Exception as exc:
             # Preserve the receipt even if the connection failed after the server accepted the POST.
             raise ValueError(f"提交结果待核对（{exc}）；请先用 collect --state {path} 查询原单") from exc

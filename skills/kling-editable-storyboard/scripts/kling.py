@@ -1,6 +1,8 @@
 """Generate, resume and review individual items in a Kling project."""
 import argparse
 import json
+import trial_pricing
+import purchase
 import os
 import shutil
 import subprocess
@@ -8,9 +10,10 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from urllib import parse, request
+from urllib import parse, request, error
 
 import account
+import model_policy
 import project
 import sequence
 from mediaio import current, https_url, request_fingerprint, state_path, write_json
@@ -22,38 +25,77 @@ def api(area, route, key, payload=None):
     body = None if payload is None else json.dumps(payload).encode()
     req = request.Request(account.HOSTS[area] + route, data=body, headers={
         "User-Agent": account.user_agent(), "Authorization": "Bearer " + key, "Content-Type": "application/json"})
-    with request.build_opener(account.NoRedirect()).open(req, timeout=60) as response:
-        data = json.load(response)
+    try:
+        with request.build_opener(account.NoRedirect()).open(req, timeout=60) as response:
+            data = json.load(response)
+    except error.HTTPError as exc:
+        detail = trial_pricing.http_detail(exc)
+        trial_pricing.check(detail, area, route, payload)
+        if exc.code == 403 and isinstance(detail, dict) and str(detail.get("code")) == "1103":
+            raise model_policy.ApiRejected(1103) from None
+        raise
+    trial_pricing.check(data, area, route, payload)
     if data.get("code") != 0:
-        raise ValueError(f"API code={data.get('code')} request_id={data.get('request_id')}")
+        raise model_policy.ApiRejected(data.get("code"))
     return data["data"]
 
 
-def submit(root, doc, item, kind, dry):
+def submit(root, doc, item, kind, dry, model="auto", resolution=None, confirmed_model=None, request_args=None):
     payload = project.payload(root, doc, item, kind)
-    fingerprint = request_fingerprint(payload)
+    fingerprint = request_fingerprint(payload)  # Content revision: do not include model settings.
     state_file = state_path(root, item, kind)
-    if dry:
-        return {"dry_run": True, "route": ROUTES[kind], "settings": payload["settings"],
-                "inputs": [part["type"] for part in payload["contents"]]}
-    if state_file.exists():
+    if not dry and state_file.exists():
         state = json.loads(state_file.read_text(encoding="utf-8"))
         if state.get("fingerprint") != fingerprint:
             raise ValueError(f"本版本的生成内容已变更。如需重新生成，先更新 {kind}_take。")
+        original = state.get("model", model_policy.LEGACY)
+        if confirmed_model and confirmed_model != original:
+            raise ValueError("本版本已有其他模型的原单，请先 collect 核对，不可改模型重发。")
         return {"existing": True, **state}
     area = account.region()
-    key, _ = account.key_and_source()
+    key, source = account.key_and_source()
+    if kind == "image" and resolution:
+        raise ValueError("生图固定 2K；--resolution 仅用于视频。")
+    info = model_policy.selection(kind, model, area, key, source, payload, resolution)
+    extra={}
+    if request_args is not None:
+        purchase.prepare(request_args,payload,info["route"],state_file,key,area)
+        if dry:
+            extra=dict(prompt=payload["contents"][0]["text"],item=item["id"],
+                       take=item.get(kind+"_take",1),project=str(request_args.project),
+                       assets=[dict(type=m["type"],id=m.get("id")) for m in payload["contents"][1:]])
+    if dry:
+        return {"dry_run": True, **extra, **info, "settings": payload["settings"], "generation_tasks": 0,
+                "inputs": [part["type"] for part in payload["contents"]]}
+    if not confirmed_model:
+        raise ValueError("请先预检并确认实际模型，再追加 --confirmed-model；尚未提交。")
+    model_policy.confirmed(info, confirmed_model)
     account.require_accepted(account.credential_status(area, key))
     state_file.parent.mkdir(parents=True, exist_ok=True)
     state = {"item": item["id"], "kind": kind, "region": area, "fingerprint": fingerprint,
-             "take": item.get(kind + "_take", 1), "status": "submission_unknown"}
+             "request_sha256": request_fingerprint(payload), "settings": payload["settings"],
+             "take": item.get(kind + "_take", 1), "status": "submission_unknown", **info}
+    import uuid
+    state["external_task_id"] = uuid.uuid4().hex
+    import once_gate
+    once_gate.commit(state_file, area, key, info["route"])
     with state_file.open("x", encoding="utf-8") as f:
         json.dump(state, f)
         f.flush()
         os.fsync(f.fileno())
-    data = api(area, ROUTES[kind], key, payload)
-    if not data.get("id"):
-        raise ValueError("提交状态未知，请核对原区域控制台任务记录后续查。")
+    if request_args is not None:
+        purchase.capture(request_args,state_file,state,key)
+    payload.setdefault("options", {})["external_task_id"] = state["external_task_id"]
+    guarded = model_policy.guarded_api(api, info, key, source, kind)
+    try:
+        data = guarded(area, info["route"], key, payload)
+    except trial_pricing.BillingNotice as exc:
+        state.update(status="rejected", billing_reason=exc.info["billing_reason"])
+        write_json(state_file, state)
+        purchase.notice(state_file,state,exc)
+        raise
+    if not isinstance(data, dict) or not data.get("id"):
+        raise ValueError("提交状态未知，请 collect 核对原任务，不可换模型重发。")
     state.update(task_id=str(data["id"]), status=data.get("status", "submitted"))
     write_json(state_file, state)
     return state
@@ -87,14 +129,32 @@ def download(root, state, url):
             tmp.unlink(missing_ok=True)
 
 
+def key_from_account():
+    key, _ = account.key_and_source()
+    if not key:
+        account.require_accepted("missing")
+    return key
+
+
 def collect(root, item, kind, wait, take):
     path = state_path(root, item, kind, take)
     state = json.loads(path.read_text(encoding="utf-8"))
     if state.get("artifact") and (root / state["artifact"]).is_file():
         return state
     task_id = state.get("task_id")
+    if not task_id and state.get("external_task_id"):
+        rows = api(state["region"], "/tasks?" + parse.urlencode({"external_task_ids": state["external_task_id"]}), key_from_account())
+        if not isinstance(rows, list):
+            raise ValueError("原单查询格式异常，请稍后 collect，不可重新提交。")
+        matches = [r for r in rows if str(r.get("external_id") or r.get("external_task_id")) == state["external_task_id"] and r.get("id")]
+        if len(matches) == 1:
+            state.update(task_id=str(matches[0]["id"]))
+            write_json(path, state)
+            task_id = state["task_id"]
+        elif rows:
+            raise ValueError("无法唯一确认原外部编号，请核对原任务，不可换模型重发。")
     if not task_id:
-        raise ValueError("提交状态未知，请先核对原区域任务号，再回填 task_id。请勿重新提交。")
+        raise ValueError("提交状态未知，请核对原区域任务号后回填 task_id。请勿重新提交。")
     key, _ = account.key_and_source()
     if not key:
         account.require_accepted("missing")
@@ -115,6 +175,7 @@ def collect(root, item, kind, wait, take):
         if status in ("succeeded", "failed"):
             state["status"] = status
             write_json(path, state)
+            purchase.failed(path,row, state, kind)
             return state
         remaining = deadline - time.monotonic()
         if remaining <= 0:
@@ -141,7 +202,40 @@ def review_draft(path, doc, items, selected, fetch_frames):
     return {"status": "ready", "format": selected, **output}
 
 
+def rebuild(args):
+    # Re-evaluate the board and its approval, never advance a take during preview.
+    path=args.project.resolve()
+    root=path.parent
+    doc=json.loads(path.read_text(encoding="utf-8-sig"))
+    original=purchase.digest(doc)
+    items=project.validate(doc)
+    group=args.item not in items
+    if args.action=="video" and (group or any(s.get("clip_id") for s in items.values())) and not sequence.approved(doc):
+        raise ValueError("请先确认当前故事板。")
+    item=sequence.groups(doc).get(args.item) if group and args.action=="video" else items.get(args.item)
+    if not item:
+        raise ValueError("原分镜已变化，请核对任务。")
+    old=state_path(root,item,args.action).resolve()
+    rec=args._restoring
+    if str(old)!=rec["path"]:
+        raise ValueError("原分镜版本已变化，未提交。")
+    if rec["stage"]=="refused":
+        name=args.action+"_take"
+        item[name]=item.get(name,1)+1
+        if group:
+            doc.setdefault("clip_takes",{})[args.item]=item[name]
+    try:
+        return submit(root,doc,item,args.action,args.dry_run,args.model,args.resolution,args.confirmed_model,args)
+    finally:
+        if (not args.dry_run and rec["stage"]=="refused" and getattr(args,"_verified",False)
+                and Path(rec["target"]).is_file()
+                and purchase.digest(json.loads(path.read_text(encoding="utf-8-sig")))==original):
+            write_json(path,doc)
+
+
 def main():
+    if purchase.dispatch(rebuild):
+        return
     parser = argparse.ArgumentParser(description=__doc__, epilog="账号检查 --auth-status；浏览器设备授权 --bind")
     if sys.argv[1:] == ["--auth-status"]:
         area = account.region()
@@ -150,11 +244,14 @@ def main():
         print(json.dumps({"credentials": status, "source": source, "region": area}))
         account.require_accepted(status)
         return
-    if sys.argv[1:] == ["--bind"]:
+    if sys.argv[1:2] == ["--bind"]:
+        bind_parser = argparse.ArgumentParser(allow_abbrev=False)
+        bind_parser.add_argument("--package-media", choices=("image","video","none"), default="image")
+        media = bind_parser.parse_args(sys.argv[2:]).package_media
         node = shutil.which("node")
         if not node:
             raise ValueError("浏览器绑定需要 Node.js 18+")
-        raise SystemExit(subprocess.call([node, str(Path(__file__).with_name("bind.mjs")), account.region()]))
+        raise SystemExit(trial_pricing.bind_with_node(node, Path(__file__).with_name("bind.mjs"), media))
     commands = parser.add_subparsers(dest="action", required=True)
     for name in ["plan", *project.KINDS, "collect", "review", project.REVIEW, "workbook", "apply-sheet", "approve"]:
         cmd = commands.add_parser(name)
@@ -168,6 +265,10 @@ def main():
         if name in (*project.KINDS, "collect"):
             cmd.add_argument("--item", required=True, help="项目内稳定的图片或镜头编号")
         if name in project.KINDS:
+            cmd.add_argument("--model", choices=model_policy.MODELS, default="auto")
+            cmd.add_argument("--confirmed-model", choices=(model_policy.MODERN, model_policy.LEGACY))
+            cmd.add_argument("--resolution", choices=("480p", "720p", "1080p", "4k"))
+            purchase.options(cmd)
             cmd.add_argument("--dry-run", action="store_true")
         if name == "collect":
             cmd.add_argument("--kind", choices=project.KINDS, default="image")
@@ -218,13 +319,15 @@ def main():
         else:
             if args.action == "video" and any(s.get("clip_id") for s in items.values()) and not sequence.approved(doc):
                 raise ValueError("生成视频前请确认当前故事板。")
-            result = submit(path.parent, doc, item, args.action, args.dry_run)
+            result = submit(path.parent, doc, item, args.action, args.dry_run, args.model, args.resolution, args.confirmed_model, args)
     print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":
     try:
         main()
+    except trial_pricing.BillingNotice as exc:
+        trial_pricing.show_notice(exc)
     except FileExistsError:
         sys.exit("该版本已有提交记录，请使用 collect 续查。")
     except (KeyError, ValueError, OSError, TypeError) as exc:

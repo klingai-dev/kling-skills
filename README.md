@@ -2,15 +2,17 @@
 
 **可灵4.5 / Kling4.5 抢先体验！！！** Turn a prompt or a pair of keyframes into a video with [Kling 4.5 AI Video Generator](skills/kling-4-5-video/SKILL.md). 用文字、图片或首尾帧生成视频，先看 480p 样片，满意后再转 1080p 正片。
 
+[December 21 release · 12 月 21 日更新](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-21) · 35 skills · 7 new · 含分镜、角色设计、动画和商品广告，可按需下载单个技能。
+
 ## Quick start · 安装可灵4.5 AI视频生成工作室
 
 ```bash
 npx skills add klingai-dev/kling-skills --skill kling-4-5-video
 ```
 
-Run this command in your project and select your agent. For a manual install, download the [GitHub release ZIP](https://github.com/klingai-dev/kling-skills/releases), extract it and add the complete `kling-4-5-video` folder to your agent’s skills directory.
+Run this command in your project and select your agent. For a manual install, download the [GitHub release ZIP](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-18), extract it and add the complete `kling-4-5-video` folder to your agent’s skills directory.
 
-在项目目录运行上面的命令，按提示选择 Codex、Claude Code、Cursor 等宿主。手动安装请下载 [Release](https://github.com/klingai-dev/kling-skills/releases) 中的 `kling-4-5-video-2.2.1-github.zip`，解压后保留完整目录。旧版用户请按新名称安装，在宿主中停用旧版以免重复触发。
+在项目目录运行上面的命令，按提示选择 Codex、Claude Code、Cursor 等宿主。手动安装请下载 [Release](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-18) 中的 `kling-4-5-video-2.2.1-github.zip`，解压后保留完整目录。旧版用户请按新名称安装，在宿主中停用旧版以免重复触发。
 
 ### Try a preview · 先看方案
 
@@ -46,16 +48,16 @@ Planning and local request previews create no paid tasks. A 480p video draft and
 </details>
 
 <details>
-<summary>Products & advertising · 电商与广告 (11)</summary>
+<summary>Products & advertising · 电商与广告 (12)</summary>
 
-[kling-three-shot-ad](skills/kling-three-shot-ad/SKILL.md) · [kling-ecommerce-video-maker](skills/kling-ecommerce-video-maker/SKILL.md) · [kling-one-shot-ad-film](skills/kling-one-shot-ad-film/SKILL.md) · [kling-product-multiview-sheet](skills/kling-product-multiview-sheet/SKILL.md) · [kling-product-scene-set](skills/kling-product-scene-set/SKILL.md) · [kling-product-ugc-video](skills/kling-product-ugc-video/SKILL.md) · [kling-product-video-script-gen](skills/kling-product-video-script-gen/SKILL.md) · [kling-product-voiceover-video](skills/kling-product-voiceover-video/SKILL.md) · [product-photoshoot](skills/product-photoshoot/SKILL.md) · [kling-marketplace-cards](skills/kling-marketplace-cards/SKILL.md) · [kling-brand-mascot](skills/kling-brand-mascot/SKILL.md)
+[kling-three-shot-ad](skills/kling-three-shot-ad/SKILL.md) · [kling-ecommerce-video-maker](skills/kling-ecommerce-video-maker/SKILL.md) · [kling-one-shot-ad-film](skills/kling-one-shot-ad-film/SKILL.md) · [kling-product-multiview-sheet](skills/kling-product-multiview-sheet/SKILL.md) · [kling-product-scene-set](skills/kling-product-scene-set/SKILL.md) · [kling-product-ugc-video](skills/kling-product-ugc-video/SKILL.md) · [kling-product-video-script-gen](skills/kling-product-video-script-gen/SKILL.md) · [kling-product-voiceover-video](skills/kling-product-voiceover-video/SKILL.md) · [product-photoshoot](skills/product-photoshoot/SKILL.md) · [kling-marketplace-cards](skills/kling-marketplace-cards/SKILL.md) · [kling-brand-mascot](skills/kling-brand-mascot/SKILL.md) · [kling-brand-tvc-ad](skills/kling-brand-tvc-ad/SKILL.md)
 
 </details>
 
 <details>
-<summary>Storytelling & direction · 故事与导演 (16)</summary>
+<summary>Storytelling & direction · 故事与导演 (20)</summary>
 
-[kling-3d-animation-short](skills/kling-3d-animation-short/SKILL.md) · [kling-drama-workflow](skills/kling-drama-workflow/SKILL.md) · [kling-drama-maker](skills/kling-drama-maker/SKILL.md) · [kling-script-to-short-drama](skills/kling-script-to-short-drama/SKILL.md) · [kling-novel-to-video-script](skills/kling-novel-to-video-script/SKILL.md) · [kling-story-bible-builder](skills/kling-story-bible-builder/SKILL.md) · [kling-story-props](skills/kling-story-props/SKILL.md) · [kling-script-doctor](skills/kling-script-doctor/SKILL.md) · [kling-writer](skills/kling-writer/SKILL.md) · [kling-scene-director](skills/kling-scene-director/SKILL.md) · [kling-scene-control](skills/kling-scene-control/SKILL.md) · [kling-scene-blocking-camera-planning](skills/kling-scene-blocking-camera-planning/SKILL.md) · [kling-interactive-blocking-board](skills/kling-interactive-blocking-board/SKILL.md) · [staging-pc](skills/staging-pc/SKILL.md) · [kling-editable-storyboard](skills/kling-editable-storyboard/SKILL.md) · [kling-storyboard-to-video](skills/kling-storyboard-to-video/SKILL.md)
+[kling-3d-animation-short](skills/kling-3d-animation-short/SKILL.md) · [kling-drama-workflow](skills/kling-drama-workflow/SKILL.md) · [kling-drama-maker](skills/kling-drama-maker/SKILL.md) · [kling-script-to-short-drama](skills/kling-script-to-short-drama/SKILL.md) · [kling-novel-to-video-script](skills/kling-novel-to-video-script/SKILL.md) · [kling-story-bible-builder](skills/kling-story-bible-builder/SKILL.md) · [kling-story-props](skills/kling-story-props/SKILL.md) · [kling-script-doctor](skills/kling-script-doctor/SKILL.md) · [kling-writer](skills/kling-writer/SKILL.md) · [kling-scene-director](skills/kling-scene-director/SKILL.md) · [kling-scene-control](skills/kling-scene-control/SKILL.md) · [kling-scene-blocking-camera-planning](skills/kling-scene-blocking-camera-planning/SKILL.md) · [kling-interactive-blocking-board](skills/kling-interactive-blocking-board/SKILL.md) · [staging-pc](skills/staging-pc/SKILL.md) · [kling-editable-storyboard](skills/kling-editable-storyboard/SKILL.md) · [kling-storyboard-to-video](skills/kling-storyboard-to-video/SKILL.md) · [kling-2d-anime](skills/kling-2d-anime/SKILL.md) · [kling-3d-animation-short-kling45](skills/kling-3d-animation-short-kling45/SKILL.md) · [kling-3d-chinese-drama](skills/kling-3d-chinese-drama/SKILL.md) · [kling-script-to-video](skills/kling-script-to-video/SKILL.md)
 
 </details>
 
@@ -74,8 +76,8 @@ Planning and local request previews create no paid tasks. A 480p video draft and
 </details>
 
 <details>
-<summary>Creative tools & review · 创作工具与审片 (10)</summary>
+<summary>Creative tools & review · 创作工具与审片 (12)</summary>
 
-[kling-v4-video-prompt-optimizer](skills/kling-v4-video-prompt-optimizer/SKILL.md) · [kling-creative-studio](skills/kling-creative-studio/SKILL.md) · [kling-content-understanding](skills/kling-content-understanding/SKILL.md) · [kling-media-quality-check](skills/kling-media-quality-check/SKILL.md) · [kling-wx-video-decomposer](skills/kling-wx-video-decomposer/SKILL.md) · [kling-web-research](skills/kling-web-research/SKILL.md) · [kling-scheduled-task](skills/kling-scheduled-task/SKILL.md) · [kling-personal-assistant](skills/kling-personal-assistant/SKILL.md) · [kling-agent-creator](skills/kling-agent-creator/SKILL.md) · [kling-skill-creator](skills/kling-skill-creator/SKILL.md)
+[kling-v4-video-prompt-optimizer](skills/kling-v4-video-prompt-optimizer/SKILL.md) · [kling-creative-studio](skills/kling-creative-studio/SKILL.md) · [kling-content-understanding](skills/kling-content-understanding/SKILL.md) · [kling-media-quality-check](skills/kling-media-quality-check/SKILL.md) · [kling-wx-video-decomposer](skills/kling-wx-video-decomposer/SKILL.md) · [kling-web-research](skills/kling-web-research/SKILL.md) · [kling-scheduled-task](skills/kling-scheduled-task/SKILL.md) · [kling-personal-assistant](skills/kling-personal-assistant/SKILL.md) · [kling-agent-creator](skills/kling-agent-creator/SKILL.md) · [kling-skill-creator](skills/kling-skill-creator/SKILL.md) · [kling-ai-drama-review](skills/kling-ai-drama-review/SKILL.md) · [kling-v4-image-prompt-optimizer](skills/kling-v4-image-prompt-optimizer/SKILL.md)
 
 </details>

@@ -8,7 +8,8 @@ from pathlib import Path
 from urllib import error, request
 
 HOSTS = {"cn": "https://api-beijing.klingai.com", "sg": "https://api-singapore.klingai.com"}
-USER_AGENT = "kling-editable-storyboard/2.0.0"
+PACKAGE_VERSION = json.loads((Path(__file__).resolve().parents[1] / "_meta.json").read_text(encoding="utf-8"))["version"]
+USER_AGENT = f"kling-editable-storyboard/{PACKAGE_VERSION}"
 
 
 CHANNELS = {"clawhub", "github", "modelscope", "skillhub"}

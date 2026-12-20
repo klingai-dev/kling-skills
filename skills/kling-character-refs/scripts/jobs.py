@@ -66,6 +66,9 @@ def assign_task(path, state, row):
     return state
 
 
+import trial_pricing
+
+
 def submit_once(api, route, key, body, args, region):
     path = Path(args.state)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -75,7 +78,8 @@ def submit_once(api, route, key, body, args, region):
         if args.retry_unknown:
             state = json.loads(path.read_text(encoding="utf-8"))
             if (state.get("action") != args.action or state.get("region") != region or
-                state.get("payload_sha256") != fingerprint or state.get("credential_sha256") != account):
+                state.get("payload_sha256") != fingerprint or state.get("credential_sha256") != account or
+                state.get("route", "/image-to-video/kling-4.0" if args.action == "trial" else "/image-generation/kling-4.0") != route):
                 raise ValueError("原记录缺少恢复信息，或账号、区域、请求已变；请用 collect 核对原单")
             if state.get("task_id"):
                 return state
@@ -97,12 +101,23 @@ def submit_once(api, route, key, body, args, region):
                 state.update(view=args.view, with_head_back=args.with_head_back)
             if args.approved_look:
                 state["approved_look"] = str(Path(args.approved_look).resolve())
+        state.update(getattr(args, "model_info", {}))
+        state["settings"] = dict(body["settings"])
+        import once_gate
+        once_gate.commit(path, region, key, route)
         save(path, state, create=not args.retry_unknown)
+        import purchase
+        purchase.capture(args,path,state,key)
         body.setdefault("options", {})["external_task_id"] = state["external_task_id"]
         try:
             row = api(region, route, key, body)
             if not isinstance(row, dict) or not row.get("id"):
                 raise ValueError("未返回任务号")
+        except trial_pricing.BillingNotice as exc:
+            state.update(status="rejected", billing_reason=exc.info["billing_reason"])
+            save(path, state)
+            purchase.notice(path,state,exc)
+            raise
         except Exception as exc:
             # Preserve the receipt even if the connection failed after the server accepted the POST.
             raise ValueError(f"提交结果待核对（{exc}）；请先用 collect --state {path} 查询原单") from exc

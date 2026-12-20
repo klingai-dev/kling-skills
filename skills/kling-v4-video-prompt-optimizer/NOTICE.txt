@@ -7,3 +7,6 @@ kling-effects-video 2.0.1. The generation client and task collection helpers
 are adapted from the Kling open-platform project.
 
 See LICENSE.txt for the Apache License, Version 2.0.
+SkillHub 2.0.1 (2026-12-20): Updated trial package guidance and distribution metadata.
+
+2026-12-21: GitHub distribution of kling-v4-video-prompt-optimizer 2.0.2.
