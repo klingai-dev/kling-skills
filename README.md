@@ -4,7 +4,7 @@
 
 [December 21 release · 12 月 21 日更新](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-21-r2) · 35 skills · 7 new · 含分镜、角色设计、动画和商品广告，可按需下载单个技能。
 
-[Five new workflows · 5 款轻量视频创作工具](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-21-lite) · 城市任务预告片、双时间线悬疑、主角登场、萌宠动画与口述史纪录短片。
+[Five video workflows · 5 款轻量视频创作工具 2.5.0](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-21-2.5.0) · 城市任务预告片、双时间线悬疑、主角登场、萌宠动画与口述史纪录短片。
 
 ## Quick start · 安装可灵4.5 AI视频生成工作室
 

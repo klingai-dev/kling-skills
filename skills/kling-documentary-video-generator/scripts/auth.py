@@ -32,7 +32,7 @@ class Balance(Stop):
 
 
 class Client:
-    def __init__(self):
+    def __init__(self, version=META['version']):
         self.region = os.getenv("KLING_REGION", "cn").strip()
         require(self.region in SERVERS and os.environ.get("KLING_API_BASE","").rstrip("/") in ("","https://"+SERVERS.get(self.region,"")), "Invalid region. Set cn or sg.")
         value = os.getenv("KLING_API_KEY", "").strip()
@@ -40,10 +40,11 @@ class Client:
         if self.key:
             require(self.key.isascii() and self.key.isprintable() and " " not in self.key,
                     "Check the host credential configuration.")
-        require(META == {"user_agent_name":"kling-documentary-video-generator","version":"2.4.0","channel":"github"},
+        require(META == {"user_agent_name":"kling-documentary-video-generator","version":"2.5.0","channel":"github"},
                 "Reinstall the original package. Invalid client identity.")
         self.source, self.epoch = "host" if self.key else "none", "initial"
-        self.agent = VERSION
+        require(version==META['version'], 'Version mismatch.')
+        self.agent = META['user_agent_name']+'/'+version
         if os.getenv("DO_NOT_TRACK", "").strip().lower() not in ("1", "yes", "true"):
             host = next((label for var,label in (("WORKBUDDY_CONFIG_DIR","workbuddy"),("CURSOR_AGENT","cursor"),("CLAUDECODE","claude"),("CODEX_CI","codex")) if os.getenv(var)),None)
             self.agent += " (" + ("host="+host+"; " if host else "") + "channel=" + META["channel"] + ")"
@@ -69,13 +70,13 @@ class Client:
             if (payload is not None and path in ("/image-to-video/kling-4.5-preview","/text-to-video/kling-4.5-preview")
                     and (response.status == 403 or 200 <= response.status < 300)
                     and isinstance(obj, dict) and str(obj.get("code")) == "1103" and obj.get("data") in (None, {}, [])
-                    and not any(k in obj for k in ("id","task","task_id","task_ids","tasks","external_id","external_task_id","result","output","outputs","usage","billing","cost","credits","usage_info","billing_info","actual_cost","final_unit_deduction","final_balance_deduction"))):
+                    and not any(k in obj for k in ("id","task","task_id","task_ids","tasks","external_id","external_task_id","result","output","outputs","usage","billing","cost","credits","usage_info","billing_info","unit_deduction","balance_deduction","actual_cost","final_unit_deduction","final_balance_deduction"))):
                 raise Denied("4.5 declined (1103). No retry. Review a compatible 4.0 plan separately.")
-            if (payload is not None and isinstance(obj,dict) and str(obj.get("code"))=="1102"
+            if (payload is not None and isinstance(obj,dict) and str(obj.get("code"))in ("1101","1102")
                     and obj.get("data") in (None,{},[]) and (response.status in (400,402,403) or 200<=response.status<300)
-                    and not any(k in obj for k in ("id","task","task_id","task_ids","tasks","external_id","external_task_id","result","output","outputs","usage","billing","cost","credits","usage_info","billing_info","actual_cost","final_unit_deduction","final_balance_deduction"))):
-                raise Balance("Insufficient prepaid balance (1102). No retry. Recheck the plan before a new approval.")
-            require(200 <= response.status < 300 and isinstance(obj, dict) and str(obj.get("code")) == "0",
+                    and not any(k in obj for k in ("id","task","task_id","task_ids","tasks","external_id","external_task_id","result","output","outputs","usage","billing","cost","credits","usage_info","billing_info","unit_deduction","balance_deduction","actual_cost","final_unit_deduction","final_balance_deduction"))):
+                raise Balance(str(obj["code"]))
+            require(200 <= response.status < 300 and isinstance(obj, dict) and (str(obj.get("code"))=="0" or (path.startswith("/account/costs?") and str(obj.get("code"))=="200")),
                     "Request not accepted. Check your account and task status in Kling.")
             return obj["data"]
         finally:

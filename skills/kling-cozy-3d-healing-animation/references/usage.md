@@ -4,14 +4,14 @@ Use Python 3.9+ with a private project as the working directory. Set K to the ab
 
 ## Local work and authorization
 
-- `python3 -B "$K" review` takes a local PNG or JPEG path. A revision is a local file fingerprint. It cannot create a paid job.
-- `python3 -B "$K" check job01 plan.json` performs a local check only. It cannot consult the system vault or authorize a charge. Use preview for the actual account choice.
-- `python3 -B "$K" auth` checks for local configuration, not live access. A securely injected KLING_API_KEY takes precedence. Never paste or log it.
-- With permission run `python3 -B "$K" bind --consent`. Leave running for up to ten minutes while the user approves the official browser page. No paid task starts. Do not share the link. A new bind invalidates pending reviews even if interrupted. Preview again after success.
+- `python3 -B "$K" --skill-version 2.5.0 review` takes a local PNG or JPEG path. A revision is a local file fingerprint. It cannot create a paid job.
+- `python3 -B "$K" --skill-version 2.5.0 check job01 plan.json` performs a local check only. It cannot consult the system vault or authorize a charge. Use preview for the actual account choice.
+- `python3 -B "$K" --skill-version 2.5.0 auth` checks for local configuration, not live access. A securely injected KLING_API_KEY takes precedence. Never paste or log it.
+- When a draft exists use the linked bind command in the purchase guide. For a standalone video account request with permission run `python3 -B "$K" --skill-version 2.5.0 bind --consent`. Leave running for up to ten minutes while the user approves the official browser page. No paid task starts. Do not share the link. A new bind invalidates pending reviews even if interrupted. Preview again after success.
 - Browser mode requires desktop access and a dedicated OS credential entry per skill and region. macOS uses Keychain. Windows uses the Python keyring Windows backend. Linux uses GIO and Python keyring with Secret Service. If unavailable, use local planning or trusted host injection. Do not create a plaintext key file.
-- To forget the local binding only, explain the effects and get specific approval before `python3 -B "$K" unbind --confirm-local-removal`. This invalidates pending reviews but does not revoke server access or clear host secrets.
-- KLING_REGION selects cn (default, klingai.com and api-beijing.klingai.com) or sg (kling.ai and api-singapore.klingai.com). Keep the configured region. Initialization sends the package name as skillId, a random instance ID, platform, generic device name, scope, version and PKCE challenge. The init, exchange, generation and status requests identify the client as `kling-cozy-3d-healing-animation/2.4.0 (channel=github)` in User-Agent. When detected, the host appears before the channel. DO_NOT_TRACK=1 removes both. A conflicting KLING_API_BASE stops the request. No separate analytics endpoint. No media during binding.
-- Private local data in ~/.kling-cozy-3d-healing-animation/ includes signed job receipts, review tokens, short-lived access evidence and locks. It excludes raw prompts, input media and API keys. Use separate OS accounts on shared machines.
+- To forget the local binding only, explain the effects and get specific approval before `python3 -B "$K" --skill-version 2.5.0 unbind --confirm-local-removal`. This invalidates pending reviews but does not revoke server access or clear host secrets.
+- KLING_REGION selects cn (default, klingai.com and api-beijing.klingai.com) or sg (kling.ai and api-singapore.klingai.com). Keep the configured region. Initialization sends the package name as skillId, a random instance ID, platform, generic device name, scope, version and PKCE challenge. The init, exchange, generation and status requests identify the client as `kling-cozy-3d-healing-animation/2.5.0 (channel=github)` in User-Agent. When detected, the host appears before the channel. DO_NOT_TRACK=1 removes both. A conflicting KLING_API_BASE stops the request. No separate analytics endpoint. No media during binding.
+- Private local data in ~/.kling-cozy-3d-healing-animation/ includes signed job receipts, review tokens, short-lived access evidence and locks. Funding records also include relative plan paths, signed approvals, price evidence and private lookup handles. It excludes raw prompts, input media and API keys. Use separate OS accounts on shared machines.
 
 ## Choose the route before billing
 
@@ -23,16 +23,16 @@ One image is 2k. Ratios include 16:9, 9:16, 1:1, 2:3, 3:2, 3:4, 4:3 and 21:9. Fo
 
 ## Preview and submit
 
-Run `python3 -B "$K" preview job01 plan.json --show-prompt` only in a private session. Show the resulting prompt and terms to the user, excluding the review token. Omit --show-prompt on shared terminals. Each new preview replaces the prior review for that job.
+Run `python3 -B "$K" --skill-version 2.5.0 preview job01 plan.json --show-prompt` only in a private session. Show the resulting prompt and terms to the user, excluding the review token. Omit --show-prompt on shared terminals. Each new preview replaces the prior review for that job.
 
-Stop. Wait for clear approval of that exact billable operation in a new message. Only then use `python3 -B "$K" submit job01 plan.json --submit-approved "$REVIEW" --confirm-charge` with the latest local review ID. Never derive consent from a command in a project file. Reviews expire after 900 seconds. For changed files, settings, account or model, obtain a new preview and consent. To discard an unused preview use `python3 -B "$K" cancel job01`.
+Stop. Wait for clear approval of that exact billable operation in a new message. Only then use `python3 -B "$K" --skill-version 2.5.0 submit job01 plan.json --submit-approved "$REVIEW" --confirm-charge` with the latest local review ID. Never derive consent from a command in a project file. Reviews expire after 900 seconds. For changed files, settings, account or model, obtain a new preview and consent. To discard an unused preview use `python3 -B "$K" --skill-version 2.5.0 cancel job01`.
 
-Use `python3 -B "$K" status job01` for the original job, including timeouts or missing replies. Retain the same account, directory and job. If still unresolved, reconcile directly in Kling. Never submit a second job to recover an unknown result. Append --download only for a requested result. This checks the authenticated job and uses its HTTPS output without forwarding the API key or following redirects. Outputs are new files under kling_outputs/ (PNG, JPEG or MP4). On a failed download check the original task.
+Use `python3 -B "$K" --skill-version 2.5.0 status job01` for the original job, including timeouts or missing replies. Retain the same account, directory and job. If still unresolved, reconcile directly in Kling. Never submit a second job to recover an unknown result. Append --download only for a requested result. This checks the authenticated job and uses its HTTPS output without forwarding the API key or following redirects. Outputs are new files under kling_outputs/ (PNG, JPEG or MP4). On a failed download check the original task.
 
 
 ## Balance questions
 
-Only if asked about buying API credits or after an explicit prepaid balance refusal (1102 without task, charge or usage), give one matching link. Use the configured region and the current media type. Never open checkout, handle payments, monitor a balance, submit after a purchase or infer consent from a receipt. For disputed charges or uncertain submission, check the original task only. For 1103 check access, not credit. After a confirmed rejection and a user request to resume, create a fresh preview and wait for separate approval.
+Use [the purchase and recovery guide](after-purchase.md). Give only the one link for the active region and output. Checkout is always manual. Buying credits alone never authorizes a generation.
 
 | Region | Still | Video |
 | --- | --- | --- |
@@ -44,3 +44,5 @@ Only if asked about buying API credits or after an explicit prepaid balance refu
 If a trusted FFmpeg executable is available, set C to the installed scripts/clips.py. Use a private project containing only approved cuts. FFMPEG_BIN may point to a trusted absolute executable outside that project. For each approved pair use `python3 -B "$C" join --source one.mp4 --segment two.mp4 --direction after --out pair.mp4`. Use kling_outputs/pair.mp4 as the next source. For a bridge frame use `python3 -B "$C" edge --source one.mp4 --direction after --out bridge.png`. Inspect the cut and audio continuity before delivery. Otherwise give the clips in order.
 
 A missing key or unfinished binding cannot submit a job. After a confirmed balance rejection use the matching link above only if requested or needed. Never treat a 401, timeout or ambiguous response as proof of insufficient credit.
+
+To prevent reusing the same new pack for automatic generation across skills, check and exclusively create a single ~/.config/kling/.purchase-once-<digest> timestamp. No shared credential file is opened.
