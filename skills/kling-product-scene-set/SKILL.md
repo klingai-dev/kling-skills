@@ -6,8 +6,11 @@ permissions:
   - env
   - network
   - shell
-metadata: {"openclaw":{"requires":{"bins":["node"]},"primaryEnv":"KLING_API_KEY","homepage":"https://klingai.com/document-api/"}}
+metadata: {"openclaw": {"requires": {"bins": ["node"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}, "distribution_channel": "github", "version": "2.0.0", "tags": "github"}
 ---
+
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
 
 # 多平台电商商品套图
 

@@ -1,4 +1,5 @@
 {
   "user_agent_name": "kling-product-scene-set",
-  "channel": "github"
+  "channel": "github",
+  "version": "2.0.0"
 }

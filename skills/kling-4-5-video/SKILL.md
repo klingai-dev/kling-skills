@@ -10,6 +10,9 @@ permissions: [env, network, shell]
 metadata: {"version": "2.2.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}}
 ---
 
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
+
 # Kling 4.5 AI Video Generator · 可灵4.5 AI视频生成工作室
 
 以一条可审看的镜头为交付单位。先理解素材在这个镜头中的作用。一张商品图可能是必须保留的第一帧，也可能只限定商品长相；一段原片可能供借鉴运镜，也可能是客户要保留并局部修改的底片。这些选择会改变提交给可灵的请求。

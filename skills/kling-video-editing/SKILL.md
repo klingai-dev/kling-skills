@@ -8,6 +8,9 @@ description: "把真实素材编排成有字幕与声音的时间线，按需补
 metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
+
 # 视频剪辑与素材补制
 
 把真实素材编排成有字幕与声音的时间线，按需补镜、补旁白并导出。

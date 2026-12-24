@@ -8,6 +8,9 @@ description: "对图片、视频或多候选成片按原要求做质检，报告
 metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
+
 # 可灵成片质检
 
 对图片、视频或多候选成片按原要求做质检，报告可定位的问题、证据和逐项返修建议。

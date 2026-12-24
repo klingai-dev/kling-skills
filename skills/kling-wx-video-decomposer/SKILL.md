@@ -1,11 +1,12 @@
 ---
 name: kling-wx-video-decomposer
 description: "拆解微信视频号或本地短视频的开头钩子、脚本结构、视听节奏与结尾引导，按时间码给出六维评分、传播假设、可借鉴做法和 HTML 报告。适用于“看看这条为什么吸引人”“照这个开头给我的商品改一版”“把第二段用可灵生成”。可只看报告，也可选镜调用可灵 B 端视频 API，使用已有可灵账号查单并下载样片。"
-metadata:
-  version: 2.0.1
-  display_name: "可灵视频号爆款拆解"
-  distribution_channel: "github"
+metadata: {"version": "2.0.1", "display_name": "可灵视频号爆款拆解", "distribution_channel": "github", "tags": "github"}
+version: 2.0.1
 ---
+
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
 
 # 可灵视频号爆款拆解
 

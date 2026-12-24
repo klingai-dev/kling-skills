@@ -7,8 +7,11 @@ summary: 用可灵 V4 或 V4 Flash 生成视频、让商品图动起来，或在
 description: 用可灵视频模型生成或局部编辑视频。支持文字、首帧、商品图和运镜参考，可在已有视频中替换或移除物体、修改背景并保留原声，也可按台词生成对白。用 V4 Flash 快速试拍 3–20 秒 720p 短片。V4 标准版支持 3–30 秒、最高 4K、首尾帧、多关键帧和已有可灵音色 ID。适合商品广告、动态海报与社交短视频。可只写提示词，或预览确认后生成、查进度并下载成片。
 tags: [可灵V4, AI视频生成, 文生视频, 图生视频, 首尾帧, 全能参考, 可灵Flash, 视频局部编辑]
 permissions: [env, network, shell]
-metadata: {"openclaw":{"requires":{"bins":["python3"]},"primaryEnv":"KLING_API_KEY","homepage":"https://klingai.com/document-api/"}}
+metadata: {"openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}, "distribution_channel": "github", "version": "2.1.0", "tags": "github"}
 ---
+
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
 
 # 可灵 V4 视频生成
 

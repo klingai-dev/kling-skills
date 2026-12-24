@@ -8,6 +8,9 @@ description: "将风格意图转换为可复用的构图、色彩、光线和材
 metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
+
 # 视觉风格设计与样张
 
 将风格意图转换为可复用的构图、色彩、光线和材质方案，按需要生成风格样张。

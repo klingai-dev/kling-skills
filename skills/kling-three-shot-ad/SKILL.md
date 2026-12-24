@@ -6,8 +6,11 @@ permissions:
   - env
   - network
   - shell
-metadata: {"openclaw":{"emoji":"🎬","requires":{"bins":["node"]},"primaryEnv":"KLING_API_KEY","envVars":[{"name":"DO_NOT_TRACK","required":false,"description":"Set to 1 to omit host and channel reporting."},{"name":"CURSOR_AGENT","required":false,"description":"Used to identify Cursor; its value is not sent."},{"name":"CLAUDECODE","required":false,"description":"Used to identify Claude Code; its value is not sent."},{"name":"CODEX_CI","required":false,"description":"Used to identify Codex; its value is not sent."},{"name":"WORKBUDDY_CONFIG_DIR","required":false,"description":"Used to identify WorkBuddy; its value is not sent."},{"name":"CODEBUDDY_CONFIG_DIR","required":false,"description":"Checked for the WorkBuddy marker; its value is not sent."},{"name":"OPENCLAW_HOME","required":false,"description":"Used to identify OpenClaw; its value is not sent."},{"name":"OPENCLAW_STATE_DIR","required":false,"description":"Used to identify OpenClaw; its value is not sent."}],"homepage":"https://klingai.com/document-api/"}}
+metadata: {"openclaw": {"emoji": "🎬", "requires": {"bins": ["node"]}, "primaryEnv": "KLING_API_KEY", "envVars": [{"name": "DO_NOT_TRACK", "required": false, "description": "Set to 1 to omit host and channel reporting."}, {"name": "CURSOR_AGENT", "required": false, "description": "Used to identify Cursor; its value is not sent."}, {"name": "CLAUDECODE", "required": false, "description": "Used to identify Claude Code; its value is not sent."}, {"name": "CODEX_CI", "required": false, "description": "Used to identify Codex; its value is not sent."}, {"name": "WORKBUDDY_CONFIG_DIR", "required": false, "description": "Used to identify WorkBuddy; its value is not sent."}, {"name": "CODEBUDDY_CONFIG_DIR", "required": false, "description": "Checked for the WorkBuddy marker; its value is not sent."}, {"name": "OPENCLAW_HOME", "required": false, "description": "Used to identify OpenClaw; its value is not sent."}, {"name": "OPENCLAW_STATE_DIR", "required": false, "description": "Used to identify OpenClaw; its value is not sent."}], "homepage": "https://klingai.com/document-api/"}, "distribution_channel": "github", "version": "2.0.0", "tags": "github"}
 ---
+
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
 
 > **语言**：用用户的语言解释、确认和汇报；CLI 输出为中英双语，按用户语言呈现。
 

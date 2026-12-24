@@ -8,6 +8,9 @@ description: "为中文短剧、漫剧及对白视频制作保留中文原声的
 metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
+
 # 中文短剧英文字幕
 
 从中文原声或中文字幕时间轴制作英文字幕，保留原声，交付英文 SRT、中英对照、阅读速度检查和字幕成片。用户没有原片且明确要求生成时，也支持先调用可灵 4.0 文生视频或图生视频，再进入字幕流程。

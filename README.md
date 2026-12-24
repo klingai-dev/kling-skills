@@ -2,9 +2,7 @@
 
 **可灵4.5 / Kling4.5 抢先体验！！！** Turn a prompt or a pair of keyframes into a video with [Kling 4.5 AI Video Generator](skills/kling-4-5-video/SKILL.md). 用文字、图片或首尾帧生成视频，先看 480p 样片，满意后再转 1080p 正片。
 
-[December 21 release · 12 月 21 日更新](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-21-r2) · 35 skills · 7 new · 含分镜、角色设计、动画和商品广告，可按需下载单个技能。
-
-[Five video workflows · 5 款轻量视频创作工具 2.5.0](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-21-2.5.0) · 城市任务预告片、双时间线悬疑、主角登场、萌宠动画与口述史纪录短片。
+[78 individual ZIPs · 78 款独立安装包](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Download index · 按名称下载](DOWNLOADS.md)
 
 ## Quick start · 安装可灵4.5 AI视频生成工作室
 
@@ -12,9 +10,19 @@
 npx skills add klingai-dev/kling-skills --skill kling-4-5-video
 ```
 
-Run this command in your project and select your agent. For a manual install, download the [GitHub release ZIP](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-18), extract it and add the complete `kling-4-5-video` folder to your agent’s skills directory.
+Run this command in your project and select your agent. For a manual install, use the [release](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) or [download index](DOWNLOADS.md). Extract one complete skill folder. Keep its name and contents together.
 
-在项目目录运行上面的命令，按提示选择 Codex、Claude Code、Cursor 等宿主。手动安装请下载 [Release](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-18) 中的 `kling-4-5-video-2.2.1-github.zip`，解压后保留完整目录。旧版用户请按新名称安装，在宿主中停用旧版以免重复触发。
+### Install with an agent · 给其他 Agent 的安装说明
+
+在项目目录运行命令并选择宿主。把下面的示例名称换成[下载清单](DOWNLOADS.md)里的标识即可。
+
+```bash
+npx skills add klingai-dev/kling-skills --skill kling-script-doctor
+```
+
+- GitHub uses the repository and the exact skill name. GitHub 来源是 `klingai-dev/kling-skills`，例如 [剧本医生](skills/kling-script-doctor/SKILL.md)。`@kling/…` 是其他渠道的标识。用户指定了其他来源时，请先征得同意再切换。
+- Use one revision throughout. 手动安装请从同一次发布下载对应的 `-github.zip`，核对清单中的 SHA-256，解压后将同名目录完整放入宿主的 skills 目录。确保路径为 `<slug>/SKILL.md`，不要再套一层目录。保留 scripts、references 和现有素材。可在包目录运行 `shasum -a 256 -c SHA256SUMS.txt`。
+- Never mix file lists across revisions. 从源码安装时固定一个提交，完整复制 `skills/<slug>/`，严格匹配大小写。遇到 404 请检查来源、提交和文件清单，清除本次不完整下载后重新下载整个包。不要按旧缓存补取已下线的价格图片。更新前先备份本地修改，保留原任务记录，重新加载宿主。旧版可灵 4.5 工作室现用 `kling-4-5-video`。
 
 ### Try a preview · 先看方案
 
@@ -83,3 +91,13 @@ Planning and local request previews create no paid tasks. A 480p video draft and
 [kling-v4-video-prompt-optimizer](skills/kling-v4-video-prompt-optimizer/SKILL.md) · [kling-creative-studio](skills/kling-creative-studio/SKILL.md) · [kling-content-understanding](skills/kling-content-understanding/SKILL.md) · [kling-media-quality-check](skills/kling-media-quality-check/SKILL.md) · [kling-wx-video-decomposer](skills/kling-wx-video-decomposer/SKILL.md) · [kling-web-research](skills/kling-web-research/SKILL.md) · [kling-scheduled-task](skills/kling-scheduled-task/SKILL.md) · [kling-personal-assistant](skills/kling-personal-assistant/SKILL.md) · [kling-agent-creator](skills/kling-agent-creator/SKILL.md) · [kling-skill-creator](skills/kling-skill-creator/SKILL.md) · [kling-ai-drama-review](skills/kling-ai-drama-review/SKILL.md) · [kling-v4-image-prompt-optimizer](skills/kling-v4-image-prompt-optimizer/SKILL.md)
 
 </details>
+
+
+## Release checks · 发布检查
+
+Run from the repository root with Python 3.9+ and PyYAML. Use an empty output directory. The second command downloads the public assets of a tag and compares them to the matching checkout. For isolated install tests append `--cli /absolute/path/to/skills/bin/cli.mjs` with Node.js and the skills CLI installed.
+
+```bash
+python3 tools/release_check.py --build ../dist
+python3 tools/release_check.py --published skills-2026-12-24
+```

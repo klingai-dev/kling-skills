@@ -6,7 +6,11 @@ metadata:
   display_name: "多人视频位置排演"
   distribution_channel: "github"
   tags: "github, actor-blocking, filmmaking"
+version: 2.1.1
 ---
+
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
 
 # 多人视频位置排演
 

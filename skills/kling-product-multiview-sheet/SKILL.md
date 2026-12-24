@@ -8,6 +8,9 @@ description: "适用于电商商品展示、商品多角度设定与包装字标
 metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
+
 # 电商商品多视图
 
 使用同一SKU的实拍图生成正面、侧面、背面与关键细节四区图，用原图放大核对包装文字、Logo 和结构。

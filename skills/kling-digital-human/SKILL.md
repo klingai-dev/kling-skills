@@ -8,6 +8,9 @@ description: "让一张照片开口说话。给一张授权人像，搭配讲稿
 metadata: {"version": "2.1.0", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
+
 # 可灵 AI 数字人口播视频·让照片说话
 
 先确定用户要拿到稿子、声音还是成片。复用本轮已有资料，只补问会影响下一步的缺项。生成只使用本包的可灵开放平台 TTS 和 Avatar。开始前读[执行与查单](references/runtime.md)。

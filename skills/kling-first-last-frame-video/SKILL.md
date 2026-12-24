@@ -9,8 +9,11 @@ tags: [首尾帧, 图生视频, AI视频生成, 人物表演, 商品展示, 视�
 license: Apache-2.0
 homepage: https://kling.ai/document-api/api/usage-guide/kling-4-0
 permissions: [env, network, shell]
-metadata: {"openclaw":{"requires":{"bins":["python3"]},"primaryEnv":"KLING_API_KEY","homepage":"https://kling.ai/document-api/api/usage-guide/kling-4-0"}}
+metadata: {"openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://kling.ai/document-api/api/usage-guide/kling-4-0"}, "distribution_channel": "github", "version": "2.0.4", "tags": "github"}
 ---
+
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
 
 # 可灵首尾帧视频生成
 

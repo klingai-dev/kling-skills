@@ -8,6 +8,9 @@ description: "建立可跨集复用的世界观、人物关系与时空规则，
 metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
+
 # 故事设定集与概念图
 
 建立可跨集复用的世界观、人物关系与时空规则，按确认的设定生成概念图。

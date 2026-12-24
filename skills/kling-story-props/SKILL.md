@@ -1,11 +1,12 @@
 ---
 name: kling-story-props
 description: "根据剧本、已有资产表或一句描述，设计需要制作参考的关键道具。需要影视道具设计、道具设定卡、道具跨镜头外观一致性、prop sheet 或开合状态参考时使用。梳理剧情功能、尺度、材质、识别特征与状态变化，交付中文设定和可复用提示词；按需生成白底参考图与道具动态预演。适合短剧前期美术、分镜资产准备和连续性核对，完整场景布置与人物造型交由相应专项处理。"
-metadata:
-  version: 2.0.0
-  display_name: "影视道具设计"
-  distribution_channel: "github"
+metadata: {"version": "2.0.0", "display_name": "影视道具设计", "distribution_channel": "github", "tags": "github"}
+version: 2.0.0
 ---
+
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
 
 # 影视道具设计
 

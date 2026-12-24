@@ -9,7 +9,11 @@ metadata:
   distribution_channel: "github"
   tags: "github, actor-blocking, filmmaking"
   summary: "根据剧本与场景布局生成可拖拽的开场站位排演板，支持调整人物位置、坐站与朝向，导出站位数据和分镜走位句。"
+version: 2.1.2
 ---
+
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
 
 # 视频人物站位编排（可拖拽）
 

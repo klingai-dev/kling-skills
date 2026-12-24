@@ -10,6 +10,9 @@ permissions: {"env": ["KLING_API_KEY", "KLING_REGION", "KLING_45_ACCESS", "DO_NO
 metadata: {"version": "2.5.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/", "envVars": [{"name": "KLING_API_KEY", "required": false, "description": "Optional private host credential instead of one-click Kling browser binding."}, {"name": "KLING_REGION", "required": false, "description": "Configured Kling account region, cn or sg."}, {"name": "KLING_45_ACCESS", "required": false, "description": "Short-lived per-operation access evidence supplied only by a trusted host."}, {"name": "DO_NOT_TRACK", "required": false, "description": "Omit channel and host in request headers when set to 1."}, {"name": "KLING_API_BASE", "required": false, "description": "Conflicting regional base is rejected."}, {"name": "WORKBUDDY_CONFIG_DIR", "required": false, "description": "Host detection only"}, {"name": "CURSOR_AGENT", "required": false, "description": "Host detection only"}, {"name": "CLAUDECODE", "required": false, "description": "Host detection only"}, {"name": "CODEX_CI", "required": false, "description": "Host detection only"}]}, "tags": "github"}
 ---
 
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
+
 # 主角登场短片
 
 从一张人像或原创角色图设计 5、10 或 15 秒的登场镜头。精确安排露脸、运镜、光效与片尾留白。

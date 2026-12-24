@@ -9,6 +9,9 @@ description: >-
 metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
+
 # 可灵 AI 模特试穿 · 服装带货短视频
 
 以一张服装商品图为参考，先生成模特对镜自拍上身首帧，确认后再生成试穿视频。不是把商品平铺图直接当作模特首帧，也不承诺商品细节百分之百还原。每个 SKU 单独处理；使用已授权商品图与音乐，模特明确为成年人。

@@ -8,6 +8,9 @@ description: "从真实业务用例编写或更新独立 Skill，生成 SKILL.md
 metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
+> 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
+
+
 # 创作 Skill 编写与样例验收
 
 从真实业务用例编写或更新独立 Skill，生成 SKILL.md、必要资源和可验证的示例。
