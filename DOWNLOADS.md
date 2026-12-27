@@ -1,6 +1,6 @@
 # GitHub downloads · 独立安装包
 
-[skills-2026-12-24](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Installation · 安装说明](README.md)
+[kling-music-video-v2.2.0](https://github.com/klingai-dev/kling-skills/releases/tag/kling-music-video-v2.2.0) · [skills-2026-12-24](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Installation · 安装说明](README.md)
 
 One ZIP per skill. Check the ZIP against the digest below before extracting. Keep the folder intact. 每个压缩包保留一个同名目录，包内 SHA256SUMS.txt 用于解压后逐文件校验。
 
@@ -45,6 +45,7 @@ One ZIP per skill. Check the ZIP against the digest below before extracting. Kee
 | [kling-media-quality-check](skills/kling-media-quality-check/SKILL.md) | [2.0.1](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-media-quality-check-2.0.1-github.zip) | `bf12bfd7a07777c547d677c8bfb8ecd47b73351f3d7f1cef77439bdc0b081384` |
 | [kling-mirror-selfie](skills/kling-mirror-selfie/SKILL.md) | [2.0.1](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-mirror-selfie-2.0.1-github.zip) | `88161560663a508523666382ad7029621280a007fae4da00c5dd104bd34a986f` |
 | [kling-music-generation](skills/kling-music-generation/SKILL.md) | [2.0.1](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-music-generation-2.0.1-github.zip) | `a29a749064c7c536e05239a7648d7d73b915aa6352983b4de48ec8e7982422a4` |
+| [kling-music-video](skills/kling-music-video/SKILL.md) | [2.2.0](https://github.com/klingai-dev/kling-skills/releases/download/kling-music-video-v2.2.0/kling-music-video-v2.2.0-github.zip) | `370db9585baecb566f84940bed0f4b68e6088dd9a4a1dadefac105db627ae0be` |
 | [kling-narrated-video](skills/kling-narrated-video/SKILL.md) | [2.0.1](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-narrated-video-2.0.1-github.zip) | `9d606004a64f2f6c3f850ebbf518c89a8ddfc8edcf685e4c36c8dd532dcebf22` |
 | [kling-novel-to-video-script](skills/kling-novel-to-video-script/SKILL.md) | [2.3.0](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-novel-to-video-script-2.3.0-github.zip) | `809fc1423575c0c9a398c004cfd3a510bd7ff5620b92280639139d4b4a9c6614` |
 | [kling-one-shot-ad-film](skills/kling-one-shot-ad-film/SKILL.md) | [2.2.0](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-one-shot-ad-film-2.2.0-github.zip) | `1c562b073e01dc363cdcd8b7c8f2e689b913d1d3ffaf57669970e9838315af84` |

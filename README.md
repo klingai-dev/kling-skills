@@ -2,7 +2,7 @@
 
 **可灵4.5 / Kling4.5 抢先体验！！！** Turn a prompt or a pair of keyframes into a video with [Kling 4.5 AI Video Generator](skills/kling-4-5-video/SKILL.md). 用文字、图片或首尾帧生成视频，先看 480p 样片，满意后再转 1080p 正片。
 
-[78 individual ZIPs · 78 款独立安装包](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Download index · 按名称下载](DOWNLOADS.md)
+[Music Video 2.2.0 · 多类型 MV 与歌词视频](https://github.com/klingai-dev/kling-skills/releases/tag/kling-music-video-v2.2.0) · [78 individual ZIPs · 78 款独立安装包](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Download index · 按名称下载](DOWNLOADS.md)
 
 ## Quick start · 安装可灵4.5 AI视频生成工作室
 
@@ -79,9 +79,9 @@ Planning and local request previews create no paid tasks. A 480p video draft and
 </details>
 
 <details>
-<summary>Audio & localization · 音频与本地化 (6)</summary>
+<summary>Audio & localization · 音频与本地化 (7)</summary>
 
-[kling-audio-generation](skills/kling-audio-generation/SKILL.md) · [kling-music-generation](skills/kling-music-generation/SKILL.md) · [kling-narrated-video](skills/kling-narrated-video/SKILL.md) · [kling-drama-subtitle](skills/kling-drama-subtitle/SKILL.md) · [kling-drama-localize](skills/kling-drama-localize/SKILL.md) · [kling-ai-drama-review-overseas](skills/kling-ai-drama-review-overseas/SKILL.md)
+[kling-audio-generation](skills/kling-audio-generation/SKILL.md) · [kling-music-generation](skills/kling-music-generation/SKILL.md) · [kling-music-video](skills/kling-music-video/SKILL.md) · [kling-narrated-video](skills/kling-narrated-video/SKILL.md) · [kling-drama-subtitle](skills/kling-drama-subtitle/SKILL.md) · [kling-drama-localize](skills/kling-drama-localize/SKILL.md) · [kling-ai-drama-review-overseas](skills/kling-ai-drama-review-overseas/SKILL.md)
 
 </details>
 
@@ -94,6 +94,10 @@ Planning and local request previews create no paid tasks. A 480p video draft and
 
 
 ## Release checks · 发布检查
+
+For the standalone Music Video 2.2.0 ZIP, compare its SHA-256 with the [download index](DOWNLOADS.md), then run `shasum -a 256 -c SHA256SUMS.txt` inside the extracted `kling-music-video` folder. 音乐视频 2.2.0 单独发布，请先核对下载清单中的 ZIP 校验值，再进入解压目录，按包内清单逐文件校验。
+
+The batch checks below apply to the 78 skills at tag `skills-2026-12-24`. 以下批量检查适用于 78 款技能，请在检出 `skills-2026-12-24` 标签的工作目录中运行。
 
 Run from the repository root with Python 3.9+ and PyYAML. Use an empty output directory. The second command downloads the public assets of a tag and compares them to the matching checkout. For isolated install tests append `--cli /absolute/path/to/skills/bin/cli.mjs` with Node.js and the skills CLI installed.
 
