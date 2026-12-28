@@ -1,0 +1,62 @@
+{
+  "sailormoon": [
+    {
+      "id": "sailormoon-female",
+      "file": "sailormoon-female.jpg",
+      "label": "女性脸部",
+      "guide": "女性脸部的眼睑、睫毛、鼻唇概括和发丝线条",
+      "sha256": "269d4a0e7ec0a923b1ec976743250db85cbd50d2665947ca5a0709f0bf45d43f"
+    },
+    {
+      "id": "sailormoon-male",
+      "file": "sailormoon-male.jpg",
+      "label": "男性脸部",
+      "guide": "男性眉眼、鼻梁与下颌的画法",
+      "sha256": "d064422fea1a9a036c79aa4562797b615a141bab73cd89b632c041485290b4d6"
+    },
+    {
+      "id": "sailormoon-duo",
+      "file": "sailormoon-duo.jpg",
+      "label": "双人半身",
+      "guide": "双人画面的线条、配色和衣料层次",
+      "sha256": "ea30d9e653b60611891d67a8837226f0af11c66814c3a47d8f6aa091903ed8d5"
+    },
+    {
+      "id": "sailormoon-scene",
+      "file": "sailormoon-scene.jpg",
+      "label": "完整场景",
+      "guide": "空间层次、背景描线、色块与留白",
+      "sha256": "3d7222ef9c7d9091dee98ae381e4f9842619f36a8be431d83afc5ca4a277ab0b"
+    }
+  ],
+  "nana": [
+    {
+      "id": "nana-female",
+      "file": "nana-female.jpg",
+      "label": "女性脸部",
+      "guide": "女性脸部的眼睑、睫毛、鼻唇概括和发丝线条",
+      "sha256": "e0389a2101db9d7421597ed422d3dd780b8f56658973947b7a96fdf3a85d0353"
+    },
+    {
+      "id": "nana-male",
+      "file": "nana-male.jpg",
+      "label": "男性脸部",
+      "guide": "男性眉眼、鼻梁与下颌的画法",
+      "sha256": "f7606aa2f139241cab1e843fc2c39667353ca920daa63c7dac3dee565eb23dcc"
+    },
+    {
+      "id": "nana-duo",
+      "file": "nana-duo.jpg",
+      "label": "双人半身",
+      "guide": "双人画面的线条、配色和衣料层次",
+      "sha256": "5e5f5657f722cd3a458520535a90029b07da3f4f70f2bd4718423a814bbee208"
+    },
+    {
+      "id": "nana-scene",
+      "file": "nana-scene.jpg",
+      "label": "完整场景",
+      "guide": "空间层次、背景描线、色块与留白",
+      "sha256": "fe6155ca57a7c08251353f9788f70658d8643644a3ff26df0cfb122a01f73625"
+    }
+  ]
+}

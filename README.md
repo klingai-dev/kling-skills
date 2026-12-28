@@ -2,7 +2,7 @@
 
 **可灵4.5 / Kling4.5 抢先体验！！！** Turn a prompt or a pair of keyframes into a video with [Kling 4.5 AI Video Generator](skills/kling-4-5-video/SKILL.md). 用文字、图片或首尾帧生成视频，先看 480p 样片，满意后再转 1080p 正片。
 
-[Music Video 2.2.0 · 多类型 MV 与歌词视频](https://github.com/klingai-dev/kling-skills/releases/tag/kling-music-video-v2.2.0) · [78 individual ZIPs · 78 款独立安装包](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Download index · 按名称下载](DOWNLOADS.md)
+[Manga 1.4.0 · 八种日漫画风与图生视频](https://github.com/klingai-dev/kling-skills/releases/tag/kling-clamp-manga-v1.4.0) · [Music Video 2.2.0 · 多类型 MV 与歌词视频](https://github.com/klingai-dev/kling-skills/releases/tag/kling-music-video-v2.2.0) · [78 individual ZIPs · 78 款独立安装包](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Download index · 按名称下载](DOWNLOADS.md)
 
 ## Quick start · 安装可灵4.5 AI视频生成工作室
 
@@ -72,9 +72,9 @@ Planning and local request previews create no paid tasks. A 480p video draft and
 </details>
 
 <details>
-<summary>Images & characters · 图像与角色 (8)</summary>
+<summary>Images & characters · 图像与角色 (9)</summary>
 
-[kling-character-refs](skills/kling-character-refs/SKILL.md) · [kling-character-builder](skills/kling-character-builder/SKILL.md) · [kling-character-card-gen](skills/kling-character-card-gen/SKILL.md) · [kling-image-generation](skills/kling-image-generation/SKILL.md) · [kling-mirror-selfie](skills/kling-mirror-selfie/SKILL.md) · [kling-visual-design](skills/kling-visual-design/SKILL.md) · [kling-video-cover-maker](skills/kling-video-cover-maker/SKILL.md) · [kling-video-drama-assets](skills/kling-video-drama-assets/SKILL.md)
+[kling-clamp-manga](skills/kling-clamp-manga/SKILL.md) · [kling-character-refs](skills/kling-character-refs/SKILL.md) · [kling-character-builder](skills/kling-character-builder/SKILL.md) · [kling-character-card-gen](skills/kling-character-card-gen/SKILL.md) · [kling-image-generation](skills/kling-image-generation/SKILL.md) · [kling-mirror-selfie](skills/kling-mirror-selfie/SKILL.md) · [kling-visual-design](skills/kling-visual-design/SKILL.md) · [kling-video-cover-maker](skills/kling-video-cover-maker/SKILL.md) · [kling-video-drama-assets](skills/kling-video-drama-assets/SKILL.md)
 
 </details>
 
@@ -94,6 +94,8 @@ Planning and local request previews create no paid tasks. A 480p video draft and
 
 
 ## Release checks · 发布检查
+
+For the standalone Manga 1.4.0 ZIP, verify the archive using the [download index](DOWNLOADS.md) and keep the [eight original sample images](skills/kling-clamp-manga/references/samples.md) in the extracted folder. 日漫转绘与动画 1.4.0 独立发布，解压后请保留内置的八张原创参考图。
 
 For the standalone Music Video 2.2.0 ZIP, compare its SHA-256 with the [download index](DOWNLOADS.md), then run `shasum -a 256 -c SHA256SUMS.txt` inside the extracted `kling-music-video` folder. 音乐视频 2.2.0 单独发布，请先核对下载清单中的 ZIP 校验值，再进入解压目录，按包内清单逐文件校验。
 

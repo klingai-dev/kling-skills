@@ -1,0 +1,18 @@
+{
+  "mode": "reference",
+  "style": "sailormoon",
+  "style_ids": [
+    "sailormoon-duo"
+  ],
+  "people": [
+    "黑发戴眼镜的成年画师",
+    "银灰短发、蓝外套的成年摄影师"
+  ],
+  "scene": "黄昏天桥上的双人半身近景，两人等着电车驶过。",
+  "beats": [
+    "A 望向桥下，B 仍看向前方",
+    "A 抬眼，B 随后回望",
+    "两人相视一笑，肩膀放松"
+  ],
+  "duration": 5
+}

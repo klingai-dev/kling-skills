@@ -1,6 +1,6 @@
 # GitHub downloads · 独立安装包
 
-[kling-music-video-v2.2.0](https://github.com/klingai-dev/kling-skills/releases/tag/kling-music-video-v2.2.0) · [skills-2026-12-24](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Installation · 安装说明](README.md)
+[kling-clamp-manga-v1.4.0](https://github.com/klingai-dev/kling-skills/releases/tag/kling-clamp-manga-v1.4.0) · [kling-music-video-v2.2.0](https://github.com/klingai-dev/kling-skills/releases/tag/kling-music-video-v2.2.0) · [skills-2026-12-24](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Installation · 安装说明](README.md)
 
 One ZIP per skill. Check the ZIP against the digest below before extracting. Keep the folder intact. 每个压缩包保留一个同名目录，包内 SHA256SUMS.txt 用于解压后逐文件校验。
 
@@ -22,6 +22,7 @@ One ZIP per skill. Check the ZIP against the digest below before extracting. Kee
 | [kling-character-builder](skills/kling-character-builder/SKILL.md) | [2.3.0](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-character-builder-2.3.0-github.zip) | `db70efdf4933df7ab6eb459eceb640e0aa394b9f69940d05917b1ccbf907dbbc` |
 | [kling-character-card-gen](skills/kling-character-card-gen/SKILL.md) | [2.3.0](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-character-card-gen-2.3.0-github.zip) | `c8bd43ea1eb084eb108463bfe51b7989cd9719960e07bbd593639fc9a6ea5a46` |
 | [kling-character-refs](skills/kling-character-refs/SKILL.md) | [2.2.2](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-character-refs-2.2.2-github.zip) | `3e362b40be788bf50ab0b0fa1867b7be67fe6a715fe507286c77f1e53d829370` |
+| [kling-clamp-manga](skills/kling-clamp-manga/SKILL.md) | [1.4.0](https://github.com/klingai-dev/kling-skills/releases/download/kling-clamp-manga-v1.4.0/kling-clamp-manga-v1.4.0-github.zip) | `1a614b0181b670a93b8af38fea03ab752e2d71bff289c304c320ecbe750ea3f1` |
 | [kling-cli-anything-shotcut](skills/kling-cli-anything-shotcut/SKILL.md) | [2.0.1](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-cli-anything-shotcut-2.0.1-github.zip) | `9e114626984a2445fb8f6143916ec3208fd91c6c5aad211a2489e65342998246` |
 | [kling-content-understanding](skills/kling-content-understanding/SKILL.md) | [2.0.1](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-content-understanding-2.0.1-github.zip) | `0320ab426f6ddf53c09a7c14fbe2176325688ef42738d3ee9b55b77d3ed9ac36` |
 | [kling-cozy-3d-healing-animation](skills/kling-cozy-3d-healing-animation/SKILL.md) | [2.5.0](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-cozy-3d-healing-animation-2.5.0-github.zip) | `16d957cb492ad54ee6f51cb7b3e38b6cb049c579be86abad664beb617a4f0b2d` |

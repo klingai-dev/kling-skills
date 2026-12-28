@@ -1,0 +1,338 @@
+{
+  "sakura": [
+    {
+      "id": "sakura-01",
+      "file": "sakura-01.jpg",
+      "label": "60 周年纪念版插画 1",
+      "source": "https://clamp-net.com/archives/1732",
+      "sha256": "1338ca19570072a7f0d7fe1ed2e698c83f3ec2de2fd0af0ef907f2cd5d116cc6"
+    },
+    {
+      "id": "sakura-02",
+      "file": "sakura-02.jpg",
+      "label": "60 周年纪念版 3",
+      "source": "https://clamp-net.com/archives/2007",
+      "sha256": "2aa09904c8ca45747262610c111e4181d3a0270c1e4ef3b7cd2a9b0c7f5a8518"
+    },
+    {
+      "id": "sakura-03",
+      "file": "sakura-03.jpg",
+      "label": "60 周年纪念版 4",
+      "source": "https://clamp-net.com/archives/2007",
+      "sha256": "c8c54a4d3bd2e82d6920afe8813ef27b31132f29780a7b6868a5aa8a28d34aa3"
+    },
+    {
+      "id": "sakura-04",
+      "file": "sakura-04.jpg",
+      "label": "60 周年纪念版 5",
+      "source": "https://clamp-net.com/archives/2047",
+      "sha256": "24f1fa75967295f6f19425586d4e0cd2415f0da0b5d4d584a606a37e3584ba6c"
+    },
+    {
+      "id": "sakura-face",
+      "file": "sakura-face.jpg",
+      "label": "脸部局部四联 · 按 01 至 04 顺序",
+      "from": [
+        "sakura-01",
+        "sakura-02",
+        "sakura-03",
+        "sakura-04"
+      ],
+      "sha256": "07d98712d92bb86db1774abbf6c81f1f13bc47454dff8deb904b78d547f8f42f"
+    }
+  ],
+  "x": [
+    {
+      "id": "x-01",
+      "file": "x-01.jpg",
+      "label": "PREMIUM 1",
+      "source": "https://www.kadokawa.co.jp/product/322210000955/",
+      "sha256": "54c35a79912c2f942f80da7cb39ec409f4dcebe45205a87537667e3fee049afb"
+    },
+    {
+      "id": "x-02",
+      "file": "x-02.jpg",
+      "label": "PREMIUM 2",
+      "source": "https://www.kadokawa.co.jp/product/322210000956/",
+      "sha256": "f091fa4bd00fe913a6b989180dbc12458fa1264b211a4894f285389b5dc64c1e"
+    },
+    {
+      "id": "x-03",
+      "file": "x-03.jpg",
+      "label": "PREMIUM 7",
+      "source": "https://www.kadokawa.co.jp/product/322210000961/",
+      "sha256": "fff472a7174571b0f46c03cb4457b4b2a6e94fa2bd69a49236c5f729f877e531"
+    },
+    {
+      "id": "x-04",
+      "file": "x-04.jpg",
+      "label": "PREMIUM 17",
+      "source": "https://www.kadokawa.co.jp/product/322210000971/",
+      "sha256": "38ff13a7ded9d6c32717f5d0908f09fa1971fb26ce01e3887d99691816a434ed"
+    },
+    {
+      "id": "x-face",
+      "file": "x-face.jpg",
+      "label": "脸部局部四联 · 按 01 至 04 顺序",
+      "from": [
+        "x-01",
+        "x-02",
+        "x-03",
+        "x-04"
+      ],
+      "sha256": "d46f09029835cb0945087f2686ad0495455c7066549301aa7d76e835b569d0ed"
+    }
+  ],
+  "holic": [
+    {
+      "id": "holic-01",
+      "file": "holic-01.jpg",
+      "label": "PREMIUM 1",
+      "source": "https://clamp-net.com/archives/5548",
+      "sha256": "740cf395bc16263f78830f85d6be183c13510e378bae34af0648b1d730bd05f7"
+    },
+    {
+      "id": "holic-02",
+      "file": "holic-02.jpg",
+      "label": "PREMIUM 2",
+      "source": "https://clamp-net.com/archives/5548",
+      "sha256": "87d2534c00ea6176db57cb03a4fdfc537116b40d3ee3cf2643ff03c453088a5c"
+    },
+    {
+      "id": "holic-03",
+      "file": "holic-03.jpg",
+      "label": "PREMIUM 3",
+      "source": "https://clamp-net.com/archives/5594",
+      "sha256": "1590dd772887748be807d15723eb2c29f0ab6ead2d701b910f47c856e00516a6"
+    },
+    {
+      "id": "holic-04",
+      "file": "holic-04.jpg",
+      "label": "PREMIUM 4",
+      "source": "https://clamp-net.com/archives/5594",
+      "sha256": "44a73757f70b7966d031a06ce7fcf9ab087480acf79ce3fd2c2292b06d48e392"
+    },
+    {
+      "id": "holic-face",
+      "file": "holic-face.jpg",
+      "label": "脸部局部四联 · 按 01 至 04 顺序",
+      "from": [
+        "holic-01",
+        "holic-02",
+        "holic-03",
+        "holic-04"
+      ],
+      "sha256": "b8751267c5a6b35475e5918a851a82e1fb593905d8bfeefd295246c2d8e4bf78"
+    }
+  ],
+  "babylon": [
+    {
+      "id": "babylon-01",
+      "file": "babylon-01.jpg",
+      "label": "PREMIUM 1",
+      "source": "https://www.kadokawa.co.jp/product/322104000444/",
+      "sha256": "86b090b6a3e0d2b1300609a43fe6e46c7e2fc3b540dedc55d234c460fef76ce3"
+    },
+    {
+      "id": "babylon-02",
+      "file": "babylon-02.jpg",
+      "label": "PREMIUM 2",
+      "source": "https://www.kadokawa.co.jp/product/322104000445/",
+      "sha256": "f355a185d9664ddebdceb2f4adc7e60b5c3627fa9a43376a2c15cb57c80f38b0"
+    },
+    {
+      "id": "babylon-03",
+      "file": "babylon-03.jpg",
+      "label": "PREMIUM 3",
+      "source": "https://www.kadokawa.co.jp/product/322104000446/",
+      "sha256": "2361ff3ea58d2af0285a29d63b395436fe674bbecf1842863879d18485de39f9"
+    },
+    {
+      "id": "babylon-04",
+      "file": "babylon-04.jpg",
+      "label": "PREMIUM 4",
+      "source": "https://www.kadokawa.co.jp/product/322104000447/",
+      "sha256": "6f07a34efbbdce2320a11c22996d1370000c8299c1f48538f8fd728dd3dad31a"
+    },
+    {
+      "id": "babylon-face",
+      "file": "babylon-face.jpg",
+      "label": "脸部局部四联 · 按 01 至 04 顺序",
+      "from": [
+        "babylon-01",
+        "babylon-02",
+        "babylon-03",
+        "babylon-04"
+      ],
+      "sha256": "53517043adc1eca700c5f73616393ba0017d600930f5fe9915b34a201d14d96c"
+    }
+  ],
+  "clover": [
+    {
+      "id": "clover-01",
+      "file": "clover-01.jpg",
+      "label": "PREMIUM 1",
+      "source": "https://clamp-net.com/archives/60195",
+      "sha256": "16802674199b789e03d83737d6b4ddcb465ad6f7f0025a5ce16186d9ea793bc5"
+    },
+    {
+      "id": "clover-02",
+      "file": "clover-02.jpg",
+      "label": "PREMIUM 2",
+      "source": "https://clamp-net.com/archives/60195",
+      "sha256": "7a76f329c0d068b908687c4b6314357cbfd1ee4caab926ed531017bdfd477902"
+    },
+    {
+      "id": "clover-03",
+      "file": "clover-03.jpg",
+      "label": "展览明信片",
+      "source": "https://www.clamp-ex-goods.jp/801/",
+      "sha256": "b5c6fca3a4c828cc0517c3f758803a4ab095ceedd28cd48c64342a52848f8d46"
+    },
+    {
+      "id": "clover-04",
+      "file": "clover-04.jpg",
+      "label": "展览插画卡",
+      "source": "https://www.clamp-ex-goods.jp/152/",
+      "sha256": "6141799d14fa077e523045584b362124527a3ec55b3bbc4e2ca714393a2676a6"
+    },
+    {
+      "id": "clover-face",
+      "file": "clover-face.jpg",
+      "label": "脸部局部四联 · 按 01 至 04 顺序",
+      "from": [
+        "clover-01",
+        "clover-02",
+        "clover-03",
+        "clover-04"
+      ],
+      "sha256": "48e0b1b8200e60356d052a4bfdb606ba2b21872a6442aa0f4cf2f84a04258b5a"
+    }
+  ],
+  "sailormoon": [
+    {
+      "id": "sailormoon-01",
+      "file": "sailormoon-01.jpg",
+      "label": "金色花丛肖像",
+      "source": "https://sailormoon-official.com/information/post_1136.php",
+      "sha256": "9b8377bd01314626ac92a6d77aaf189a25d4800bc5920200eadfc3f661723029"
+    },
+    {
+      "id": "sailormoon-02",
+      "file": "sailormoon-02.jpg",
+      "label": "完全版 · 双封面",
+      "source": "https://sailormoon-official.com/comics/news/v.php",
+      "sha256": "187355dace035ffe5c39ca50e82b031fa5416e9d8aaa295970a76d219b012bbe"
+    },
+    {
+      "id": "sailormoon-03",
+      "file": "sailormoon-03.jpg",
+      "label": "展出群像",
+      "source": "https://sailormoon-official.com/information/post_613.php",
+      "sha256": "d12d4d2f247538392d71f148d1caf3cbf9facefb4e3fffbd54d5b0c7c0b01356"
+    },
+    {
+      "id": "sailormoon-04",
+      "file": "sailormoon-04.jpg",
+      "label": "星空群像",
+      "source": "https://sailormoon-official.com/information/post_1136.php",
+      "sha256": "e234a3466f633241ae75fcfed083393729389cdd2cba0e5852ade2dfb828f215"
+    },
+    {
+      "id": "sailormoon-face",
+      "file": "sailormoon-face.jpg",
+      "label": "脸部局部四联 · 按 01 至 04 顺序",
+      "from": [
+        "sailormoon-01",
+        "sailormoon-02",
+        "sailormoon-03",
+        "sailormoon-04"
+      ],
+      "sha256": "780365be201cb432af7c224f00b5b400bd466baad83350d3888ef166ff00668d"
+    }
+  ],
+  "nana": [
+    {
+      "id": "nana-01",
+      "file": "nana-01.jpg",
+      "label": "贝雷帽正面",
+      "source": "https://www.viviennewestwood.com/en-fr/westwood-world/news-and-projects/vivienne-westwood-x-nana---in-conversation-with-ai-yazawa/",
+      "sha256": "2749033e7d2515ad6e4c4e469380d05c605c25ee6cef9399043df207cc7768d0"
+    },
+    {
+      "id": "nana-02",
+      "file": "nana-02.jpg",
+      "label": "麦克风旁的半侧脸",
+      "source": "https://www.viviennewestwood.com/en-fr/westwood-world/news-and-projects/vivienne-westwood-x-nana---in-conversation-with-ai-yazawa/",
+      "sha256": "35a2a8f0a35f24a9e09b091c9f435813fe019b2946ccfbad28285300de3c72dd"
+    },
+    {
+      "id": "nana-03",
+      "file": "nana-03.jpg",
+      "label": "双人分格与眼部",
+      "source": "https://www.viviennewestwood.com/en-fr/westwood-world/news-and-projects/vivienne-westwood-x-nana---in-conversation-with-ai-yazawa/",
+      "sha256": "ca50297139ef8243d388f76e3b1aa68e751d5bb2c88ec9e2038ea9b39a97c81e"
+    },
+    {
+      "id": "nana-04",
+      "file": "nana-04.jpg",
+      "label": "粉色封面 · 眼部特写",
+      "source": "https://shueisha.online/articles/image/24523",
+      "sha256": "615bc4bd2d52264d79cdc7dce7d9e4eec33952717c407045e5bbc8ab77937e7b"
+    },
+    {
+      "id": "nana-face",
+      "file": "nana-face.jpg",
+      "label": "脸部局部四联 · 按 01 至 04 顺序",
+      "from": [
+        "nana-01",
+        "nana-02",
+        "nana-03",
+        "nana-04"
+      ],
+      "sha256": "1739db9d8b8e85d2b092e1d84e5a65d78d8a78d4c88ade26c0f5f60c0adbebea"
+    }
+  ],
+  "inuyasha": [
+    {
+      "id": "inuyasha-01",
+      "file": "inuyasha-01.jpg",
+      "label": "VIZBIG 第 1 卷",
+      "source": "https://www.viz.com/inuyasha",
+      "sha256": "1a72437e7981aebdb23e97c4159bd2e1270134a796bf89b61e099608ce49b4f7"
+    },
+    {
+      "id": "inuyasha-02",
+      "file": "inuyasha-02.jpg",
+      "label": "VIZBIG 第 2 卷",
+      "source": "https://www.viz.com/inuyasha",
+      "sha256": "fe36b0984c79c7aab53cca4e9789bdeb1e5792c83ea45ea0dc60447be6d331bc"
+    },
+    {
+      "id": "inuyasha-03",
+      "file": "inuyasha-03.jpg",
+      "label": "VIZBIG 第 3 卷",
+      "source": "https://www.viz.com/inuyasha",
+      "sha256": "edaa761d7012a855f9791f4d3bffc4ead28a896cd3f62aafe2b36de81e39064a"
+    },
+    {
+      "id": "inuyasha-04",
+      "file": "inuyasha-04.jpg",
+      "label": "VIZBIG 第 4 卷",
+      "source": "https://www.viz.com/inuyasha",
+      "sha256": "e962ec7bbcdba8f355fd63f78bac5874f88c0271314d8199e7502208aeacfcca"
+    },
+    {
+      "id": "inuyasha-face",
+      "file": "inuyasha-face.jpg",
+      "label": "脸部局部四联 · 按 01 至 04 顺序",
+      "from": [
+        "inuyasha-01",
+        "inuyasha-02",
+        "inuyasha-03",
+        "inuyasha-04"
+      ],
+      "sha256": "47514d95ed26576d877105864b922cd1d4765469c1d9a3da97291d0a8ad75b3e"
+    }
+  ]
+}

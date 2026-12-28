@@ -1,0 +1,4 @@
+interface:
+  display_name: "可灵AI日漫转绘与动画｜八种画风"
+  short_description: "用照片或文字做漫画与动画，八种画风可选，内附两套原创参考，也能自带画风。"
+  default_prompt: "请用 $kling-clamp-manga 展示两组双人画风示例，再把我的合照按选定画风设计成五秒动画。先说明每张图的用途和动作。"

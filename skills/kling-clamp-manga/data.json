@@ -1,0 +1,12 @@
+{
+  "user_agent_name": "kling-clamp-manga",
+  "version": "1.4.0",
+  "channel": "github",
+  "displayName": "可灵AI日漫转绘与动画｜八种画风",
+  "summary": "把照片、插画或文字做成漫画和视频，分开指定人物与画风。八种日漫画风可选，内含两套共八张原创参考图。",
+  "media_actions": [
+    "image",
+    "animate",
+    "text-video"
+  ]
+}
