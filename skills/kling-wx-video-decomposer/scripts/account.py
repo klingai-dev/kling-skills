@@ -19,7 +19,7 @@ def release_identity():
 USER_AGENT = release_identity()
 
 
-CHANNELS = {"clawhub", "github", "modelscope", "skillhub"}
+CHANNELS = {"clawhub", "github", "modelscope", "skillhub", "skillstore"}
 
 
 def package_metadata():

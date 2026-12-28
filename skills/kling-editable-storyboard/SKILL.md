@@ -5,7 +5,7 @@ displayName: 可灵4.5可编辑故事板｜AI分镜生成与分镜脚本
 description: "可灵4.5抢先体验！！！把短剧、漫剧或广告脚本按场景、动作和对白自动拆成第一版故事板，逐镜列出画面、台词、运镜和时长。用 HTML 或 Excel 审稿，随时增删镜头、调整顺序。导回修改后的 Excel，就能看到哪些镜头要重做，哪些可以沿用原来的首帧。比如只改一句对白，就保留画面，选中那一镜重新试拍。定稿后可导出分镜表和关键帧。"
 version: 2.2.2
 summary: "自动拆镜，导入 Excel 修改后按镜号选择返修。"
-metadata: {"tags": "github", "display_name": "可灵4.5可编辑故事板｜AI分镜生成与分镜脚本", "distribution_channel": "github", "version": "2.2.2"}
+metadata: {"tags": "skillstore", "display_name": "可灵4.5可编辑故事板｜AI分镜生成与分镜脚本", "distribution_channel": "skillstore", "version": "2.2.2"}
 tags: ["可编辑故事板", "AI分镜生成", "分镜脚本", "剧本分镜", "分镜表", "关键帧", "可灵4.5"]
 ---
 
@@ -96,7 +96,7 @@ python3 scripts/kling.py collect --project job/storyboard.json --item C02 --kind
 
 每个项目使用独立目录。项目内的素材路径相对项目 JSON 所在目录，也支持可灵可访问的 HTTPS 素材。生成一项前可加 `--dry-run` 检查请求、素材类型与参数。相同编号、媒体类型和版本复用同一提交记录。获得任务号后继续 `collect`，按任务原区域查询。提交回执不明时先核对控制台并回填原任务号。查询和下载失败时续查原任务，已终止失败或验收确需重生成时，在用户同意对应费用后使用新版本。
 
-本发行包以 github 标记下载渠道。调用可灵接口时，可识别的运行宿主单独记录；设置 DO_NOT_TRACK=1 可关闭这两项标记。
+本发行包以 skillstore 标记下载渠道。调用可灵接口时，可识别的运行宿主单独记录；设置 DO_NOT_TRACK=1 可关闭这两项标记。
 
 ## 视频选型与生成确认
 
@@ -119,7 +119,7 @@ python3 scripts/kling.py collect --project job/storyboard.json --item C02 --kind
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-editable-storyboard，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-editable-storyboard，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 ## 首次绑定和额度不足后的购买与生成
 

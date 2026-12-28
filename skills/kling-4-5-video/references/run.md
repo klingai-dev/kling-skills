@@ -23,8 +23,8 @@ macOS 使用钥匙串，Windows 使用凭据管理器，Linux 使用 Secret Serv
 
 | 选项 | 绑定和业务请求头 | 发起绑定的请求体 |
 | --- | --- | --- |
-| 默认 | `kling-4-5-video/2.2.1`、`channel=github` 和可识别的 `host` | 不附加渠道或宿主 |
-| `KLING_REPORT_SOURCE=1` | 与默认相同 | 另带 `distributionChannel=github` 和 `callingPlatform`（固定宿主类型，无法识别时为 `unknown`） |
+| 默认 | `kling-4-5-video/2.2.1`、`channel=skillstore` 和可识别的 `host` | 不附加渠道或宿主 |
+| `KLING_REPORT_SOURCE=1` | 与默认相同 | 另带 `distributionChannel=skillstore` 和 `callingPlatform`（固定宿主类型，无法识别时为 `unknown`） |
 | `DO_NOT_TRACK=1` | 仅包名和版本 | 不附加渠道或宿主，即使另一开关已开启 |
 
 可选来源开关接受 1、true、on、yes，关闭跟踪接受 1、true、yes，均不区分大小写。用户若不愿发送上述来源信息，后续绑定和业务命令均应保持 `DO_NOT_TRACK=1`，并重新查看绑定说明。来源字段不传递环境变量原值、本机路径、真实主机名或提示词。提示词和素材只按用户确认的生成请求提交。

@@ -21,7 +21,7 @@ python3 scripts/studio.py bind
 
 配音以 scripts/speech.py collect --state 原记录路径 获取音频链接，或加 --output narration.mp3 下载并测量时长。TTS 使用 POST 的原始音频回执；响应中断或没有音频时到原账号控制台核对，勿自动重发。
 
-绑定、生成和查单默认使用包名 kling-product-ugc-video/2.3.2 并带 channel=github。支持识别的宿主还会附 host。DO_NOT_TRACK=1 可仅发送包名及版本。
+绑定、生成和查单默认使用包名 kling-product-ugc-video/2.3.2 并带 channel=skillstore。支持识别的宿主还会附 host。DO_NOT_TRACK=1 可仅发送包名及版本。
 
 ## 视频模型和计费
 

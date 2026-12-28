@@ -1,7 +1,7 @@
 ---
 name: kling-wx-video-decomposer
 description: "拆解微信视频号或本地短视频的开头钩子、脚本结构、视听节奏与结尾引导，按时间码给出六维评分、传播假设、可借鉴做法和 HTML 报告。适用于“看看这条为什么吸引人”“照这个开头给我的商品改一版”“把第二段用可灵生成”。可只看报告，也可选镜调用可灵 B 端视频 API，使用已有可灵账号查单并下载样片。"
-metadata: {"version": "2.0.1", "display_name": "可灵视频号爆款拆解", "distribution_channel": "github", "tags": "github"}
+metadata: {"version": "2.0.1", "display_name": "可灵视频号爆款拆解", "distribution_channel": "skillstore", "tags": "skillstore"}
 version: 2.0.1
 ---
 
@@ -39,4 +39,4 @@ python3 scripts/report.py 项目/breakdown.json --out 项目/breakdown.html
 3. 依 [可灵生成与续查](references/kling.md) 预览选定镜号。用户仅要策略、脚本或预览时到此为止。要生成时列出所选镜号、时长、任务数和发送的素材，请用户确认本次可计费生成；已明确确认同一批次的直接执行。每个镜号一单。
 4. 收到服务端任务号后按同一条记录查单、下载。交付时标出“原片段 → 新镜号 → 实际视频文件”。多镜头默认分别交付，只有实际完成了拼接并核验才称为成片。
 
-本发行包以 github 标记下载渠道。调用可灵接口时，可识别的运行宿主单独记录；设置 DO_NOT_TRACK=1 可关闭这两项标记。
+本发行包以 skillstore 标记下载渠道。调用可灵接口时，可识别的运行宿主单独记录；设置 DO_NOT_TRACK=1 可关闭这两项标记。

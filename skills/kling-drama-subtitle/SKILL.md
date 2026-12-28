@@ -5,7 +5,7 @@ displayName: 中文短剧英文字幕
 version: 2.0.1
 license: Apache-2.0
 description: "为中文短剧、漫剧及对白视频制作保留中文原声的英文字幕版本。适用于中文原片配英文字幕、已有中文 SRT 翻译与字幕压制等场景：支持导入带时间码的中文字幕，或使用已安装的本地语音识别模型转写原声；结合剧情上下文逐条翻译，统一人名与称谓，核对否定、数字和因果关系，并检查时间码、英文阅读速度及断行。交付英文 SRT、中英对照 JSON、阅读速度与排版问题清单，以及保留原声音轨的英文硬字幕视频。已有视频的核心字幕流程不调用可灵生成 API；用户需要新视频时，可在确认画面描述、参考图、规格及费用后，调用可灵 4.0 文生视频或图生视频，再基于实际成片制作字幕。用户另行要求英文配音试听并确认后，可调用可灵 TTS 生成独立试听音频，不替换正片原声。"
-metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"version": "2.0.1", "distribution_channel": "skillstore", "tags": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。

@@ -6,7 +6,7 @@
 
 已有凭据可通过 KLING_API_KEY 或本机绑定凭据使用。查看状态用 python3 scripts/studio.py auth；首次绑定用 python3 scripts/studio.py bind。区域为 KLING_REGION=cn 或 sg。由宿主安全地注入密钥，聊天与任务文件中无需包含密钥。浏览器仅用于授权。
 
-请求的 User-Agent 包含本包标识、版本和 channel=github；DO_NOT_TRACK=1 时仅发送包名和版本。渠道与调用宿主分别记录。
+请求的 User-Agent 包含本包标识、版本和 channel=skillstore；DO_NOT_TRACK=1 时仅发送包名和版本。渠道与调用宿主分别记录。
 
 ## 预览、确认与查单
 

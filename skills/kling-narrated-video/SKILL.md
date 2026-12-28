@@ -1,7 +1,7 @@
 ---
 name: kling-narrated-video
 description: 把故事、历史或科普知识主题做成多场景旁白解说动画或真人写实风格视频。适合历史故事、人物传记、虚构故事、科普、纪录片式讲述和绘本，无需主持人出镜。支持上传人物照片作为外观参考，制作单人或多人故事画面。先确认人物或核心物件外观，再逐镜生成关键帧供你审阅；确认后，使用可灵视频模型生成各镜动态画面，搭配旁白并按叙事顺序合成为一条完整视频。也可用静帧图片制作绘本式视频，总时长按内容需求规划。
-metadata: {"display_name": "可灵旁白解说视频", "version": "2.0.1", "distribution_channel": "github", "tags": "github"}
+metadata: {"display_name": "可灵旁白解说视频", "version": "2.0.1", "distribution_channel": "skillstore", "tags": "skillstore"}
 version: 2.0.1
 ---
 
@@ -46,7 +46,7 @@ version: 2.0.1
 
 使用 [运行说明](references/run.md) 的 `scripts/story.py`。本包可独立调用可灵 B 端，不依赖 Likli 的 `load_skill`。Python 3.9+；账号设备授权需要 Node.js 18+；媒体检查与合成需要 FFmpeg、FFprobe。生成前用 `doctor` 实际试编码并探测一个本地音视频文件，确认本地合成可运行；它不验证远端生成权限或效果。`auth` 检查账号，缺少凭据再 `bind`。模型路径固定为当前已接入的 Kling Image 4.0、Video 4.0 和 TTS；不默认为其他模型已完成适配。
 
-生图接口 `/image-generation/kling-4.0`，图生视频接口 `/image-to-video/kling-4.0`，配音接口 `/v1/audio/tts`；任务查询 `/tasks`。区域支持 `cn`／`sg`，凭据不写进项目或 ZIP。完整媒体素材、提示词与文本按步骤发送至所选区域；本地合成不产生模型调用。绑定和生成从 `data.json` 读取本包身份及 GitHub 渠道，宿主识别与下载渠道分开记录，不把 GitHub 当作运行宿主。
+生图接口 `/image-generation/kling-4.0`，图生视频接口 `/image-to-video/kling-4.0`，配音接口 `/v1/audio/tts`；任务查询 `/tasks`。区域支持 `cn`／`sg`，凭据不写进项目或 ZIP。完整媒体素材、提示词与文本按步骤发送至所选区域；本地合成不产生模型调用。绑定和生成从 `data.json` 读取本包身份及 Skillstore 渠道，宿主识别与下载渠道分开记录，不把 Skillstore 当作运行宿主。
 
 本包支持 16:9、9:16、1:1。默认合成输出分别为 1280×720、720×1280、1080×1080、30fps；用户要求其他输出规格时先确认编辑方案，不能把镜头 1080p 当作默认成片 1080p。整片长度由实际片段累计，单镜取整生成后按实际旁白长度剪辑，最多留下一个视频帧的段尾空白，不拉伸语速、不截断旁白、不用长停帧补不足。
 

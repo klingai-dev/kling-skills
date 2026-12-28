@@ -5,7 +5,7 @@ displayName: 漏光电影帧片头视频生成
 version: 2.0.2
 license: Apache-2.0
 description: "制作带暖色漏光、胶片颗粒与双行标题的电影片头或章节卡。用户说“生成视频”“做成片”时，用可灵4.0模型文生视频或图生视频生成动态画面，再本地叠加准确片名并交付 MP4；也支持可编辑 HTML、模板预览及指定的本地导出。"
-metadata: {"version": "2.0.2", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"version": "2.0.2", "distribution_channel": "skillstore", "tags": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。

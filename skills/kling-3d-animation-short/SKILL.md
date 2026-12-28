@@ -6,7 +6,7 @@ version: 2.2.0
 license: Apache-2.0
 description: "把一句话故事或已有剧本制作成 3D 动画短片，也可以沿用你提供的角色图。先用角色三视图和表情参考确定造型、服装与材质，再用空场景图确定布景和光线。分镜表逐镜写明时长、动作、机位和对白，还会记录角色从哪边出画、手里拿着什么，方便检查下一镜能否接上。你可以先审分镜，再选镜头调用可灵视频生成关键帧和视频片段。角色走样或动作不连贯时，可按镜号单独返修。"
 summary: "把故事或剧本逐镜做成 3D 动画。用角色三视图和场景参考统一造型与光线，交付可审改的分镜表、关键帧和视频片段。支持按镜号调整表演、机位或动作衔接。"
-metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "skillstore", "version": "2.2.0", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
@@ -90,7 +90,7 @@ python3 scripts/studio.py draft-to-video --draft-state jobs/sample.json --state 
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-3d-animation-short，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-3d-animation-short，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 ## 首次绑定和额度不足后的购买与生成
 

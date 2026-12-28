@@ -11,7 +11,7 @@ description: >-
   支持参考生图、改图、图生视频与文生视频，并通过统一参考素材保持商品、人物和场景的跨镜头一致性。
   按品牌色、商品轮廓、商标呈现、动作连续性和结尾记忆点进行验收，交付镜头清单、母版素材与审核版本。
 summary: "从品牌简报到创意方向、关键视觉、表格分镜与视频制作，打造具有大牌质感的品牌调性 TVC 广告片，并以品牌与产品一致性验收。"
-metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "skillstore", "version": "2.2.0", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
@@ -107,7 +107,7 @@ python3 scripts/studio.py draft-to-video --draft-state jobs/sample.json --state 
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-brand-tvc-ad，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-brand-tvc-ad，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 ## 首次绑定和额度不足后的购买与生成
 

@@ -1,6 +1,6 @@
 {
   "user_agent_name": "kling-digital-human",
-  "channel": "github",
+  "channel": "skillstore",
   "original_component": "digital-human",
   "media_actions": [
     "tts",

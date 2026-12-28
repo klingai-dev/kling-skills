@@ -7,7 +7,7 @@ license: Apache-2.0
 description: >-
   将手绘线条、涂鸦或插画元素融入实拍人物、物体与空间，制作虚实互动的视频。支持基于有授权可读的原片进行视频编辑，也支持从照片生成融合关键帧，经用户确认后转成视频。围绕手绘元素的出现、接触、形变与离场设计动作，重点检查遮挡关系、接触阴影、透视和主体稳定性。适用于人物互动、产品展示与空间创意短片；生成前展示提示词、素材、参数和预计消耗，获批后再提交。
 summary: "将手绘线条、涂鸦或插画融入实拍画面，支持原片编辑与融合关键帧转视频，重点呈现接触互动、遮挡关系和自然运动。"
-metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "skillstore", "version": "2.2.0", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
@@ -103,7 +103,7 @@ python3 scripts/studio.py draft-to-video --draft-state jobs/sample.json --state 
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-handdrawn-live-video，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-handdrawn-live-video，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 ## 首次绑定和额度不足后的购买与生成
 

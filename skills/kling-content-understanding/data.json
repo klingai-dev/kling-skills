@@ -1,6 +1,6 @@
 {
   "user_agent_name": "kling-content-understanding",
-  "channel": "github",
+  "channel": "skillstore",
   "original_component": "content-understanding",
   "media_actions": [
     "recognize",

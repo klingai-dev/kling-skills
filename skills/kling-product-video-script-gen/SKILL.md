@@ -5,7 +5,7 @@ displayName: "带货视频脚本与商品分镜｜可灵4.5"
 version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！给一张商品图和一个真实卖点，写出 15 秒、30 秒或 45 秒的带货视频脚本。15 秒突出一个卖点，30 秒演示怎么用，45 秒讲完整的使用体验。比如拍折叠伞，先看通勤包里还剩多少空间，再拍收伞、装包、拉上拉链和单手取伞。可选三种开场，导出商品分镜表和口播字幕。缺少依据的卖点会标出来，还能用可灵4.5 试拍或生成单段 45 秒视频。"
-metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "skillstore", "version": "2.3.0", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["商品带货脚本", "带货脚本", "口播文案", "短视频脚本", "商品分镜", "产品演示", "可灵4.5"]
 summary: "给一张商品图和一个真实卖点，写出 15 秒、30 秒或 45 秒的带货视频脚本。"
 ---
@@ -104,7 +104,7 @@ python3 scripts/studio.py draft-to-video --draft-state jobs/sample.json --state 
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-product-video-script-gen，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-product-video-script-gen，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 ## 首次绑定和额度不足后的购买与生成
 

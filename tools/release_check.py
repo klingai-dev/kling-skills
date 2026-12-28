@@ -14,7 +14,6 @@ import zipfile
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://github.com/klingai-dev/kling-skills/releases/download/"
 AGENTS = ["codex", "cursor", "claude-code", "openclaw"]
 PATHS = [".agents/skills", ".claude/skills", "skills"]
 
@@ -61,8 +60,8 @@ def inspect(directory):
     require(re.fullmatch(r'[a-z0-9-]+', n) and re.fullmatch(r'\d+\.\d+\.\d+', v), n)
     require(doc["name"] == identity["user_agent_name"] == n and
             v == meta["version"] == identity["version"] and
-            identity["channel"] == meta["distribution_channel"] == "github" and
-            "github" in [t.strip() for t in meta["tags"].split(",")], n)
+            identity["channel"] == meta["distribution_channel"] == "skillstore" and
+            "skillstore" in [t.strip() for t in meta["tags"].split(",")], n)
     require(doc["description"] and not re.search(
         r"北京区|兜底|自动降级|权限不足时|fallback",
         " ".join(str(doc.get(k, "")) for k in ("displayName", "summary", "description")), re.I), n)
@@ -75,7 +74,7 @@ def inspect(directory):
             json.loads(data)
         if path.endswith(".py"):
             compile(data, path, "exec")
-    return f"{n}-{v}-github.zip", content
+    return f"{n}-{v}-skillstore.zip", content
 
 
 def install(cli, folder, expected, home):
@@ -103,10 +102,6 @@ def verify(directory, args):
                     info.create_system = 3
                     info.external_attr = (0o100755 if b.startswith(b"#!") else 0o100644) << 16
                     z.writestr(info, b, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
-        else:
-            url = BASE + args.published + "/" + filename
-            subprocess.run(["curl", "--proto", "=https", "-fsSL", "--retry", "3",
-                            "--max-time", "90", "-o", archive, url], check=True)
         with zipfile.ZipFile(archive) as z:
             require(z.namelist() == [f"{directory.name}/{p}" for p in content], filename)
             for info, value in zip(z.infolist(), content.values()):
@@ -121,18 +116,13 @@ def verify(directory, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--build", type=Path)
-    mode.add_argument("--published")
+    mode = parser
+    mode.add_argument("--build", type=Path, required=True)
     parser.add_argument("--cli", type=Path)
     args = parser.parse_args()
     if args.build:
         args.build.mkdir(parents=True, exist_ok=True)
         require(not any(args.build.iterdir()), "Use an empty build directory")
-    else:
-        require(re.fullmatch(r'[\w.-]+', args.published), "Invalid tag")
-    if args.cli:
-        args.cli = args.cli.resolve(strict=True)
     directories = sorted(d for d in (ROOT / "skills").iterdir() if d.is_dir())
     require(directories and not any(d.is_symlink() for d in directories), "Invalid skills tree")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -141,11 +131,6 @@ def main():
                                             for p in ROOT.rglob("*.md")})
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         rows = list(pool.map(lambda d: verify(d, args), directories))
-    if args.published:
-        index = (ROOT / "DOWNLOADS.md").read_text(encoding="utf-8")
-        for row in rows:
-            require(BASE + args.published + "/" + row["file"] in index and
-                    row["sha"] in index, row["file"])
     print(json.dumps(rows, indent=2))
 
 

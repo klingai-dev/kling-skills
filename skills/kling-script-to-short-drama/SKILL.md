@@ -7,7 +7,7 @@ license: Apache-2.0
 description: >-
   面向 AI 短剧与短漫剧的按集制作，串联剧本整理、角色与场景设定、镜头拆解、关键帧制作和视频生成流程。根据剧本建立角色三视图、服装版本和场景多向视角，记录人物、门窗与道具的位置关系，支持跨镜头、跨剧集复用设定。以选定的角色和场景素材为参考逐镜制作，重点检查人物朝向、动作承接与声音归属，帮助保持连续镜头的视觉一致性与叙事连贯性。支持按集回放检查，并仅对用户选中的问题镜头重新生成；交付剧集、镜头对照表与原任务号，为每集保留可续查的生成记录，便于后续修改与版本管理。
 summary: "按集制作 AI 短剧，从剧本整理角色三视图、场景锚点和连续镜头，为每集保存可续查的生成记录。"
-metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "skillstore", "version": "2.2.0", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
@@ -91,7 +91,7 @@ python3 scripts/studio.py draft-to-video --draft-state jobs/sample.json --state 
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-script-to-short-drama，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-script-to-short-drama，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 ## 首次绑定和额度不足后的购买与生成
 

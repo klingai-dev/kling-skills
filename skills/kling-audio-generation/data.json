@@ -1,6 +1,6 @@
 {
   "user_agent_name": "kling-audio-generation",
-  "channel": "github",
+  "channel": "skillstore",
   "original_component": "audio-generation",
   "media_actions": [
     "tts"

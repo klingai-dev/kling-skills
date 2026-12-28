@@ -19,7 +19,7 @@ python3 scripts/studio.py bind
 
 图像或视频使用 scripts/studio.py collect --state 原记录路径，可加 --wait 60 和 --output 目标文件。服务端返回用量时回传实际数值；未返回时标记“未返回”。提交状态不明时保留原状态文件，核对原账号的任务。图片与视频交付时检查实际文件或可访问链接以及格式、分辨率与时长。
 
-绑定、生成和查单默认使用包名 kling-ai-drama-review/2.3.2 并带 channel=github。支持识别的宿主还会附 host。DO_NOT_TRACK=1 可仅发送包名及版本。
+绑定、生成和查单默认使用包名 kling-ai-drama-review/2.3.2 并带 channel=skillstore。支持识别的宿主还会附 host。DO_NOT_TRACK=1 可仅发送包名及版本。
 
 ## 视频模型和计费
 

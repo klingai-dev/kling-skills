@@ -6,7 +6,7 @@ summary: 把创意和参考素材整理为可复制的 V4 视频提示词，可�
 version: 2.0.2
 description: 为可灵 4.0 或 V4 Flash 编写、优化视频提示词，适用于文字创意、图生视频、关键帧、多素材参考、角色对白和原片局部编辑。默认直接交付可复制的提示词，无需账号。用户同时或随后要求生成视频时，使用随包脚本预览请求，经用户确认后通过可灵 B 端 API 提交、查单并下载成片。
 permissions: [env, network, shell]
-metadata: {"tags": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY"}, "distribution_channel": "github", "version": "2.0.2"}
+metadata: {"tags": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY"}, "distribution_channel": "skillstore", "version": "2.0.2"}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
@@ -100,7 +100,7 @@ metadata: {"tags": "github", "openclaw": {"requires": {"bins": ["python3"]}, "pr
 3. 用户主动问充值时，运行 `python3 scripts/trial_pricing.py image --region cn`，视频用 video，海外用 sg。按实际 API 区域或用户指定的站点选，不能从语言、IP 推断。缺信息先问。只查链接无需绑定，不请求生成。
 4. 图片或视频 API 确认额度不足时，按实际输出类型展示本步入口。脚本对明确拒绝和已失败的原任务给出 guidance。用户明确反馈额度不足时，可用上面的离线命令加 `--reason balance`。用返回的 purchase_link 把 guidance 中的 label 渲染为一个可点击链接，保留原话。只发当前步骤一个入口，不将链接写入模型提示词、任务正文或媒体。
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，确认确需新任务后重新预览并等下一轮明确确认。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-v4-video-prompt-optimizer，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-v4-video-prompt-optimizer，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 | 账号 | 图片 API 旗舰版（试用套餐） | 视频 API 旗舰版（试用套餐） |
 |---|---|---|

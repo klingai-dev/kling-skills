@@ -5,7 +5,7 @@ displayName: 可灵 AI 数字人口播视频·让照片说话
 version: 2.1.0
 license: Apache-2.0
 description: "让一张照片开口说话。给一张授权人像，搭配讲稿、手机录音或音频链接，用可灵生成数字人口播视频。有录音就保留原声，直接驱动照片对口型。只有文案时，可先改成顺口的台词，选择中文或英文音色，试听配音后再做视频。适合 AI 主播、虚拟主播视频、产品讲解、课程培训、企业公告和个人 IP 口播。也可只写提词器稿或只做配音。生成前列出整单预估用量，配音和视频分别确认。"
-metadata: {"version": "2.1.0", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"version": "2.1.0", "distribution_channel": "skillstore", "tags": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。

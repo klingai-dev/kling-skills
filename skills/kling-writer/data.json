@@ -1,6 +1,6 @@
 {
   "user_agent_name": "kling-writer",
-  "channel": "github",
+  "channel": "skillstore",
   "original_component": "writer",
   "media_actions": [
     "tts"

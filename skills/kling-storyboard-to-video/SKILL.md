@@ -6,7 +6,7 @@ version: 2.2.0
 license: Apache-2.0
 description: "将已确认的剧本分镜或故事板转为视频制作任务，支持读取 Excel、Markdown、图片故事板，以及可灵可编辑故事板导出的清单。沿用原有镜号、镜头描述、动作顺序和剪辑切点，核对关键帧、参考素材、镜头时长与对白声音要求，按素材情况选择图生视频或文生视频。适用于按既定分镜逐镜制作、故事板动态化及指定镜头补做或返修；生成前展示提示词、任务数和预计消耗，经用户确认后提交，并按原顺序整理镜头素材、检查衔接与记录交付状态，不擅自重写已确认的剧情和镜头设计。"
 summary: "读取已确认的剧本分镜或故事板，可直接承接可灵可编辑故事板导出的清单；保留镜号、镜头描述、动作顺序和切点，核对参考图、时长与声音要求，经用户确认后逐镜生成视频，并按原顺序整理素材与返修记录。"
-metadata: {"tags": "github", "version": "2.2.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "skillstore", "version": "2.2.0", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
@@ -111,7 +111,7 @@ python3 scripts/studio.py draft-to-video --draft-state jobs/sample.json --state 
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-storyboard-to-video，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-storyboard-to-video，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 ## 首次绑定和额度不足后的购买与生成
 

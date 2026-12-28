@@ -7,7 +7,7 @@ summary: "把一段古风小说或对手戏拍成 3D 国漫古装短剧。"
 description: "可灵4.5抢先体验！！！把一段古风小说或对手戏拍成 3D 国漫古装短剧。先定人物造型、服饰和道具，再拆成远景交代、双人过招、特写揭晓。比如师兄递出一枚玉佩，下一镜会核对接玉佩的是哪只手、剑还在谁腰间。可先用角色图试做一镜，选定后继续拍，支持按场次修改对白和镜头。适合仙侠、武侠和古装漫剧。"
 tags: ["3D国漫", "古装短剧", "仙侠短剧", "小说转漫剧", "国风动画", "角色一致性", "可灵4.5"]
 permissions: ["env", "network", "shell"]
-metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}}
+metadata: {"tags": "skillstore", "version": "2.3.0", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
@@ -112,7 +112,7 @@ python3 scripts/studio.py draft-to-video --draft-state jobs/sample.json --state 
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-3d-chinese-drama，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-3d-chinese-drama，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 ## 首次绑定和额度不足后的购买与生成
 

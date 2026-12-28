@@ -5,7 +5,7 @@ displayName: 可灵4.5角色设定与三视图｜AI人物设计与试镜视频
 description: "可灵4.5抢先体验！！！给一张定妆照或一段人物介绍，先确定正面造型，再按需选择角色三视图、表情图、换装图和试镜视频。想看人物是否适合一场戏，可以让角色转身、抬眼，或试演一句关键台词。只缺背面或侧脸时，单独补这一个角度就行。选好的定妆照、表情页和试镜片可以整理成角色参考包，留给后续分镜和动画制作使用。"
 version: 2.2.2
 summary: "单选或组合角色三视图、表情图、换装图和试镜视频。"
-metadata: {"tags": "github", "display_name": "可灵4.5角色设定与三视图｜AI人物设计与试镜视频", "distribution_channel": "github", "version": "2.2.2"}
+metadata: {"tags": "skillstore", "display_name": "可灵4.5角色设定与三视图｜AI人物设计与试镜视频", "distribution_channel": "skillstore", "version": "2.2.2"}
 tags: ["角色设定", "AI人物设计", "角色三视图", "人物三视图", "角色表情图", "试镜视频", "可灵4.5"]
 ---
 
@@ -137,7 +137,7 @@ python3 scripts/kling.py collect --state jobs/trial-v1.json --wait 60 --output a
 
 逐页核对实际面板数量、顺序与朝向。全身角度齐全且鞋底完整；追加的面部正面和纯侧面须能辨认五官、鼻唇及下颌轮廓，后脑视角检查发型和头饰。缺少某个面板时记录具体位置，按返修授权更新对应页并复查全页面板。独立图只修有误的一张。换主基准时将依赖旧版本的视图标记过期，按本轮授权范围更新。更换服装另建造型；重做头像只影响实际引用旧头像的细节图。最终列出每个约定视图的文件、版本和状态，说明实际交付数量及任何待解决的差异。
 
-本发行包以 github 标记下载渠道。调用可灵接口时，可识别的运行宿主单独记录；设置 DO_NOT_TRACK=1 可关闭这两项标记。
+本发行包以 skillstore 标记下载渠道。调用可灵接口时，可识别的运行宿主单独记录；设置 DO_NOT_TRACK=1 可关闭这两项标记。
 
 ## 视频选型与生成确认
 
@@ -160,7 +160,7 @@ python3 scripts/kling.py collect --state jobs/trial-v1.json --wait 60 --output a
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-character-refs，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-character-refs，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 ## 首次绑定和额度不足后的购买与生成
 

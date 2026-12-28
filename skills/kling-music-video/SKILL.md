@@ -17,13 +17,7 @@ permissions:
 - env
 - network
 - shell
-metadata:
-  openclaw:
-    requires:
-      bins:
-      - python3
-    primaryEnv: KLING_API_KEY
-    homepage: https://klingai.com/document-api/
+metadata: {"openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}, "version": "2.2.0", "distribution_channel": "skillstore", "tags": "skillstore"}
 ---
 
 # 可灵AI音乐视频｜多类型MV与歌词视频

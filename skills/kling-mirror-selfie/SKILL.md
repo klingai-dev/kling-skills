@@ -6,7 +6,7 @@ version: 2.0.1
 license: Apache-2.0
 description: >-
   上传一张服装商品图，就能生成一条AI模特穿上这件衣服、对着镜子自拍的竖屏带货短视频。支持服装平铺图、白底图和实拍图，通过可灵4.0生成与图生视频能力，制作AI模特上身图和服装试穿视频。模特手持手机自然遮脸，通过走动、整理衣摆、侧身展示等动作呈现服装版型、颜色和穿搭效果。适合服装店上新、女装带货、男装展示、商品图转视频、电商短视频、小红书穿搭种草、抖音及快手带货视频、OOTD日常穿搭展示。无需真人出镜，可搭配背景音乐，默认输出15秒、9:16竖屏MP4成片。
-metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"version": "2.0.1", "distribution_channel": "skillstore", "tags": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。

@@ -5,7 +5,7 @@
 ## 账号与环境
 
 - `python3 scripts/studio.py auth` 只读检查。可用本机绑定凭据或宿主安全注入的 KLING_API_KEY。KLING_REGION 为 cn 或 sg。缺少凭据时用 `python3 scripts/studio.py bind`。unknown 表示未确认，核对网络与区域，不能据此判定密钥无效。
-- 正常请求标注包名、版本和 channel=github，有可识别宿主时带 host。DO_NOT_TRACK=1 可关闭来源信息。
+- 正常请求标注包名、版本和 channel=skillstore，有可识别宿主时带 host。DO_NOT_TRACK=1 可关闭来源信息。
 - 无账号先加 `--dry-run` 做离线检查，不生成确认号。实际预览需有本地凭据。预览和报价均不会发起生成。
 
 ## 选音色、核价与试听

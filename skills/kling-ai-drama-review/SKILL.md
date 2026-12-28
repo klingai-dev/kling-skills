@@ -6,7 +6,7 @@ version: 2.3.2
 license: Apache-2.0
 description: "可灵4.5抢先体验！！！提交国内短剧、微短剧或漫剧成片，按集号和时间码排查角色变脸、服装穿帮、剧情断裂、字幕错误和音画不同步。每条问题附上原片证据、修改建议和复核条件，按严重程度排列，证据不足的片段单独标记。比如上一镜还戴着的耳环突然消失，可以对照前后镜头定位。拿到修改版后逐条复查，也可选一镜用可灵4.5试拍整改效果。"
 summary: "按严重程度、集号和时间码整理问题证据及复审清单。"
-metadata: {"tags": "github", "version": "2.3.2", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "skillstore", "version": "2.3.2", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["短剧审片", "穿帮检测", "字幕校对", "音画同步", "漫剧审片", "视频审片", "可灵4.5"]
 ---
 
@@ -84,7 +84,7 @@ python3 scripts/studio.py animate --model auto --resolution 1080p --first chosen
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-ai-drama-review，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-ai-drama-review，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 | 账号 | 图片 API 旗舰版（试用套餐） | 视频 API 旗舰版（试用套餐） |
 |---|---|---|

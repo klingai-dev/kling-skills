@@ -1,6 +1,6 @@
 {
   "user_agent_name": "kling-skill-creator",
-  "channel": "github",
+  "channel": "skillstore",
   "original_component": "klingq-skill-creator",
   "media_actions": [
     "image",

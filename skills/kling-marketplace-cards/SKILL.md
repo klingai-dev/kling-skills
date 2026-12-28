@@ -6,7 +6,7 @@ version: 2.4.2
 license: Apache-2.0
 description: "可灵4.5抢先体验！！！用一张商品实拍图做电商套图。先看白底主图、卖点图、细节图、场景图和详情页横幅的五图方案，再选需要的图片生成。任选一张接拍 5 秒商品展示视频，比如让镜头沿杯身纹理移动，最后停在商标上。有现成主图就直接复用，也能参考改图，只换场景或返修一张。适合淘宝、天猫、京东新品上架以及亚马逊 A+ 和 Shopify 商品页。"
 summary: "用一张商品图规划五张上架图，任选一张接拍 5 秒展示视频。"
-metadata: {"tags": "github", "version": "2.4.2", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "skillstore", "version": "2.4.2", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["电商套图", "商品图转视频", "电商上架素材", "参考改图", "电商主图", "电商详情页", "可灵4.5"]
 ---
 
@@ -148,7 +148,7 @@ python3 scripts/studio.py text-video --model auto --resolution 1080p --prompt-fi
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-marketplace-cards，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-marketplace-cards，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 | 账号 | 图片 API 旗舰版（试用套餐） | 视频 API 旗舰版（试用套餐） |
 |---|---|---|

@@ -7,7 +7,7 @@ summary: 可灵4.5抢先体验！！！导演模式安排动作与运镜，单�
 description: 可灵4.5抢先体验！！！用一句话、一张商品图或首尾两帧，拍出产品广告、剧情短片和创意转场。相比 4.0，可灵4.5 将单段视频的时长上限从 30 秒提升到 45 秒，给人物表演和连续运镜留出更多时间。用导演模式安排镜头节奏，比如「前 3 秒让光扫过瓶身，随后缓慢推近，最后 2 秒定格在商标上」。可以直接生成 1080p 正片，也可以先出 480p 样片，挑中满意的版本再转 1080p。样片与转正分别计费，生成前逐项确认。也支持续拍、局部编辑，或只写提示词。
 tags: [Kling 4.5, 文生视频, 图生视频, 首尾帧, 视频编辑]
 permissions: [env, network, shell]
-metadata: {"tags": "github", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}, "version": "2.2.0"}
+metadata: {"tags": "skillstore", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}, "version": "2.2.0"}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
@@ -87,7 +87,7 @@ metadata: {"tags": "github", "distribution_channel": "github", "openclaw": {"req
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-video-studio，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-video-studio，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 | 账号 | 图片 API 旗舰版（试用套餐） | 视频 API 旗舰版（试用套餐） |
 |---|---|---|

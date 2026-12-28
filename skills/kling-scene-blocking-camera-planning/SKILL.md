@@ -6,7 +6,7 @@ version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！把一场对话拆成站位、走位和机位表。比如两人隔桌对坐，第三人推门打断，先看谁挡住了谁、镜头应从哪边切，再选正反打或跟拍。可根据平面图画俯视排演图，标出视线、出入口和跨轴风险。选最难的一段试拍，查看关键动作有没有被遮住。"
 summary: "把一场对话拆成站位、走位和机位表。"
-metadata: {"tags": "github", "display_name": "视频多人走位与机位规划", "display_name_en": "Scene Blocking & Camera Planning", "distribution_channel": "github", "version": "2.3.0", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "skillstore", "display_name": "视频多人走位与机位规划", "display_name_en": "Scene Blocking & Camera Planning", "distribution_channel": "skillstore", "version": "2.3.0", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["镜头调度", "分镜脚本", "多人走位", "正反打", "摄影机位", "轴线", "可灵4.5"]
 ---
 
@@ -109,7 +109,7 @@ python3 scripts/studio.py draft-to-video --draft-state jobs/sample.json --state 
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-scene-blocking-camera-planning，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-scene-blocking-camera-planning，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 ## 首次绑定和额度不足后的购买与生成
 

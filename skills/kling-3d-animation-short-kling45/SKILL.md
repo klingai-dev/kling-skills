@@ -6,7 +6,7 @@ version: 2.3.2
 license: Apache-2.0
 description: "可灵4.5抢先体验！！！把一句故事或一张角色图做成 3D动画短片。先用三视图和表情卡确定造型，再把动作、对白和运镜写进动画分镜。根据每镜开头和结尾的角色记录，逐项核对发型、服装、道具和动作方向。比如上一镜右手举着钥匙，下一镜却换到左手，就会标出需要复查的镜号。可先试拍一镜，确认表演和衔接后再制作高清正片。"
 summary: "按角色记录比对相邻镜头的造型、持物、姿态和运动方向。"
-metadata: {"tags": "github", "version": "2.3.2", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "skillstore", "version": "2.3.2", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["3D 动画短片", "3D动画短片", "角色一致性", "动画分镜", "角色三视图", "动画短片", "可灵4.5"]
 ---
 
@@ -94,7 +94,7 @@ python3 "$STUDIO" text-video --model 4.5 --prompt-file rain.txt --duration 6 --a
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-3d-animation-short-kling45，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-3d-animation-short-kling45，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 ## 首次绑定和额度不足后的购买与生成
 

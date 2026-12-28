@@ -5,7 +5,7 @@ displayName: 电商商品多视图
 version: 2.0.1
 license: Apache-2.0
 description: "适用于电商商品展示、商品多角度设定与包装字标核对。以同一 SKU 的一张或多张清晰实拍图为参考，记录可见文字、Logo、颜色、比例、五金、接口和表面质感；经用户确认提示词、参考素材、生成规格与预计费用后，调用可灵图像生成 API，制作一张默认 16:9 横向白底四区图，依次展示完整正面、标准侧面、背面及 2–4 个关键细节特写。通过原图与生成图同一区域的裁切放大，逐项核对文字、Logo 方向与位置、接口数量和商品比例，交付四区图、字标对照、已核对细节与待补拍清单。缺少背面实拍时明确标注背面为推定，模糊文字标注无法辨读，不将生成内容作为实物事实或文字准确还原的保证；支持用户另行确认后进行针对性修图或生成字标放大三视图；用户看完商品 HTML 后，可导出商品图、视频提示词及规格确认后，下载商品展示 MP4。"
-metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"version": "2.0.1", "distribution_channel": "skillstore", "tags": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。

@@ -6,7 +6,7 @@ version: 2.1.0
 license: Apache-2.0
 summary: "从梗概或剧本逐集制作漫剧，支持定妆、分镜、单镜生成、任务恢复与单集验收。"
 description: "当用户想把故事梗概、分集剧本或已有角色与镜头素材制作成可灵漫剧，写或续写某集、设计角色定妆与分镜首帧、生成 V4 或 V3 Omni 镜头、继续中断制作、复用批准素材或调整指定镜头时使用。可只交付剧本、镜表与提示词，也可在逐项预览确认后生成并合成指定集，不默认一次制作全剧。宿主负责分集编剧、连续性检查与提示词；包内脚本提供项目清单、批准资产哈希、固定集镜任务关联、单素材生成、原任务回收下载、下载防覆盖及合成音画时长和完整解码验收。交付分集剧本、镜表、资产对照、任务与费用记录及按需逐集 MP4；当前不含自动剧本解析、自动配音、字幕、BGM 混音或自动批量重做。"
-metadata: {"version": "2.1.0", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"version": "2.1.0", "distribution_channel": "skillstore", "tags": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。

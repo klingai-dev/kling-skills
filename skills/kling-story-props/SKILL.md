@@ -1,7 +1,7 @@
 ---
 name: kling-story-props
 description: "根据剧本、已有资产表或一句描述，设计需要制作参考的关键道具。需要影视道具设计、道具设定卡、道具跨镜头外观一致性、prop sheet 或开合状态参考时使用。梳理剧情功能、尺度、材质、识别特征与状态变化，交付中文设定和可复用提示词；按需生成白底参考图与道具动态预演。适合短剧前期美术、分镜资产准备和连续性核对，完整场景布置与人物造型交由相应专项处理。"
-metadata: {"version": "2.0.0", "display_name": "影视道具设计", "distribution_channel": "github", "tags": "github"}
+metadata: {"version": "2.0.0", "display_name": "影视道具设计", "distribution_channel": "skillstore", "tags": "skillstore"}
 version: 2.0.0
 ---
 
@@ -42,4 +42,4 @@ version: 2.0.0
 
 仅执行用户要求的生成步骤。先收集相应任务返回的 id，再用 status 查询同一地区，submitted/processing 时约一分钟后继续查；succeeded 后交付 outputs 中对应类型的真实 url。failed 时引用任务消息。中断后凭原任务号续查；提交结果不明时先查控制台记录，避免重复提交。缺少执行环境、凭证或账户权限时直接交付设定与提示词，说明媒体生成还缺哪一项。
 
-本发行包以 github 标记下载渠道。调用可灵接口时，可识别的运行宿主单独记录；设置 DO_NOT_TRACK=1 可关闭这两项标记。
+本发行包以 skillstore 标记下载渠道。调用可灵接口时，可识别的运行宿主单独记录；设置 DO_NOT_TRACK=1 可关闭这两项标记。

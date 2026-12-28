@@ -5,7 +5,7 @@ displayName: "角色设定卡与人物三视图｜可灵4.5"
 version: 2.3.0
 license: "Apache-2.0"
 description: "可灵4.5抢先体验！！！给一张定妆照或一段人物描写，整理成可交给画师和分镜师的角色卡。把脸型、发际线、体态和服装细节分开记录，照片里看不见的背面留给你确认。正面、侧面和背面共用一套识别特征，还能选一张定妆图试拍转头镜头，检查人物在不同角度是否像同一个人。"
-metadata: {"tags": "github", "version": "2.3.0", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"tags": "skillstore", "version": "2.3.0", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 tags: ["角色卡", "角色设定", "人物三视图", "角色一致性", "定妆照", "漫剧", "可灵4.5"]
 summary: "给一张定妆照或一段人物描写，整理成可交给画师和分镜师的角色卡。"
 ---
@@ -111,7 +111,7 @@ python3 scripts/studio.py draft-to-video --draft-state jobs/sample.json --state 
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-character-card-gen，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-character-card-gen，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 ## 首次绑定和额度不足后的购买与生成
 

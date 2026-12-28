@@ -40,7 +40,7 @@ uv run --with pillow "$PKG/scripts/studio.py" auth
 uv run --with pillow "$PKG/scripts/studio.py" bind
 ```
 
-凭证仅本地环境／官方浏览器绑定；KLING_REGION为cn／sg，与账号匹配。不在聊天收Key，不把凭证写进项目／ZIP。DO_NOT_TRACK可关闭附加来源字段；data.json固定github渠道与kling-music-video名称，版本从SKILL.md读取。
+凭证仅本地环境／官方浏览器绑定；KLING_REGION为cn／sg，与账号匹配。不在聊天收Key，不把凭证写进项目／ZIP。DO_NOT_TRACK可关闭附加来源字段；data.json固定skillstore渠道与kling-music-video名称，版本从SKILL.md读取。
 
 ## 初始化与音乐分析
 

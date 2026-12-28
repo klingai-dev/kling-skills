@@ -62,6 +62,6 @@ ffmpeg -nostdin -n -i transition.mp4 -map 0:V:0 -c:v copy -an -movflags +faststa
 
 接口约定见[可灵 4.0 使用指南](https://kling.ai/document-api/api/usage-guide/kling-4-0)。
 
-## GitHub 渠道标识
+## Skillstore 渠道标识
 
-本包的分发渠道为 `github`。可灵账号绑定、账号检查、视频生成和查单请求通过 User-Agent 携带 `channel=github`。可识别宿主时另带 `host`，例如 `kling-first-last-frame-video/2.0.4 (host=cursor; channel=github)`。设置 `DO_NOT_TRACK=1` 可关闭渠道和宿主标记。
+本包的分发渠道为 `skillstore`。可灵账号绑定、账号检查、视频生成和查单请求通过 User-Agent 携带 `channel=skillstore`。可识别宿主时另带 `host`，例如 `kling-first-last-frame-video/2.0.4 (host=cursor; channel=skillstore)`。设置 `DO_NOT_TRACK=1` 可关闭渠道和宿主标记。

@@ -5,7 +5,7 @@ displayName: 文案与口播试听
 version: 2.0.1
 license: Apache-2.0
 description: "编写或修订品牌文案、口播稿和产品介绍，可对选定稿件生成配音试听。"
-metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"version": "2.0.1", "distribution_channel": "skillstore", "tags": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。

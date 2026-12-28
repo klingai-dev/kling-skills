@@ -1,6 +1,6 @@
 # 运行与续查
 
-本包渠道标识为 `github`，包名与版本为 `kling-script-to-short-drama/2.2.0`。生成和查询需要 Python 3.9+ 标准库。首次浏览器绑定需要 Node.js 18+。在用户项目目录执行，以安装包里 scripts/studio.py 的绝对路径调用脚本。下面用 STUDIO 指代这个路径。提示词放 UTF-8 文本文件，输入和输出留在本次项目目录。
+本包渠道标识为 `skillstore`，包名与版本为 `kling-script-to-short-drama/2.2.0`。生成和查询需要 Python 3.9+ 标准库。首次浏览器绑定需要 Node.js 18+。在用户项目目录执行，以安装包里 scripts/studio.py 的绝对路径调用脚本。下面用 STUDIO 指代这个路径。提示词放 UTF-8 文本文件，输入和输出留在本次项目目录。
 
 ## 账号
 

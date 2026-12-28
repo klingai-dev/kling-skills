@@ -6,7 +6,7 @@ version: 2.2.2
 summary: "按文生视频、图生视频或首尾帧转场选择入口并预检素材。"
 description: "可灵4.5抢先体验！！！一句话做文生视频、一张照片做图生视频，或用两张图设计首尾帧转场。比如让同一个站台从清晨过渡到夜晚，或让镜头沿商品边缘缓慢推近。也能先用参考图换背景、定构图，再把满意的画面做成商品广告、角色展示或剧情短片。先看分镜和运镜方案，再选 480p 样片或直接生成 1080p 正片。只想打磨提示词也可以。"
 permissions: [env, network, shell]
-metadata: {"tags": "github", "distribution_channel": "github", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}, "version": "2.2.2"}
+metadata: {"tags": "skillstore", "distribution_channel": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}, "version": "2.2.2"}
 tags: ["AI图像与视频创作", "文生视频", "图生视频", "首尾帧", "AI生图", "参考改图", "可灵4.5"]
 ---
 
@@ -95,7 +95,7 @@ mode 取文生视频、图生视频或首尾帧转场。prompt 填具体运动�
    > 当前账号余额不足，你可以购买可灵官方优惠资源包来完成生成视频 [查看视频 API 旗舰版（试用套餐）](https://klingai.com/dev/pricing?scrollTo=video-package&packageFilter=flagship-trial)。提示词已为您免费保留。
 
 5. 1101 仅提示核对后付费账单，1103 仍走原模型权限流程。限流、网络异常、任务状态不明和审核失败不推套餐。不得自动购买、重提、切换模型重试或把充值当作生成授权。先核实原任务和账单，再展示新预览并取得本次明确授权。
-6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-creative-studio，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 github 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
+6. 绑定前说明凭据保存方式、共享范围和请求内容。官方绑定初始化请求的 skillId 为 kling-creative-studio，skillVersion 为当前包版本。请求头 User-Agent 带包名和版本，默认附带 skillstore 渠道和识别出的宿主。KLING_REPORT_SOURCE=1 时额外在初始化请求体附带渠道和宿主，DO_NOT_TRACK=1 优先关闭可选来源字段，保留绑定所需的名称和版本。复用已有凭据时不补发绑定事件。
 
 | 账号 | 图片 API 旗舰版（试用套餐） | 视频 API 旗舰版（试用套餐） |
 |---|---|---|

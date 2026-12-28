@@ -5,7 +5,7 @@ displayName: 创作 Agent 配置与样图
 version: 2.0.1
 license: Apache-2.0
 description: "创建或调整创作助手的角色、工具和技能配置，可为助手生成头像或制作示范素材。"
-metadata: {"version": "2.0.1", "distribution_channel": "github", "tags": "github", "openclaw": {"requires": {"bins": ["python3"]}}}
+metadata: {"version": "2.0.1", "distribution_channel": "skillstore", "tags": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。

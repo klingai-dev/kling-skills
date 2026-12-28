@@ -41,3 +41,5 @@ SkillHub 2.1.8 (2026-12-20): Updated trial package guidance and distribution met
 2026-12-20  2.2.0  新增按媒体和区域推荐试用套餐、授权后检测到账、跨对话恢复和单次提交保护。
 
 2026-12-21: GitHub distribution of kling-video-studio 2.2.0.
+
+2026-12-28: Skillstore distribution. Updated package identifiers, source reporting and channel documentation for this edition.

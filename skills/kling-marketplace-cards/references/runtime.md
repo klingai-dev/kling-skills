@@ -48,7 +48,7 @@ python3 scripts/studio.py collect --state jobs/video01.json --output deliverable
 
 逐模块记录至少包含：module_id、sku、kind、purpose、target_size、aspect_ratio、references、layout、exact_text、evidence、status、state_path、output_file、validation。视频另记录 requested_duration、motion、first_frame、last_frame、audio_requirement 与实测数据。修改只新增选中模块版本，保留其他模块与旧文件。
 
-绑定、生成和查单标识为 kling-marketplace-cards/2.4.2，带 channel=github；识别到宿主时附 host。DO_NOT_TRACK=1 可仅发送包名与版本。
+绑定、生成和查单标识为 kling-marketplace-cards/2.4.2，带 channel=skillstore；识别到宿主时附 host。DO_NOT_TRACK=1 可仅发送包名与版本。
 
 ## 视频模型和计费
 

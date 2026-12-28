@@ -12,7 +12,7 @@ PACKAGE_VERSION = json.loads((Path(__file__).resolve().parents[1] / "_meta.json"
 USER_AGENT = f"kling-character-refs/{PACKAGE_VERSION}"
 
 
-CHANNELS = {"clawhub", "github", "modelscope", "skillhub"}
+CHANNELS = {"clawhub", "github", "modelscope", "skillhub", "skillstore"}
 
 
 def package_metadata():

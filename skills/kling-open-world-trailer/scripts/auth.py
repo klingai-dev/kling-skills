@@ -40,7 +40,7 @@ class Client:
         if self.key:
             require(self.key.isascii() and self.key.isprintable() and " " not in self.key,
                     "Check the host credential configuration.")
-        require(META == {"user_agent_name":"kling-open-world-trailer","version":"2.5.0","channel":"github"},
+        require(META == {"user_agent_name":"kling-open-world-trailer","version":"2.5.0","channel":"skillstore"},
                 "Reinstall the original package. Invalid client identity.")
         self.source, self.epoch = "host" if self.key else "none", "initial"
         require(version==META['version'], 'Version mismatch.')

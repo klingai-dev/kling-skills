@@ -1,6 +1,6 @@
 {
   "user_agent_name": "kling-image-generation",
-  "channel": "github",
+  "channel": "skillstore",
   "original_component": "image-generation",
   "media_actions": [
     "image"

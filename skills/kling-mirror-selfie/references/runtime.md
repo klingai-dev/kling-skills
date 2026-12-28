@@ -6,7 +6,7 @@
 
 复用 KLING_API_KEY 或本机绑定凭据；查看状态 `python3 scripts/studio.py auth`，首次绑定 `python3 scripts/studio.py bind`。区域 KLING_REGION=cn 或 sg。凭证由宿主安全注入或浏览器绑定，不在聊天、HTML、日志或任务记录中暴露。浏览器仅用于首次账号授权或本机工作台。
 
-User-Agent 保留本包标识、版本与 channel=github；DO_NOT_TRACK=1 时只发送包名和版本。包名与元数据仍为 2.0.1，本次原包更新未自行发布新版本。
+User-Agent 保留本包标识、版本与 channel=skillstore；DO_NOT_TRACK=1 时只发送包名和版本。包名与元数据仍为 2.0.1，本次原包更新未自行发布新版本。
 
 ## HTML 入口
 

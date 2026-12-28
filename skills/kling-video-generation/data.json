@@ -1,6 +1,6 @@
 {
   "user_agent_name": "kling-video-generation",
-  "channel": "github",
+  "channel": "skillstore",
   "original_component": "video-generation",
   "media_actions": [
     "text-video",

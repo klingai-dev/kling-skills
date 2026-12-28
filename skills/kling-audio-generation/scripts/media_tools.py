@@ -1,4 +1,4 @@
-"""Kling B-end media requests for this GitHub package."""
+"""Kling B-end media requests for this Skillstore package."""
 import argparse
 import hashlib
 import json

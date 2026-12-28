@@ -96,13 +96,13 @@ def binding_notice(area):
     system = vault.storage_name()
     site = {'cn': 'klingai.com', 'sg': 'kling.ai'}[area]
     meta = account.package_metadata()
-    if (meta.get('channel') != 'github' or meta.get('user_agent_name') != 'kling-4-5-video' or
+    if (meta.get('channel') != 'skillstore' or meta.get('user_agent_name') != 'kling-4-5-video' or
             not account.USER_AGENT.startswith(meta['user_agent_name'] + '/')):
-        raise ValueError('绑定包信息不一致，请使用完整的 GitHub 发行包。')
+        raise ValueError('绑定包信息不一致，请使用完整的 Skillstore 发行包。')
     if reporting == 'off':
         disclosure = '请求头只附包名和版本，不附渠道或宿主，绑定体也不附来源。'
     else:
-        disclosure = '请求头会附包名、版本、GitHub 渠道和能识别的宿主类型。'
+        disclosure = '请求头会附包名、版本、Skillstore 渠道和能识别的宿主类型。'
         if extra:
             disclosure += '本次还将向可灵发送绑定体字段 distributionChannel 和 callingPlatform。'
         disclosure += '如不希望提供渠道或宿主，请设置 DO_NOT_TRACK=1 后重新预览。'
