@@ -6,6 +6,8 @@
  * Paths and body fields follow official docs:
  * https://klingai.com/document-api/llms.txt
  */
+import { choose, approve } from './shared/video_policy.mjs';
+import { resolveApiBase, getSkillUserAgent } from './shared/client.mjs';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -431,7 +433,9 @@ Submit (common):
                     kling-4.0-flash: omitted duration is not sent. Do not pass 10 to fill a default
                     (T2V / I2V: explicit, else prompt, else 10; Omni with base_video: explicit, else prompt, else that video, else 10).
                     Other models: omitted duration is sent as 5.
-  --model           kling-4.0 / kling-4.0-flash / kling-3.0 / kling-3.0-turbo / kling-2.6 / kling-2.5-turbo / kling-3.0-omni / kling-o1
+  --estimate        Current quote including units. Review the request before submission.
+  --submit-approved One-time review_id. Only after the user confirms this exact quote.
+  --model           auto / 4.5 (1080p, director, text or boundary frames) / kling-4.0 / kling-4.0-flash / kling-3.0 / kling-3.0-turbo / kling-2.6 / kling-2.5-turbo / kling-3.0-omni / kling-o1
                     kling-4.0 and kling-4.0-flash are each one name for T2V / I2V / Omni; the route follows the flags below
   --resolution      720p / 1080p / 4k (4k: kling-4.0, kling-3.0, kling-3.0-omni; kling-4.0-flash: 720p only).
                     Official default: 1080p for kling-4.0, else 720p
@@ -919,6 +923,12 @@ async function queryExistingTask(taskId, token, outputDir, download) {
 export async function main() {
   const args = parseArgs(process.argv);
   if (args.help) { printHelp(); return; }
+  const requested = args.model;
+  if (process.argv.filter(x => x === '--model').length > 1 || requested === true ||
+      process.argv.some(x => x.startsWith('--model=') || x.startsWith('--submit-approved='))) {
+    throw Error('请用 --model 加一个模型值，参数与值用空格分隔。');
+  }
+  if (['auto','4.5','kling-4.5-preview','4.0'].includes(requested)) args.model = 'kling-4.0';
   validateModelAliasInput(args.model);
   rejectRemovedVideoFlags(args);
 
@@ -973,7 +983,7 @@ export async function main() {
     const route = chooseRoute(args, imageTypes);
     const model = resolveModel(route, args);
     const spec = modelSpec(route, model);
-    const apiPath = apiPathOf(route, model);
+    let apiPath = apiPathOf(route, model);
     const queryHint = `node kling.mjs video --task_id`;
 
     if (route === 'omni') assertOmniVideoCount(model, spec, videoState);
@@ -1118,6 +1128,14 @@ export async function main() {
     }
     if (options) payload.options = options;
 
+    const base = await resolveApiBase(token);
+    apiPath = choose(apiPath, payload, token, base, requested);
+    try {
+      approve(base, apiPath, payload, token, getSkillUserAgent());
+    } catch (e) {
+      if (e?.previewOnly) return;
+      throw e;
+    }
     const result = await submitTask(apiPath, payload, token);
     console.log(`\nTask ID / 任务 ID: ${result.taskId}`);
     console.log(`Query / 查询: ${queryHint} ${result.taskId} [--download]`);

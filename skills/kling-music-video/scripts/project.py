@@ -51,7 +51,7 @@ def init(root, audio=None, duration=None, fps='30', width=1280, height=720, styl
     if total is None or not math.isfinite(total) or not 0 < total <= 1800:
         raise ValueError('无音乐项目须明确时长；最长30分钟')
     root.mkdir(parents=True, exist_ok=True)
-    row = {'schema': 2, 'skill': 'kling-music-video', 'version': '2.2.0', 'rights_confirmed': True,
+    row = {'schema': 2, 'skill': 'kling-music-video', 'version': '2.3.0', 'rights_confirmed': True,
            'spec': {'width': width, 'height': height, 'fps': str(rate), 'duration': total, 'fit': 'contain',
                     'audio_policy': 'authorized_original' if audio else 'silent'},
            'creative_brief': selection, 'creative_brief_sha256': creative.identity(selection),

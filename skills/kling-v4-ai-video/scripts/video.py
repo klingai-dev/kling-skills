@@ -1,5 +1,6 @@
-"""用可灵 Video 4.0 生成和查询单条视频。"""
+"""用可灵 Video 生成和查询单条视频。"""
 import argparse
+import video_policy as policy
 import base64
 import json
 import shutil
@@ -153,8 +154,19 @@ def get_key():
 
 def submit(args):
     assets = []
+    unspecified = args.resolution is None
+    requested = args.model or "auto"
+    args.video_model = "4.0" if requested == FLASH else requested
+    args.model = FLASH if requested == FLASH else STANDARD
+    args.resolution = args.resolution or ("720p" if args.model == FLASH else "1080p")
+    args.explicit_dynamic = args.dynamic_range is not None
+    args.dynamic_range = args.dynamic_range or "sdr"
     body = build(args, assets)
     route = f"/{ENDPOINTS[args.action]}/{args.model}"
+    route = policy.choose(args, body, route)
+    if unspecified and route.endswith("/" + STANDARD) and args.dynamic_range != "hdr":
+        args.resolution = body["settings"]["resolution"] = "720p"
+    args.model = route.rsplit("/", 1)[-1]
     return review.handle(args, body, assets, route, api)
 
 
@@ -220,15 +232,16 @@ def main():
     commands.add_parser("bind", help="用浏览器绑定当前账号")
     for name in ENDPOINTS:
         sub = commands.add_parser(name)
+        sub.add_argument("--estimate", help="本单报价、单位及依据")
         sub.add_argument("--prompt-file", required=True)
         sub.add_argument("--state", required=True, help="每项任务一个固定 JSON 路径")
         mode = sub.add_mutually_exclusive_group()
         mode.add_argument("--dry-run", action="store_true", help="本地预检，不保存预览编号")
         mode.add_argument("--submit-approved", metavar="REVIEW_ID", help="用户确认本次预览后提交一次")
-        sub.add_argument("--model", choices=(STANDARD, FLASH), default=STANDARD)
+        sub.add_argument("--model", choices=(*policy.CHOICES, FLASH), action=policy.Once)
         sub.add_argument("--duration", type=int, choices=range(3, 31), default=None if name == "edit" else 5)
-        sub.add_argument("--resolution", choices=("720p", "1080p", "4k"), default="720p")
-        sub.add_argument("--dynamic-range", choices=("sdr", "hdr"), default="sdr")
+        sub.add_argument("--resolution", choices=("720p", "1080p", "4k"), default=None)
+        sub.add_argument("--dynamic-range", choices=("sdr", "hdr"), default=None)
         sub.add_argument("--watermark", action="store_true", help="另外返回带水印的成片链接")
         if name == "text-video":
             sub.add_argument("--aspect-ratio", choices=VIDEO_RATIOS, default="16:9")

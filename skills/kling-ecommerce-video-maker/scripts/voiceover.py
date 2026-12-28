@@ -1,5 +1,6 @@
 """可灵口播种草视频。默认生成本地确认单。"""
 import argparse
+import video_policy as policy
 import base64
 import hashlib
 import json
@@ -158,6 +159,11 @@ def generation(args):
              "video": f"1 段视频，{body.get('settings', {}).get('duration', 0)} 秒"}
     preview.update(expected_usage=units[action], estimate=args.estimate or "未取得适用单价，金额待账号账单确认",
                    submitted=False)
+    if action == "video":
+        route = policy.choose(args, body, route)
+        preview.update(route=route, settings=body["settings"])
+        if args.submit_approved and not (args.estimate or "").strip():
+            raise ValueError("请先核对本单报价并重新确认。")
     if args.dry_run:
         return preview
     path = Path(args.state).resolve()
@@ -298,6 +304,8 @@ def main():
     choice.add_argument("--photo")
     for name in ROUTES:
         cmd = commands.add_parser(name)
+        if name == "video":
+            policy.option(cmd)
         cmd.add_argument("--state", required=True)
         mode = cmd.add_mutually_exclusive_group()
         mode.add_argument("--dry-run", action="store_true", help="只打印本地预检")

@@ -143,11 +143,27 @@ class Prompt45Tests(unittest.TestCase):
         s=self.root/'spec.json'; s.write_text(json.dumps(natural(),ensure_ascii=False))
         p=subprocess.run([sys.executable,str(Path(prompt45.__file__)),'compose','--spec',str(s)],capture_output=True,text=True)
         self.assertEqual(p.returncode,0,p.stderr); self.assertEqual(p.stdout.strip(),natural()['shots'][0]['body'])
-    def test_legacy_generation_blocks_profile(self):
-        body,report=prompt45.assemble(natural()); path=self.root/'p.txt'; prompt45.save_output(path,body,report)
-        with self.assertRaises(ValueError): studio.build(SimpleNamespace(prompt_file=str(path),action='text-video'))
-    def test_legacy_generation_blocks_explicit_target(self):
-        with self.assertRaises(ValueError): studio.build(SimpleNamespace(prompt_file=str(self.root/'unused.txt'),action='text-video',target_model=prompt45.MODEL))
+    def test_profile_matches_45_and_blocks_legacy_or_changed_text(self):
+        body, report = prompt45.assemble(natural())
+        path = self.root / 'p.txt'
+        prompt45.save_output(path, body, report)
+        args = SimpleNamespace(prompt_file=str(path), action='text-video', aspect_ratio='16:9',
+                               resolution='1080p', duration=5, video_model='4.0')
+        with self.assertRaises(ValueError):
+            studio.build(args)
+        args.video_model = 'auto'
+        payload = studio.build(args)
+        self.assertEqual(args.video_model, '4.5')
+        self.assertEqual(payload['prompt'], body.strip())
+        self.assertEqual(studio.policy.choose(args, payload, studio.ROUTES[args.action], 'cn', None),
+                         '/text-to-video/kling-4.5-preview')
+        path.write_text('different')
+        with self.assertRaises(ValueError):
+            studio.build(args)
+    def test_explicit_target_rejects_unsupported_route(self):
+        args = SimpleNamespace(video_model='kling-v4-5-preview')
+        with self.assertRaises(ValueError):
+            studio.policy.choose(args, {}, studio.ROUTES['remix'], 'cn', None)
     def test_plan_single_shot_has_no_auto_cuts(self):
         root=self.root/'p'; project.init(root,duration=6,rights=True,width=640,height=360)
         data=project.plan(root,single_shot=True); self.assertEqual(len(data['shots']),1); self.assertEqual(data['shots'][0]['end_frame'],180)

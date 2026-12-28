@@ -24,3 +24,4 @@ Modified SKILL.md and scripts/novel-art.mjs for standalone narrative prop design
 Channel editions 0.2.1 rewrite the workflow and add optional image and video generation.
 
 2026-12-28: Skillstore distribution. Updated package identifiers, source reporting and channel documentation for this edition.
+2026-12-28: Added Kling 4.5 Preview selection, request review and model-specific documentation.

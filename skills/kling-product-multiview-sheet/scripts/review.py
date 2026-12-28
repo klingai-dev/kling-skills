@@ -52,13 +52,15 @@ def handle(args, body, assets, route, api):
         "estimate": args.estimate or "未取得本账号适用单价，金额待核对",
         "settings": settings, "aspect_ratio": settings.get("aspect_ratio", default_ratio),
         "resolution": settings.get("resolution", "接口默认（未指定）"),
-        "planned_tasks": 1, "generation_tasks": 0, "model": "kling-4.0",
+        "planned_tasks": 1, "generation_tasks": 0, "model": route.rsplit("/", 1)[-1],
         "billing_type": "可灵 B 端图片生成，1 张" if is_image else "可灵 B 端视频生成，1 段",
     }
     if not is_image:
         if args.action == "animate":
             preview["aspect_ratio"] = args.aspect_ratio + "（校验关键帧比例，不传入接口）"
         preview["duration_seconds"] = settings.get("duration", "接口默认（未指定）")
+    if route.endswith("/kling-4.5-preview") and args.submit_approved and not (getattr(args, "estimate", None) or "").strip():
+        raise ValueError("请先按本次模型核对报价并确认。")
     if args.dry_run:
         return preview
 

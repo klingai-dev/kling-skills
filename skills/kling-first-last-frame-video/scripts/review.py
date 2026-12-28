@@ -45,12 +45,15 @@ def handle(args, body, assets, plan, route, api):
         "billing_type": "可灵 B 端视频生成，1 段",
     }
     preview["duration_seconds"] = settings.get("duration", "接口默认（未指定）")
+    preview["estimate"] = getattr(args, "estimate", None)
+    if route.endswith("/kling-4.5-preview") and args.submit_approved and not (getattr(args, "estimate", None) or "").strip():
+        raise ValueError("请先按本次模型核对报价并确认。")
     if args.dry_run:
         return preview
 
     key, _ = account.key_and_source()
     key_hash = hashlib.sha256(key.encode()).hexdigest() if key else None
-    fingerprint = digest([account.USER_AGENT, str(state), region, route, args.action, body, assets, plan])
+    fingerprint = digest([preview["estimate"], account.USER_AGENT, str(state), region, route, args.action, body, assets, plan])
     path = preview_path(state)
     state.parent.mkdir(parents=True, exist_ok=True)
     with jobs.state_lock(path):

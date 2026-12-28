@@ -1,17 +1,26 @@
 ---
 name: kling-personal-assistant
 slug: kling-personal-assistant
-displayName: 创作任务助理
-version: 2.0.1
+displayName: "创作任务助理"
+version: 2.1.0
 license: Apache-2.0
-description: "协调多步创作任务，整理素材与交付清单，可执行用户选定的可灵图像、视频或配音任务。"
-metadata: {"version": "2.0.1", "distribution_channel": "skillstore", "tags": "skillstore", "openclaw": {"requires": {"bins": ["python3"]}}}
+description: "协调多步创作任务，整理素材与交付清单，可执行用户选定的可灵图像、视频或配音任务。可按已确认的文字方案，用可灵 4.5 Preview 试拍单个镜头。"
+metadata: {"version": "2.1.0", "distribution_channel": "skillstore", "tags": "skillstore, kling-4.5-preview", "openclaw": {"requires": {"bins": ["python3"]}}}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
 
 
 # 创作任务助理
+
+## 可灵 4.5 Preview 视频生成
+
+`scripts/studio.py` 的 `text-video` 可使用 `--video-model 4.5`，选择 1080p 导演模式。先保留用户要求的素材角色、镜头时长与画幅。仅需方案、提示词、查单或本地编辑时，不发起付费生成。
+
+省略模型时按本次操作、素材和账号选择。国内账号有近期有效权限记录且规格适用时使用 4.5 Preview，权限未知或不适用时沿用原流程。宿主可选提供 `KLING_45_ACCESS`，仅采用与当前凭据摘要、操作和区域匹配的 15 分钟内记录。不能自行构造权限。用户指定 4.5 时保留指定模型，权限未确认先说明可能被拒，已知不可用则停止。保留原片编辑、多参考、中间帧、独立配音和图片等专用流程，不能删除素材来切换模型。
+
+先按预览的实际模型和账号核价，用 `--estimate` 传入本单估价。展示完整提示词、素材、模型、规格、任务数、费用及依据，取得用户本单明确同意后，保持原参数并追加 `--submit-approved REVIEW_ID`，将 REVIEW_ID 替换为本次预览返回的 `review_id`。账号、报价、模型或素材有变须重新预览确认。未返回任务号、超时、拒绝或疑似已扣款时核对原单，不自动重投或换模型。
+
 
 协调多步创作任务，整理素材与交付清单，可执行用户选定的可灵图像、视频或配音任务。
 

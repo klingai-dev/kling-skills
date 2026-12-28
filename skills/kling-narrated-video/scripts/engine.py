@@ -9,6 +9,7 @@ import time
 from urllib import error, parse, request
 
 import account
+import video_policy as policy
 from download import fetch_output
 import jobs
 import media
@@ -104,6 +105,11 @@ def generation(args):
              "video": f"1 段视频，{body.get('settings', {}).get('duration', 0)} 秒"}
     preview.update(expected_usage=units[action], estimate=args.estimate or "未取得适用单价，金额待账号账单确认",
                    submitted=False)
+    if action == "video":
+        route = policy.choose(args, body, route)
+        preview.update(route=route, settings=body["settings"])
+        if args.submit_approved and not (args.estimate or "").strip():
+            raise ValueError("请先核对本单报价并重新确认。")
     if args.dry_run:
         return preview
     path = Path(args.state).resolve()

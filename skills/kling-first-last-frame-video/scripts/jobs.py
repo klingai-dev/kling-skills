@@ -74,7 +74,7 @@ def submit_once(api, route, key, body, args, region, assets, plan):
     with state_lock(path):
         if path.exists():
             raise FileExistsError(path)
-        state = {"region": region, "action": args.action, "status": "submission_unknown",
+        state = {"region": region, "route": route, "action": args.action, "status": "submission_unknown",
                  "created_ms": time.time_ns() // 1_000_000, "external_task_id": uuid.uuid4().hex,
                  "payload_sha256": fingerprint, "credential_sha256": account,
                  "endpoints": assets, "settings": body["settings"], "plan": plan}

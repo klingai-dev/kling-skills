@@ -1,18 +1,29 @@
 ---
 name: kling-product-scene-set
-version: "2.0.0"
-description: 用同一 SKU 的商品实拍，按一句平台口令策划或生成多平台电商商品套图。适用于淘宝、天猫、小红书商品卡与笔记、拼多多、京东、1688、Alibaba.com、亚马逊、抖音电商、快手小店及 TikTok Shop。支持白底首图、规格细节、卖点与生活方式图、旧头图风格复用、跨平台导出和单张返修。可只出策划，也可用可灵生成单张商品图或整套图片。
+version: 2.1.0
+description: "用同一 SKU 的商品实拍，按一句平台口令策划或生成多平台电商商品套图。适用于淘宝、天猫、小红书商品卡与笔记、拼多多、京东、1688、Alibaba.com、亚马逊、抖音电商、快手小店及 TikTok Shop。支持白底首图、规格细节、卖点与生活方式图、旧头图风格复用、跨平台导出和单张返修。可只出策划，也可用可灵生成单张商品图或整套图片。选好一张场景图后，可用可灵 4.5 Preview 制作商品展示视频。"
 permissions:
   - env
   - network
   - shell
-metadata: {"openclaw": {"requires": {"bins": ["node"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}, "distribution_channel": "skillstore", "version": "2.0.0", "tags": "skillstore"}
+metadata: {"openclaw": {"requires": {"bins": ["node"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}, "distribution_channel": "skillstore", "version": "2.1.0", "tags": "skillstore, kling-4.5-preview"}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
 
 
 # 多平台电商商品套图
+
+## 可灵 4.5 Preview 视频生成
+
+`scripts/kling.mjs` 的 `video` 可使用 `--model 4.5`，选择 1080p 导演模式。先保留用户要求的素材角色、镜头时长与画幅。仅需方案、提示词、查单或本地编辑时，不发起付费生成。
+
+省略模型时按本次操作、素材和账号选择。国内账号有近期有效权限记录且规格适用时使用 4.5 Preview，权限未知或不适用时沿用原流程。宿主可选提供 `KLING_45_ACCESS`，仅采用与当前凭据摘要、操作和区域匹配的 15 分钟内记录。不能自行构造权限。用户指定 4.5 时保留指定模型，权限未确认先说明可能被拒，已知不可用则停止。保留原片编辑、多参考、中间帧、独立配音和图片等专用流程，不能删除素材来切换模型。
+
+套图交付后仅在用户要视频时，选一张验收通过的实拍或场景图。例如在项目目录预览 `node {baseDir}/scripts/kling.mjs video --model 4.5 --image hero.png --prompt "镜头缓慢推进，商品保持静止" --duration 5 --no-wait`。视频独立确认和查单。
+
+先按预览的实际模型和账号核价，用 `--estimate` 传入本单估价。展示完整提示词、素材、模型、规格、任务数、费用及依据，取得用户本单明确同意后，保持原参数并追加 `--submit-approved REVIEW_ID`，将 REVIEW_ID 替换为本次预览返回的 `review_id`。账号、报价、模型或素材有变须重新预览确认。未返回任务号、超时、拒绝或疑似已扣款时核对原单，不自动重投或换模型。
+
 
 输入同一商品的实拍、一句用途口令和商家已确认的规格或文案。交付按平台和发布顺序排列的独立图片与逐图清单。`{baseDir}` 是本 Skill 目录。
 

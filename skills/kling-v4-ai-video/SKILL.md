@@ -1,25 +1,34 @@
 ---
 name: kling-v4-ai-video
 slug: kling-v4-ai-video
-displayName: 可灵 V4 视频生成
-version: 2.1.0
-summary: 用可灵 V4 或 V4 Flash 生成视频、让商品图动起来，或在原片中替换商品、移除物体、修改背景。
-description: 用可灵视频模型生成或局部编辑视频。支持文字、首帧、商品图和运镜参考，可在已有视频中替换或移除物体、修改背景并保留原声，也可按台词生成对白。用 V4 Flash 快速试拍 3–20 秒 720p 短片。V4 标准版支持 3–30 秒、最高 4K、首尾帧、多关键帧和已有可灵音色 ID。适合商品广告、动态海报与社交短视频。可只写提示词，或预览确认后生成、查进度并下载成片。
+displayName: "可灵 4.5 Preview 视频生成与原片编辑"
+version: 2.2.0
+summary: "用可灵 4.5 Preview、V4 或 V4 Flash 生成视频、让商品图动起来，或在原片中替换商品、移除物体、修改背景。"
+description: "用可灵视频模型生成或局部编辑视频。支持文字、首帧、商品图和运镜参考，可在已有视频中替换或移除物体、修改背景并保留原声，也可按台词生成对白。用 V4 Flash 快速试拍 3–20 秒 720p 短片。V4 标准版支持 3–30 秒、最高 4K、首尾帧、多关键帧和已有可灵音色 ID。适合商品广告、动态海报与社交短视频。可只写提示词，或预览确认后生成、查进度并下载成片。可用可灵 4.5 Preview 从文字或首帧生成视频。"
 tags: [可灵V4, AI视频生成, 文生视频, 图生视频, 首尾帧, 全能参考, 可灵Flash, 视频局部编辑]
 permissions: [env, network, shell]
-metadata: {"openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}, "distribution_channel": "skillstore", "version": "2.1.0", "tags": "skillstore"}
+metadata: {"openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}, "distribution_channel": "skillstore", "version": "2.2.0", "tags": "skillstore, kling-4.5-preview"}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
 
 
-# 可灵 V4 视频生成
+# 可灵 4.5 Preview 视频生成与原片编辑
+
+## 可灵 4.5 Preview 视频生成
+
+`scripts/video.py` 的 `text-video`、`frames` 可使用 `--model 4.5`，选择 1080p 导演模式。先保留用户要求的素材角色、镜头时长与画幅。仅需方案、提示词、查单或本地编辑时，不发起付费生成。
+
+省略模型时按本次操作、素材和账号选择。国内账号有近期有效权限记录且规格适用时使用 4.5 Preview，权限未知或不适用时沿用原流程。宿主可选提供 `KLING_45_ACCESS`，仅采用与当前凭据摘要、操作和区域匹配的 15 分钟内记录。不能自行构造权限。用户指定 4.5 时保留指定模型，权限未确认先说明可能被拒，已知不可用则停止。保留原片编辑、多参考、中间帧、独立配音和图片等专用流程，不能删除素材来切换模型。
+
+先按预览的实际模型和账号核价，用 `--estimate` 传入本单估价。展示完整提示词、素材、模型、规格、任务数、费用及依据，取得用户本单明确同意后，保持原参数并追加 `--submit-approved REVIEW_ID`，将 REVIEW_ID 替换为本次预览返回的 `review_id`。账号、报价、模型或素材有变须重新预览确认。未返回任务号、超时、拒绝或疑似已扣款时核对原单，不自动重投或换模型。
+
 
 一次交付一条短片。先复用用户已说明的发布平台、素材用途、必须保留的细节和输出规格。用户只要创意或提示词时，在当前对话写好并交付，此步无需绑定账号或创建可灵任务。
 
 ## 选模型
 
-默认用 V4 标准版。用户点名 Flash、快速版或明确希望用快速模型试样时，选择 `--model kling-4.0-flash`。向用户展示所选模型。若点名 Flash 又要求 4K、固定尾帧、多关键帧或指定音色，说明可用规格，请用户选择保留哪项要求。
+默认按上方视频规则选模。用户点名 Flash、快速版或明确希望用快速模型试样时，选择 `--model kling-4.0-flash`。向用户展示所选模型。若点名 Flash 又要求 4K、固定尾帧、多关键帧或指定音色，说明可用规格，请用户选择保留哪项要求。
 
 | 模型 | 视频规格 | 适用需求 |
 | --- | --- | --- |

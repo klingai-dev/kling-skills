@@ -58,12 +58,15 @@ def handle(args, body, assets, route, api):
         "duration_seconds": settings.get("duration", "原片时长（若提示词指定时长则按提示词）"),
         "additional_watermarked_copy": body["options"]["watermark_info"]["enabled"],
     }
+    preview["estimate"] = getattr(args, "estimate", None)
+    if route.endswith("/kling-4.5-preview") and args.submit_approved and not (getattr(args, "estimate", None) or "").strip():
+        raise ValueError("请先按本次模型核对报价并确认。")
     if args.dry_run:
         return preview
 
     key, _ = account.key_and_source()
     key_hash = hashlib.sha256(key.encode()).hexdigest() if key else None
-    fingerprint = digest([account.USER_AGENT, str(state), region, route, args.action, body, assets])
+    fingerprint = digest([preview["estimate"], account.USER_AGENT, str(state), region, route, args.action, body, assets])
     path = preview_path(state)
     state.parent.mkdir(parents=True, exist_ok=True)
     with jobs.state_lock(path):

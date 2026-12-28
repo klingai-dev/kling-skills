@@ -117,7 +117,7 @@ def load_config(cli):
     if obj["action"] == "text-video" and (obj.get("first") or obj.get("last")):
         raise ValueError("文生视频不接受图片，请改用图生视频")
     return argparse.Namespace(action=obj["action"], prompt_text=obj["prompt"],
-        prompt_file=None, state=cli.state, estimate=cli.estimate, dry_run=cli.dry_run,
+        prompt_file=None, video_model=getattr(cli, "video_model", None), state=cli.state, estimate=cli.estimate, dry_run=cli.dry_run,
         submit_approved=cli.submit_approved, duration=duration,
         resolution=settings["resolution"], aspect_ratio=settings["aspect_ratio"],
         dynamic_range=settings["dynamic_range"], first=obj.get("first"), last=obj.get("last"),

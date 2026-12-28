@@ -1,12 +1,12 @@
 ---
 name: kling-three-shot-ad
-version: "2.0.0"
-description: 根据商品实拍和一个真实卖点制作可灵三镜头商品广告，交付可审阅的分镜，按需生成关键帧和视频。适用于商品图转短广告、15 秒三镜广告和商品剧情反转短片。
+version: 2.1.0
+description: "根据商品实拍和一个真实卖点制作可灵三镜头商品广告，交付可审阅的分镜，按需生成关键帧和视频。适用于商品图转短广告、15 秒三镜广告和商品剧情反转短片。可用可灵 4.5 Preview 把商品首帧拍成三镜头广告。"
 permissions:
   - env
   - network
   - shell
-metadata: {"openclaw": {"emoji": "🎬", "requires": {"bins": ["node"]}, "primaryEnv": "KLING_API_KEY", "envVars": [{"name": "DO_NOT_TRACK", "required": false, "description": "Set to 1 to omit host and channel reporting."}, {"name": "CURSOR_AGENT", "required": false, "description": "Used to identify Cursor; its value is not sent."}, {"name": "CLAUDECODE", "required": false, "description": "Used to identify Claude Code; its value is not sent."}, {"name": "CODEX_CI", "required": false, "description": "Used to identify Codex; its value is not sent."}, {"name": "WORKBUDDY_CONFIG_DIR", "required": false, "description": "Used to identify WorkBuddy; its value is not sent."}, {"name": "CODEBUDDY_CONFIG_DIR", "required": false, "description": "Checked for the WorkBuddy marker; its value is not sent."}, {"name": "OPENCLAW_HOME", "required": false, "description": "Used to identify OpenClaw; its value is not sent."}, {"name": "OPENCLAW_STATE_DIR", "required": false, "description": "Used to identify OpenClaw; its value is not sent."}], "homepage": "https://klingai.com/document-api/"}, "distribution_channel": "skillstore", "version": "2.0.0", "tags": "skillstore"}
+metadata: {"openclaw": {"emoji": "🎬", "requires": {"bins": ["node"]}, "primaryEnv": "KLING_API_KEY", "envVars": [{"name": "DO_NOT_TRACK", "required": false, "description": "Set to 1 to omit host and channel reporting."}, {"name": "CURSOR_AGENT", "required": false, "description": "Used to identify Cursor; its value is not sent."}, {"name": "CLAUDECODE", "required": false, "description": "Used to identify Claude Code; its value is not sent."}, {"name": "CODEX_CI", "required": false, "description": "Used to identify Codex; its value is not sent."}, {"name": "WORKBUDDY_CONFIG_DIR", "required": false, "description": "Used to identify WorkBuddy; its value is not sent."}, {"name": "CODEBUDDY_CONFIG_DIR", "required": false, "description": "Checked for the WorkBuddy marker; its value is not sent."}, {"name": "OPENCLAW_HOME", "required": false, "description": "Used to identify OpenClaw; its value is not sent."}, {"name": "OPENCLAW_STATE_DIR", "required": false, "description": "Used to identify OpenClaw; its value is not sent."}], "homepage": "https://klingai.com/document-api/"}, "distribution_channel": "skillstore", "version": "2.1.0", "tags": "skillstore, kling-4.5-preview"}
 ---
 
 > 图片或视频付费操作前，先按[资源包选择与原单恢复](references/api-packages.md)核对区域、额度和授权。此规则优先于下文的推荐示例，额度足够时跳过购买引导，查单只读。
@@ -15,6 +15,15 @@ metadata: {"openclaw": {"emoji": "🎬", "requires": {"bins": ["node"]}, "primar
 > **语言**：用用户的语言解释、确认和汇报；CLI 输出为中英双语，按用户语言呈现。
 
 # 可灵三镜头商品广告
+
+## 可灵 4.5 Preview 视频生成
+
+`scripts/kling.mjs` 的 `video` 可使用 `--model 4.5`，选择 1080p 导演模式。先保留用户要求的素材角色、镜头时长与画幅。仅需方案、提示词、查单或本地编辑时，不发起付费生成。
+
+省略模型时按本次操作、素材和账号选择。国内账号有近期有效权限记录且规格适用时使用 4.5 Preview，权限未知或不适用时沿用原流程。宿主可选提供 `KLING_45_ACCESS`，仅采用与当前凭据摘要、操作和区域匹配的 15 分钟内记录。不能自行构造权限。用户指定 4.5 时保留指定模型，权限未确认先说明可能被拒，已知不可用则停止。保留原片编辑、多参考、中间帧、独立配音和图片等专用流程，不能删除素材来切换模型。
+
+先按预览的实际模型和账号核价，用 `--estimate` 传入本单估价。展示完整提示词、素材、模型、规格、任务数、费用及依据，取得用户本单明确同意后，保持原参数并追加 `--submit-approved REVIEW_ID`，将 REVIEW_ID 替换为本次预览返回的 `review_id`。账号、报价、模型或素材有变须重新预览确认。未返回任务号、超时、拒绝或疑似已扣款时核对原单，不自动重投或换模型。
+
 
 1. 通过宿主视觉能力检查商品实拍，确认可见的颜色、结构、Logo、用途和一个真实卖点。区分商品、演员和风格参考；图片不能证明的性能只采信用户提供或已核验的依据。参见 [商品事实与三镜分镜](references/ad-direction.md)。
 2. 交付独立的 `storyboard.md`：按三镜写清镜号、时间段、机位与人物动作、商品如何体现卖点、对白与声音、参考和跨镜承接。默认 15 秒竖版，用户规格优先。反转用「观众预期 → 商品动作 → 画面揭晓」；商品展示可用「全貌亮相 → 卖点演示 → 商品收束」。用户只要方案时，到此交付，不调用可灵。
@@ -26,7 +35,7 @@ metadata: {"openclaw": {"emoji": "🎬", "requires": {"bins": ["node"]}, "primar
 仅用 `node {baseDir}/scripts/kling.mjs`；`{baseDir}` 是本 Skill 目录，输入和输出路径相对于当前项目目录。不要通过扩展、旧 Python 脚本或手写 HTTP 提交。参数只用本文或相应子命令的 `--help` 中列出的值。
 
 - **补首帧 → `image`**：默认 `kling-4.0`，省略 `--model`。通过 `--image` 传实拍，本例用 `@image_1` 在提示词中引用。`--aspect_ratio` 明确指定目标画幅。
-- **首帧转视频 → `video`**：默认 `kling-4.0`，一张首帧用 `--image`，不要传 `--aspect_ratio`（画幅随首帧；加此参数会走 Omni）。4.0 视频 `--duration` 为 3–30 秒，三个镜头写在 `--prompt` 中；不传 `--multi_shot`，图生视频也不传 `--audio`。
+- **首帧转视频 → `video`**：默认 `auto`，一张首帧用 `--image`，不要传 `--aspect_ratio`（画幅随首帧；加此参数会走 Omni）。4.0 视频 `--duration` 为 3–30 秒，三个镜头写在 `--prompt` 中；不传 `--multi_shot`，图生视频也不传 `--audio`。
 - **同时带首帧和额外参考 → `video` Omni**：只有确需额外的商品、演员或风格图片时，按 `--image` 顺序传 `--image_types first_frame,refer_image`（多张参考则逐项对齐），提示词用 `@image_1`、`@image_2` 等。需要 Omni 原生对白或声音时可用 `--audio native`；不为声音静默更换路由或模型。
 - **显式指定 3.0 多镜头时**：单首帧用 `--model kling-3.0 --multi_shot true`，时长为 3–15 秒；提示词使用 `镜头 n, m, words;`（半角逗号和分号，`m` 为整数秒，各镜总和等于 `--duration`）。不要把 `--multi_shot` 搭配 4.0 或 4.0 Flash。
 
@@ -55,4 +64,4 @@ node {baseDir}/scripts/kling.mjs video --task_id <id> --download --output_dir ./
 - 凭据默认保存在 `~/.config/kling/.credentials`，可用 `KLING_STORAGE_ROOT` 改存储根。没有可用凭据时 CLI 启动设备绑定。也可运行 `node {baseDir}/scripts/kling.mjs account --bind-url`，手动打开授权 URL，等待 CLI 轮询并保存 API Key；`account --import-env` 可将进程里的 Key 保存到凭据文件。手动配置可用 `account --configure`。
 - 不在提示词、日志或用户输出中打印密钥。鉴权失败时报告 API 错误；仅在保存的 API Key 无效且用户确认后，使用 `account --bind-url --force`。不要静默更换 API 基址。
 - 本地素材和输出默认限制在当前目录。确需读取额外目录时，用 `KLING_MEDIA_ROOTS` 指定允许根；只传当前项目所需素材。
-- UA 形如 `kling-three-shot-ad/version (host=cursor; channel=skillhub)`，名称来自根目录 `data.json`。宿主只上报固定标签，不发送原始环境变量值或路径；`DO_NOT_TRACK=1`（也接受 `true`、`yes`）只保留 UA 名称和版本。
+- UA 形如 `kling-three-shot-ad/version (host=cursor; channel=skillstore)`，名称来自根目录 `data.json`。宿主只上报固定标签，不发送原始环境变量值或路径；`DO_NOT_TRACK=1`（也接受 `true`、`yes`）只保留 UA 名称和版本。

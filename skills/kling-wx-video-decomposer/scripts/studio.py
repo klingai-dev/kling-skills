@@ -1,5 +1,7 @@
 """从拆解报告选镜生成可灵视频，或按原任务记录查单。"""
 import argparse
+import video_policy as policy
+import approval
 import base64
 import json
 import shutil
@@ -79,14 +81,24 @@ def generate(args):
         raise ValueError(f"报告没有镜头 {args.shot}，请先编写并确认改编分镜")
     action, body = shot_request(shot, args.plan)
     state = args.plan.resolve().parent / "jobs" / (args.shot + ".json")
-    if not args.submit:
-        return {"dry_run": True, "shot": args.shot, "region": account.region(), "route": ROUTES[action],
+    route = policy.choose(args, body, ROUTES[action])
+    if args.submit != bool(args.submit_approved):
+        raise ValueError("请先预览，确认报价后同时提供 --submit 与 --submit-approved。")
+    key = account.key_and_source()[0]
+    view = {"dry_run": True, "shot": args.shot, "region": account.region(), "route": route,
                 "settings": body["settings"], "target_aspect_ratio": shot["aspect_ratio"],
                 "aspect_ratio_source": "first_frame" if action == "animate" else "settings",
                 "prompt": shot["prompt"], "first_frame": shot.get("first_frame"),
                 "state": str(state), "existing_receipt": state.exists(), "generation_tasks": 0}
+    if state.exists():
+        if args.submit:
+            raise ValueError("已有提交记录，只能查询原单。")
+        return view
+    pending = approval.review(args, view, body, key, account.USER_AGENT)
+    if pending:
+        return pending
     receipt = argparse.Namespace(state=state, action=action)
-    result = jobs.submit_once(api, ROUTES[action], get_key(), body, receipt, account.region())
+    result = jobs.submit_once(api, route, key, body, receipt, account.region())
     return {"shot": args.shot, "state": str(state), "task_id": result["task_id"], "status": result["status"]}
 
 
@@ -146,7 +158,9 @@ def main():
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("auth", help="只读查看账号状态与区域")
     commands.add_parser("bind", help="用浏览器绑定当前账号")
-    sub = commands.add_parser("shot", help="预览选定镜头；加 --submit 提交一笔可灵生成任务")
+    sub = commands.add_parser("shot", help="预览选定镜头；核价确认后使用 --submit 和 --submit-approved")
+    policy.option(sub)
+    approval.options(sub)
     sub.add_argument("plan", type=Path)
     sub.add_argument("--shot", required=True)
     sub.add_argument("--submit", action="store_true")

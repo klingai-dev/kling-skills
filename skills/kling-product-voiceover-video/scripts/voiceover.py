@@ -1,5 +1,7 @@
-"""可灵商品口播视频。生成命令默认仅做本地预检，--submit 才发送请求。"""
+"""可灵商品口播视频。生成命令默认仅做本地预检，视频预览核价后凭确认单提交。"""
 import argparse
+import video_policy as policy
+import approval
 import base64
 import hashlib
 import json
@@ -82,6 +84,17 @@ def generation(args):
         body = {"contents": [{"type": "prompt", "text": source},
                              {"type": role, "id": "product", "url": local_image(path)}], "settings": settings}
         preview.update(image=str(Path(path).resolve()), settings=settings)
+    if action == "video":
+        if args.submit != bool(args.submit_approved):
+            raise ValueError("视频需同时提供 --submit 和已确认的 --submit-approved。")
+        route = policy.choose(args, body, route)
+        preview.update(route=route, state=str(Path(args.state).resolve()), submitted=False,
+                       narration_sha256=hashlib.sha256(Path(args.audio).read_bytes()).hexdigest())
+        key = account.key_and_source()[0]
+        pending = approval.review(args, preview, body, key, account.USER_AGENT)
+        if pending:
+            return pending
+        return jobs.submit_once(api, route, key, body, args, area)
     if not args.submit:
         return dict(preview, submitted=False)
     key = credential()
@@ -163,6 +176,9 @@ def main():
         commands.add_parser(name)
     for name in ROUTES:
         cmd = commands.add_parser(name)
+        if name == "video":
+            policy.option(cmd)
+            approval.options(cmd)
         cmd.add_argument("--state", required=True)
         cmd.add_argument("--submit", action="store_true", help="批准本次费用后才使用")
         if name == "tts":

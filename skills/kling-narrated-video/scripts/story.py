@@ -1,5 +1,6 @@
 """Multi-scene narrated stories: visual approvals, Kling B API and local assembly."""
 import argparse
+import video_policy as policy
 import hashlib
 import json
 import math
@@ -234,6 +235,8 @@ def main():
     cmd.add_argument("--evidence", required=True)
     for name in engine.ROUTES:
         cmd = commands.add_parser(name)
+        if name == "video":
+            policy.option(cmd)
         cmd.add_argument("--state", required=True)
         mode = cmd.add_mutually_exclusive_group()
         mode.add_argument("--dry-run", action="store_true")

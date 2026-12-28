@@ -1,5 +1,6 @@
 """可灵图像与视频创作。生成调用使用可灵开放平台当前账号。"""
 import argparse
+import video_policy as policy
 import base64
 import json
 import shutil
@@ -126,8 +127,11 @@ def get_key():
 
 def submit(args):
     assets = []
+    if hasattr(args, "dynamic_range"):
+        args.explicit_dynamic = args.dynamic_range is not None and not hasattr(args, "handoff_sku")
+        args.dynamic_range = args.dynamic_range or "sdr"
     body = build(args, assets)
-    return review.handle(args, body, assets, ROUTES[args.action], api)
+    return review.handle(args, body, assets, policy.choose(args, body, ROUTES[args.action]), api)
 
 
 def collect(args):
@@ -194,6 +198,8 @@ def main():
     commands.add_parser("bind", help="用浏览器绑定当前账号")
     for name in ROUTES:
         sub = commands.add_parser(name)
+        if name in ("text-video", "animate", "frames"):
+            policy.option(sub)
         sub.add_argument("--prompt-file", required=True)
         sub.add_argument("--state", required=True, help="每项任务一个固定 JSON 路径")
         sub.add_argument("--estimate", help="账号适用报价、币种和来源，显示在确认单")
@@ -206,7 +212,7 @@ def main():
             sub.add_argument("--aspect-ratio", choices=IMAGE_RATIOS, default="1:1")
         if name != "image":
             sub.add_argument("--resolution", choices=("720p", "1080p", "4k"), default="1080p")
-            sub.add_argument("--dynamic-range", choices=("sdr", "hdr"), default="sdr")
+            sub.add_argument("--dynamic-range", choices=("sdr", "hdr"), default=None)
             sub.add_argument("--aspect-ratio", choices=(*VIDEO_RATIOS, "adaptive") if name == "remix" else VIDEO_RATIOS, default="adaptive" if name == "remix" else "16:9")
         if name != "image":
             sub.add_argument("--duration", type=int, choices=range(3, 31), default=10)
@@ -219,6 +225,7 @@ def main():
             sub.add_argument("--role", choices=("base_video", "feature_video"), required=True)
             sub.add_argument("--source-url", required=True)
     sub = commands.add_parser("from-config", help="导入 HTML 视频配置；默认仅预览")
+    policy.option(sub)
     sub.add_argument("--config", required=True)
     sub.add_argument("--state", required=True)
     sub.add_argument("--estimate", help="经助手核对的账号适用总价、币种、报价来源")

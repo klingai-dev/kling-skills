@@ -15,7 +15,7 @@ uv run --with numpy --with pillow --with imageio-ffmpeg --with fonttools "$PKG/s
 项目、分镜表、样片和交接保存简报身份；修改内容／视觉／歌词创建新版本并重验样片，不覆盖旧结果。人物／动画／風景／文字本地集成是流程检查，不是实际模型视觉效果验收。
 
 
-## 先判断：4.5提示词或原生成契约
+## 先判断：4.5 提示词与生成需求
 
 4.5文生／单首帧写作先读附件原规范、提示词写作和prompt45-adaptation.md；scripts/prompt45.py仅文本组装／检查／局部改写，无生成、无账号查询、无素材修改，标准输出只含正文。原始需求和材料先由Agent语义核对，再提供结构化稿；不是要求用户自行填JSON。记录放.prompt45.json，不能混进prompt字段。
 
@@ -25,7 +25,7 @@ python3 "$PKG/scripts/prompt45.py" check --spec creative-spec.json
 python3 "$PKG/scripts/prompt45.py" rewrite --spec creative-spec.json --shot 镜头二 --replacement replacement.json --output shot2-v2.txt
 ```
 
-首尾帧／多参考／编辑／延长不在本附件范围；不削减需求转成单首帧。旧studio.py仍走4.0接口，未因提示词适配而迁移；显式--target-model kling-v4-5-preview或带.prompt45.json的输出会阻止提交。不把4.5写作文件静默交给4.0；需真正4.5生成时先核实当前调用契约并重新预览授权。
+使用 `scripts/studio.py` 预览文生或首帧视频。4.5 完整稿带有 `.prompt45.json` 时会校验任务和正文，锁定 4.5 Preview。局部改写先合回完整稿并重新审阅。单独写提示词不查账号、不提交。
 
 
 ## 依赖与检查

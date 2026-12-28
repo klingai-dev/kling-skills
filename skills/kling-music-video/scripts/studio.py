@@ -1,5 +1,6 @@
-"""Kling 4.0 generation: verified inputs, explicit specs, one approved submit."""
+"""Kling video and image generation: verified inputs, explicit specs, one approved submit."""
 import argparse
+import video_policy as policy
 import base64
 import hashlib
 import json
@@ -39,13 +40,26 @@ def image_value(raw, verify_remote=False):
 
 def build(args, assets=None):
     origin = Path(str(args.prompt_file) + '.prompt45.json')
-    target = getattr(args, 'target_model', 'kling-4.0')
-    if target == 'kling-v4-5-preview' or origin.exists():
-        raise ValueError('本入口仍是4.0契约；4.5提示词不得静默交给4.0生成。请在已核实的4.5入口重新预览确认，本次不提交')
+    if origin.exists() or origin.is_symlink():
+        if origin.is_symlink() or not origin.is_file() or origin.stat().st_size > 1024 * 1024:
+            raise ValueError("4.5 提示词记录异常，请重新核对。")
+        record = json.loads(origin.read_text(encoding="utf-8"))
+        task = {"text-video": "text-to-video", "animate": "image-to-video"}.get(args.action)
+        if (not task or not isinstance(record, dict) or record.get("task") != task
+                or record.get("model") != "kling-v4-5-preview" or getattr(args, "last", None)
+                or record.get("changed_shot") or record.get("full_prompt_sha256")
+                or getattr(args, "video_model", None) in ("4.0", "kling-4.0")):
+            raise ValueError("请使用任务匹配的完整 4.5 稿件。局部改写先合回完整稿再预览。")
+        args.video_model = "4.5"
+    else:
+        record = None
     refs = getattr(args, 'reference', [])
     if len(refs) > (10 if args.action == 'image' else 1):
         raise ValueError('当前入口参考数量超限')
-    prompt = media.prompt_check(Path(args.prompt_file).read_text(encoding='utf-8-sig').strip(), args.action, len(refs))
+    raw = Path(args.prompt_file).read_text(encoding="utf-8-sig")
+    if record is not None and record.get("prompt_sha256") != hashlib.sha256(raw.encode()).hexdigest():
+        raise ValueError("提示词已变化，请重新生成审阅记录。")
+    prompt = media.prompt_check(raw.strip(), args.action, len(refs))
     if args.action == 'image':
         if args.aspect_ratio not in IMAGE_RATIOS or args.resolution not in ('2k', '4k', '8k'):
             raise ValueError('图片规格不合法')
@@ -120,7 +134,7 @@ def submit(args):
     assets = []
     body = build(args, assets)
     args._assets = assets
-    return review.handle(args, body, assets, ROUTES[args.action], api)
+    return review.handle(args, body, assets, policy.choose(args, body, ROUTES[args.action]), api)
 
 
 def reconcile_state(path, state):
@@ -220,7 +234,7 @@ def main():
     for name in ROUTES:
         sub = commands.add_parser(name)
         sub.add_argument('--prompt-file', required=True)
-        sub.add_argument('--target-model', choices=('kling-4.0','kling-v4-5-preview'), default='kling-4.0')
+        policy.option(sub, '--target-model')
         sub.add_argument('--state', required=True)
         mode = sub.add_mutually_exclusive_group()
         mode.add_argument('--dry-run', action='store_true')

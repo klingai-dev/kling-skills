@@ -67,6 +67,8 @@ def handle(args, body, assets, route, api):
     }
     if not is_image:
         preview["duration_seconds"] = settings.get("duration", "接口默认（未指定）")
+    if route.endswith("/kling-4.5-preview") and args.submit_approved and estimate is None:
+        raise ValueError("请先按本次模型核对预估费用。")
     if args.dry_run:
         return preview
 

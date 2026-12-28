@@ -80,7 +80,7 @@ def submit_once(api, route, key, body, args, region, approval=None):
     with state_lock(path):
         if path.exists():
             raise FileExistsError(path)
-        state = {"region": region, "action": args.action, "review_id": args.submit_approved, "status": "prepared",
+        state = {"region": region, "route": route, "action": args.action, "review_id": args.submit_approved, "status": "prepared",
                  "created_ms": time.time_ns() // 1_000_000, "external_task_id": uuid.uuid4().hex,
                  "payload_sha256": fingerprint, "credential_sha256": account}
         save(path, state, create=True)

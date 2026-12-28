@@ -1,5 +1,7 @@
-"""Submit and inspect Kling Image 4.0 and Video 4.0 tasks using the official API."""
+"""Submit and inspect Kling Image 4.0 and video tasks using the official API."""
 import argparse
+import video_policy as policy
+import approval
 import base64
 import json
 import os
@@ -104,10 +106,12 @@ def main():
     img = commands.add_parser("image")
     img.add_argument("--reference")
     vid = commands.add_parser("video")
+    policy.option(vid)
     vid.add_argument("--first", required=True)
     vid.add_argument("--last")
     vid.add_argument("--duration", type=int, choices=range(3, 31), default=5)
     for command in (img, vid):
+        approval.options(command)
         command.add_argument("--prompt-file", required=True)
     commands.add_parser("status").add_argument("task_id")
     args = parser.parse_args()
@@ -120,7 +124,16 @@ def main():
         path = "/tasks?" + parse.urlencode({"task_ids": args.task_id})
     else:
         path = {"image": "/image-generation/kling-4.0", "video": "/image-to-video/kling-4.0"}[args.action]
-        body = json.dumps(payload(args)).encode()
+        obj = payload(args)
+        region = os.getenv("KLING_REGION", "cn")
+        path = policy.choose(args, obj, path, region, key)
+        view = dict(action=args.action, route=path, region=region, settings=obj["settings"],
+                    prompt=obj["contents"][0]["text"], inputs=[part["type"] for part in obj["contents"]])
+        pending = approval.review(args, view, obj, key, USER_AGENT)
+        if pending:
+            print(json.dumps(pending, ensure_ascii=False))
+            return
+        body = json.dumps(obj).encode()
     req = request.Request(host + path, data=body, headers={"User-Agent": user_agent(), "Authorization": "Bearer " + key, "Content-Type": "application/json"})
     with request.build_opener(NoRedirect()).open(req, timeout=60) as res:
         response = json.load(res)

@@ -1,5 +1,6 @@
 """用可灵 B 端 API 按指定首帧和尾帧生成一条单镜头短视频。"""
 import argparse
+import video_policy as policy
 import base64
 import hashlib
 import io
@@ -120,7 +121,7 @@ def submit(args):
         raise ValueError("请用 --plan-file 预览这两张图的选法、动作和验收要求。原提示词可直接用作 motion。")
     assets = []
     body = build(args, assets, prompt)
-    return review.handle(args, body, assets, plan, ROUTE, api)
+    return review.handle(args, body, assets, plan, policy.choose(args, body, ROUTE), api)
 
 
 def collect(args):
@@ -177,6 +178,8 @@ def main():
     commands.add_parser("auth", help="只读检查账号和区域")
     commands.add_parser("bind", help="用浏览器绑定可灵账号")
     frames = commands.add_parser("frames", help="本地预览或提交已确认的视频拍摄方案")
+    policy.option(frames)
+    frames.add_argument("--estimate", help="本单报价、单位及依据")
     frames.add_argument("--first", type=Path, required=True, help="定稿首帧的本地文件")
     frames.add_argument("--last", type=Path, required=True, help="定稿尾帧的本地文件")
     source = frames.add_mutually_exclusive_group(required=True)
