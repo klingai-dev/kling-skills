@@ -1,0 +1,511 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "rain_stage",
+  "language": "zh",
+  "purpose": "story",
+  "facts": {
+    "sources": [
+      "原创虚构动作表演示例，不是实拍记录"
+    ],
+    "story": "雨后戏台双人比试，青衣先到，朱衣追平，二人同时点响悬铃，相视一笑。",
+    "dialogue": [],
+    "director_preferences": [
+      "快节奏，写实武侠，非接触式表演，无对白，无配乐。"
+    ]
+  },
+  "assets": [
+    {
+      "id": "Blue",
+      "kind": "character",
+      "status": "identity_confirmed",
+      "identity_lock": [
+        "成年舞者青衣，短发，白布鞋"
+      ],
+      "source": {
+        "kind": "planned",
+        "description": "仅文字设定，未附图片：成年舞者青衣，短发，白布鞋"
+      }
+    },
+    {
+      "id": "Red",
+      "kind": "character",
+      "status": "identity_confirmed",
+      "identity_lock": [
+        "成年舞者朱衣，高发髻，黑布鞋"
+      ],
+      "source": {
+        "kind": "planned",
+        "description": "仅文字设定，未附图片：成年舞者朱衣，高发髻，黑布鞋"
+      }
+    },
+    {
+      "id": "Stage",
+      "kind": "scene",
+      "status": "planned",
+      "identity_lock": [
+        "雨后台口，左红柱、右白灯、中央水纹圆印"
+      ],
+      "source": {
+        "kind": "planned",
+        "description": "仅文字设定，未附图片：雨后台口，左红柱、右白灯、中央水纹圆印"
+      }
+    },
+    {
+      "id": "Bell",
+      "kind": "prop",
+      "status": "planned",
+      "identity_lock": [
+        "中央悬铃一枚，系白色短飘带"
+      ],
+      "source": {
+        "kind": "planned",
+        "description": "仅文字设定，未附图片：中央悬铃一枚，系白色短飘带"
+      }
+    },
+    {
+      "id": "F02",
+      "kind": "first_frame",
+      "status": "planned",
+      "identity_lock": [
+        "两人分列圆印左右，悬铃静止，使用核准的开场单帧"
+      ],
+      "source": {
+        "kind": "planned",
+        "description": "仅文字设定，未附图片：两人分列圆印左右，悬铃静止，使用核准的开场单帧"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "revision": 1,
+      "duration": 5,
+      "intent": "先到台心",
+      "generation": {
+        "action": "reference-video",
+        "model": "kling-4.5-preview",
+        "resolution": "1080p",
+        "prompt_mode": "director",
+        "references": [
+          {
+            "asset_id": "Blue",
+            "id": "blue",
+            "type": "refer_image",
+            "role": "青衣身份造型"
+          },
+          {
+            "asset_id": "Red",
+            "id": "red",
+            "type": "refer_image",
+            "role": "朱衣身份造型"
+          },
+          {
+            "asset_id": "Stage",
+            "id": "stage",
+            "type": "refer_image",
+            "role": "戏台空间地标"
+          }
+        ],
+        "aspect_ratio": "16:9"
+      },
+      "nine": {
+        "context": "先到台心",
+        "format": "5秒连续镜头，写实武侠舞台表演",
+        "staging": "左红柱右白灯，青衣一直在左，朱衣一直在右，铃在中央",
+        "optics": "自然透视，双人轮廓可辨",
+        "camera": "全景沿台口横移；收至双人中全景，留出两侧脚下",
+        "action": "青衣从红柱边掠入，朱衣从白灯下应声入画；青衣先到水纹圆印左缘，朱衣向圆印右缘追来",
+        "physics": "衣摆和涟漪略滞后，鞋底与台面不打滑",
+        "lighting": "右侧白灯照向红柱",
+        "sound": "脚步与衣料，无对白无配乐；悬铃未响",
+        "beats": [
+          {
+            "start": 0,
+            "end": 2,
+            "move": "青衣从红柱边掠入",
+            "response": "朱衣从白灯下应声入画",
+            "result": "衣摆一前一后，台心悬铃静止",
+            "camera": "全景沿台口横移"
+          },
+          {
+            "start": 2,
+            "end": 5,
+            "move": "青衣先到水纹圆印左缘",
+            "response": "朱衣向圆印右缘追来",
+            "result": "两圈水纹错开，青衣略领先",
+            "camera": "收至双人中全景，留出两侧脚下"
+          }
+        ]
+      },
+      "prompt": "@blue 仅用于青衣身份造型，不参考动作。\n@red 仅用于朱衣身份造型，不参考动作。\n@stage 仅用于戏台空间地标，不参考动作。\n原创写实武侠短片，雨后戏台比试，成年青衣短发白鞋在左，成年朱衣高髻黑鞋在右，台心一枚悬铃系白飘带。左红柱右白灯，青衣一直在左，朱衣一直在右，铃在中央。右侧白灯照向红柱。台口同侧拍摄，双人不互碰，动作连贯明快。\n0–2秒：青衣从红柱边掠入，朱衣从白灯下应声入画，衣摆一前一后，台心悬铃静止。全景沿台口横移。\n2–5秒：青衣先到水纹圆印左缘，朱衣向圆印右缘追来，两圈水纹错开，青衣略领先。收至双人中全景，留出两侧脚下。\n衣摆和涟漪略滞后，鞋底与台面不打滑。脚步与衣料，无对白无配乐；悬铃未响。无字幕、无额外人物。",
+      "dialogue": [],
+      "requires_accepted_shots": [],
+      "continuity": {
+        "scene_id": "Stage",
+        "axis_id": "stagefront",
+        "camera_side": "A",
+        "transition_in": "continuous",
+        "start": {
+          "location": "雨后台口",
+          "layout": "左红柱、右白灯、圆印上方悬铃",
+          "light_direction": "画面右侧白灯",
+          "characters": {
+            "Blue": {
+              "visible": true,
+              "position_m": [
+                -3,
+                0,
+                0
+              ],
+              "body_facing": "台心",
+              "gaze": "悬铃",
+              "screen_side": "left",
+              "appearance_state": "青衣短发白鞋",
+              "action_state": "从左入画",
+              "prop_state": {
+                "Bell": "静止"
+              },
+              "emotion": "专注"
+            },
+            "Red": {
+              "visible": true,
+              "position_m": [
+                3,
+                0,
+                0
+              ],
+              "body_facing": "台心",
+              "gaze": "悬铃",
+              "screen_side": "right",
+              "appearance_state": "朱衣高髻黑鞋",
+              "action_state": "从右入画",
+              "prop_state": {
+                "Bell": "静止"
+              },
+              "emotion": "专注"
+            }
+          }
+        },
+        "end": {
+          "location": "雨后台口",
+          "layout": "左红柱、右白灯、圆印上方悬铃",
+          "light_direction": "画面右侧白灯",
+          "characters": {
+            "Blue": {
+              "visible": true,
+              "position_m": [
+                -0.9,
+                0,
+                0
+              ],
+              "body_facing": "台心",
+              "gaze": "悬铃",
+              "screen_side": "left",
+              "appearance_state": "青衣短发白鞋",
+              "action_state": "先到圆印左缘",
+              "prop_state": {
+                "Bell": "静止"
+              },
+              "emotion": "专注"
+            },
+            "Red": {
+              "visible": true,
+              "position_m": [
+                1.3,
+                0,
+                0
+              ],
+              "body_facing": "台心",
+              "gaze": "悬铃",
+              "screen_side": "right",
+              "appearance_state": "朱衣高髻黑鞋",
+              "action_state": "趋近圆印右缘",
+              "prop_state": {
+                "Bell": "静止"
+              },
+              "emotion": "专注"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "revision": 1,
+      "duration": 5,
+      "intent": "追平并同时响铃",
+      "generation": {
+        "action": "animate",
+        "model": "kling-4.5-preview",
+        "resolution": "1080p",
+        "prompt_mode": "director",
+        "references": [
+          {
+            "asset_id": "F02",
+            "id": "first",
+            "role": "首帧",
+            "type": "first_frame"
+          }
+        ]
+      },
+      "nine": {
+        "context": "追平并同时响铃",
+        "format": "5秒连续镜头，写实武侠舞台表演",
+        "staging": "左红柱右白灯，青衣一直在左，朱衣一直在右，铃在中央",
+        "optics": "自然透视，双人轮廓可辨",
+        "camera": "从台口正面轻推，双人轮廓分开；停在双人中景，不用闪白掩盖这一刻",
+        "action": "青衣左侧衣袖扬起，右侧朱衣追平，两人同步转身；两人从左右同时点到白飘带，飘带忽地一摆，两人同时收势",
+        "physics": "衣摆和涟漪略滞后，鞋底与台面不打滑",
+        "lighting": "右侧白灯照向红柱",
+        "sound": "脚步与衣料，无对白无配乐；飘带摆动时铃响",
+        "beats": [
+          {
+            "start": 0,
+            "end": 2,
+            "move": "青衣左侧衣袖扬起",
+            "response": "右侧朱衣追平，两人同步转身",
+            "result": "中央悬铃仍清楚可见",
+            "camera": "从台口正面轻推，双人轮廓分开"
+          },
+          {
+            "start": 2,
+            "end": 5,
+            "move": "两人从左右同时点到白飘带",
+            "response": "飘带忽地一摆，两人同时收势",
+            "result": "铃响，两人各留一侧，神情惊讶",
+            "camera": "停在双人中景，不用闪白掩盖这一刻"
+          }
+        ]
+      },
+      "prompt": "首帧延续青衣略领先的状态。\n原创写实武侠短片，雨后戏台比试，成年青衣短发白鞋在左，成年朱衣高髻黑鞋在右，台心一枚悬铃系白飘带。左红柱右白灯，青衣一直在左，朱衣一直在右，铃在中央。右侧白灯照向红柱。台口同侧拍摄，双人不互碰，动作连贯明快。\n0–2秒：青衣左侧衣袖扬起，右侧朱衣追平，两人同步转身，中央悬铃仍清楚可见。从台口正面轻推，双人轮廓分开。\n2–5秒：两人从左右同时点到白飘带，飘带忽地一摆，两人同时收势，铃响，两人各留一侧，神情惊讶。停在双人中景，不用闪白掩盖这一刻。\n衣摆和涟漪略滞后，鞋底与台面不打滑。脚步与衣料，无对白无配乐；飘带摆动时铃响。无字幕、无额外人物。",
+      "dialogue": [],
+      "requires_accepted_shots": [
+        "S01"
+      ],
+      "continuity": {
+        "scene_id": "Stage",
+        "axis_id": "stagefront",
+        "camera_side": "A",
+        "transition_in": "continuous",
+        "start": {
+          "location": "雨后台口",
+          "layout": "左红柱、右白灯、圆印上方悬铃",
+          "light_direction": "画面右侧白灯",
+          "characters": {
+            "Blue": {
+              "visible": true,
+              "position_m": [
+                -0.9,
+                0,
+                0
+              ],
+              "body_facing": "台心",
+              "gaze": "悬铃",
+              "screen_side": "left",
+              "appearance_state": "青衣短发白鞋",
+              "action_state": "先到圆印左缘",
+              "prop_state": {
+                "Bell": "静止"
+              },
+              "emotion": "专注"
+            },
+            "Red": {
+              "visible": true,
+              "position_m": [
+                1.3,
+                0,
+                0
+              ],
+              "body_facing": "台心",
+              "gaze": "悬铃",
+              "screen_side": "right",
+              "appearance_state": "朱衣高髻黑鞋",
+              "action_state": "趋近圆印右缘",
+              "prop_state": {
+                "Bell": "静止"
+              },
+              "emotion": "专注"
+            }
+          }
+        },
+        "end": {
+          "location": "雨后台口",
+          "layout": "左红柱、右白灯、圆印上方悬铃",
+          "light_direction": "画面右侧白灯",
+          "characters": {
+            "Blue": {
+              "visible": true,
+              "position_m": [
+                -0.6,
+                0,
+                0
+              ],
+              "body_facing": "台心",
+              "gaze": "悬铃",
+              "screen_side": "left",
+              "appearance_state": "青衣短发白鞋",
+              "action_state": "收势立于左侧",
+              "prop_state": {
+                "Bell": "铃响飘带摆动"
+              },
+              "emotion": "惊讶"
+            },
+            "Red": {
+              "visible": true,
+              "position_m": [
+                0.6,
+                0,
+                0
+              ],
+              "body_facing": "台心",
+              "gaze": "悬铃",
+              "screen_side": "right",
+              "appearance_state": "朱衣高髻黑鞋",
+              "action_state": "收势立于右侧",
+              "prop_state": {
+                "Bell": "铃响飘带摆动"
+              },
+              "emotion": "惊讶"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "revision": 1,
+      "duration": 5,
+      "intent": "平局收场",
+      "generation": {
+        "action": "text-video",
+        "model": "kling-4.5-preview",
+        "resolution": "1080p",
+        "prompt_mode": "director",
+        "references": [],
+        "aspect_ratio": "16:9"
+      },
+      "nine": {
+        "context": "平局收场",
+        "format": "5秒连续镜头，写实武侠舞台表演",
+        "staging": "左红柱右白灯，青衣一直在左，朱衣一直在右，铃在中央",
+        "optics": "自然透视，双人轮廓可辨",
+        "camera": "从铃向两张脸移焦；拉回全景，交代左柱右灯",
+        "action": "悬铃仍摆，青衣抬眼，朱衣也看向青衣；两人同时抱拳，相视一笑，衣袖垂下",
+        "physics": "衣摆和涟漪略滞后，鞋底与台面不打滑",
+        "lighting": "右侧白灯照向红柱",
+        "sound": "脚步与衣料，无对白无配乐；铃声渐弱",
+        "beats": [
+          {
+            "start": 0,
+            "end": 2,
+            "move": "悬铃仍摆，青衣抬眼",
+            "response": "朱衣也看向青衣",
+            "result": "观众从两人表情看出平局",
+            "camera": "从铃向两张脸移焦"
+          },
+          {
+            "start": 2,
+            "end": 5,
+            "move": "两人同时抱拳",
+            "response": "相视一笑，衣袖垂下",
+            "result": "铃的摆幅变小，地上水纹散开",
+            "camera": "拉回全景，交代左柱右灯"
+          }
+        ]
+      },
+      "prompt": "原创写实武侠短片，雨后戏台比试，成年青衣短发白鞋在左，成年朱衣高髻黑鞋在右，台心一枚悬铃系白飘带。左红柱右白灯，青衣一直在左，朱衣一直在右，铃在中央。右侧白灯照向红柱。台口同侧拍摄，双人不互碰，动作连贯明快。\n0–2秒：悬铃仍摆，青衣抬眼，朱衣也看向青衣，观众从两人表情看出平局。从铃向两张脸移焦。\n2–5秒：两人同时抱拳，相视一笑，衣袖垂下，铃的摆幅变小，地上水纹散开。拉回全景，交代左柱右灯。\n衣摆和涟漪略滞后，鞋底与台面不打滑。脚步与衣料，无对白无配乐；铃声渐弱。无字幕、无额外人物。",
+      "dialogue": [],
+      "requires_accepted_shots": [
+        "S02"
+      ],
+      "continuity": {
+        "scene_id": "Stage",
+        "axis_id": "stagefront",
+        "camera_side": "A",
+        "transition_in": "continuous",
+        "start": {
+          "location": "雨后台口",
+          "layout": "左红柱、右白灯、圆印上方悬铃",
+          "light_direction": "画面右侧白灯",
+          "characters": {
+            "Blue": {
+              "visible": true,
+              "position_m": [
+                -0.6,
+                0,
+                0
+              ],
+              "body_facing": "台心",
+              "gaze": "悬铃",
+              "screen_side": "left",
+              "appearance_state": "青衣短发白鞋",
+              "action_state": "收势立于左侧",
+              "prop_state": {
+                "Bell": "铃响飘带摆动"
+              },
+              "emotion": "惊讶"
+            },
+            "Red": {
+              "visible": true,
+              "position_m": [
+                0.6,
+                0,
+                0
+              ],
+              "body_facing": "台心",
+              "gaze": "悬铃",
+              "screen_side": "right",
+              "appearance_state": "朱衣高髻黑鞋",
+              "action_state": "收势立于右侧",
+              "prop_state": {
+                "Bell": "铃响飘带摆动"
+              },
+              "emotion": "惊讶"
+            }
+          }
+        },
+        "end": {
+          "location": "雨后台口",
+          "layout": "左红柱、右白灯、圆印上方悬铃",
+          "light_direction": "画面右侧白灯",
+          "characters": {
+            "Blue": {
+              "visible": true,
+              "position_m": [
+                -0.6,
+                0,
+                0
+              ],
+              "body_facing": "台心",
+              "gaze": "对方",
+              "screen_side": "left",
+              "appearance_state": "青衣短发白鞋",
+              "action_state": "左侧抱拳",
+              "prop_state": {
+                "Bell": "摆幅减小"
+              },
+              "emotion": "释然"
+            },
+            "Red": {
+              "visible": true,
+              "position_m": [
+                0.6,
+                0,
+                0
+              ],
+              "body_facing": "台心",
+              "gaze": "对方",
+              "screen_side": "right",
+              "appearance_state": "朱衣高髻黑鞋",
+              "action_state": "右侧抱拳",
+              "prop_state": {
+                "Bell": "摆幅减小"
+              },
+              "emotion": "释然"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
