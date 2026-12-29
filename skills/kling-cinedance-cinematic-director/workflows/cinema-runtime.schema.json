@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cinedance:runtime:2.0.0",
+  "title": "CINEDANCE项目原单与人工QC证据2.0.0",
+  "type": "object",
+  "required": ["schema_version", "plan_sha256", "project_id", "shots", "edges", "history"],
+  "properties": {
+    "schema_version": {"const": "2.0.0"}, "plan_sha256": {"$ref": "#/$defs/sha"}, "project_id": {"type": "string"},
+    "shots": {"type": "object", "additionalProperties": {"$ref": "#/$defs/shot_entry"}},
+    "edges": {"type": "object", "additionalProperties": {"oneOf": [{"$ref": "#/$defs/junction"}, {"type": "object", "required": ["result", "reason"], "properties": {"result": {"const": "invalidated"}, "reason": {"type": "string", "minLength": 1}}}]}},
+    "history": {"type": "array", "items": {"type": "object"}}
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "revision": {"type": "integer", "minimum": 1},
+    "check": {"type": "object", "required": ["result", "evidence"], "properties": {"result": {"enum": ["passed", "failed"]}, "evidence": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["time_seconds", "note"], "properties": {"time_seconds": {"type": "number", "minimum": 0}, "note": {"type": "string", "minLength": 1}}}}}},
+    "checks": {"type": "object", "additionalProperties": {"$ref": "#/$defs/check"}},
+    "attachment": {"type": "object", "required": ["revision", "spec_sha256", "prompt_sha256", "materials_sha256", "state", "state_sha256", "media", "media_sha256", "measured", "task_id", "external_task_id", "output_id", "credential_sha256", "region", "bridge_evidence", "bridge_mode", "limits", "attached_at"], "properties": {
+      "revision": {"$ref": "#/$defs/revision"}, "spec_sha256": {"$ref": "#/$defs/sha"}, "prompt_sha256": {"$ref": "#/$defs/sha"}, "materials_sha256": {"$ref": "#/$defs/sha"}, "state_sha256": {"$ref": "#/$defs/sha"}, "media_sha256": {"$ref": "#/$defs/sha"}, "credential_sha256": {"$ref": "#/$defs/sha"}, "state": {"type": "string"}, "media": {"type": "string"}, "region": {"enum": ["cn", "sg"]}, "bridge_mode": {"enum": ["captured_body", "manual_body_evidence"]}, "bridge_evidence": {"type": "object"}, "measured": {"type": "object", "required": ["decoded", "duration", "width", "height", "fps", "has_audio", "file_sha256"], "properties": {"decoded": {"const": true}, "duration": {"type": "number", "exclusiveMinimum": 0}, "has_audio": {"type": "boolean"}, "file_sha256": {"$ref": "#/$defs/sha"}}}
+    }},
+    "qc": {"type": "object", "required": ["reviewer", "reviewed_at", "method", "revision", "media_sha256", "spec_sha256", "checks", "result", "recorded_at", "automated_visual_recognition"], "properties": {
+      "reviewer": {"type": "string", "minLength": 1}, "reviewed_at": {"type": "string", "minLength": 1}, "method": {"const": "human_view_and_listen"}, "revision": {"$ref": "#/$defs/revision"}, "media_sha256": {"$ref": "#/$defs/sha"}, "spec_sha256": {"$ref": "#/$defs/sha"}, "result": {"enum": ["passed", "failed"]}, "automated_visual_recognition": {"const": false}, "checks": {"allOf": [{"$ref": "#/$defs/checks"}, {"required": ["context", "format", "staging", "optics", "camera", "action", "physics", "lighting", "sound", "source_identity"], "minProperties": 10, "maxProperties": 10}]}
+    }},
+    "junction": {"type": "object", "required": ["result", "reviewer", "reviewed_at", "from_shot", "to_shot", "from_revision", "to_revision", "from_media_sha256", "to_media_sha256", "from_spec_sha256", "to_spec_sha256", "out_time_seconds", "in_time_seconds", "checks"], "properties": {
+      "result": {"enum": ["passed", "failed"]}, "from_revision": {"$ref": "#/$defs/revision"}, "to_revision": {"$ref": "#/$defs/revision"}, "from_media_sha256": {"$ref": "#/$defs/sha"}, "to_media_sha256": {"$ref": "#/$defs/sha"}, "from_spec_sha256": {"$ref": "#/$defs/sha"}, "to_spec_sha256": {"$ref": "#/$defs/sha"}, "out_time_seconds": {"type": "number", "minimum": 0}, "in_time_seconds": {"type": "number", "minimum": 0}, "checks": {"allOf": [{"$ref": "#/$defs/checks"}, {"required": ["identity", "screen_direction", "eyeline", "light_direction", "action_prop", "emotion", "space"], "minProperties": 7, "maxProperties": 7}]}
+    }},
+    "shot_entry": {"type": "object", "required": ["revision"], "properties": {"revision": {"$ref": "#/$defs/revision"}, "patch": {"type": "object"}, "attachment": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/attachment"}]}, "qc": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/qc"}]}, "dependency_review_needed": {"type": "string"}}}
+  }
+}
