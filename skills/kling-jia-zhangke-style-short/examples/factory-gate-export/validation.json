@@ -1,0 +1,32 @@
+{
+  "schema_version": "2.1.0",
+  "valid": true,
+  "media_inspected": false,
+  "history_verified": false,
+  "total_edit_duration": 20.0,
+  "observation_shots": [
+    "S01",
+    "S02"
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "MEDIA_NOT_RUN",
+      "path": "shots.S01.media",
+      "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+    },
+    {
+      "severity": "warning",
+      "code": "CONTINUITY_BRIDGED",
+      "path": "shots.S02",
+      "message": "声明转场/中间行动待人工核对: roles:LU"
+    },
+    {
+      "severity": "warning",
+      "code": "MEDIA_NOT_RUN",
+      "path": "shots.S02.media",
+      "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+    }
+  ],
+  "scope": "静态 JSON 校验，不证明素材存在、画面语义、历史真实性或版权实际有效"
+}

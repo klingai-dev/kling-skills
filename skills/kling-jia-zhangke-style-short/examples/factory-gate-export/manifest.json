@@ -1,0 +1,18 @@
+{
+  "project_id": "GATE",
+  "state_fingerprint": "b1e2f33bcd4cfbe689684664f8c983db9c9596550d7c1e01be40acbc6a9bd579",
+  "offline": true,
+  "media_inspected": false,
+  "generation_seconds": 20,
+  "edit_seconds": 20.0,
+  "billing": "不计价；实际生成秒数与剪辑秒数不同，本操作无付费任务",
+  "files": [
+    "prompts/S01_v1.txt",
+    "prompts/S02_v1.txt",
+    "qc_checklist.md",
+    "qc_template.json",
+    "storyboard.csv",
+    "storyboard.md",
+    "validation.json"
+  ]
+}

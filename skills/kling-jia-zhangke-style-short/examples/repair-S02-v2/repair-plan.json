@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.1.0",
+  "project_id": "LAST_BUS",
+  "source_state_fingerprint": "ed9d8eebb27de5574f63a2e711b1ad9d9bfb4018611cf3a6e3526a1dc6f1a9ae",
+  "candidate_state_fingerprint": "ead9c6f782695c9443fb17f22b5f734de7292c708d3aa4c4a90a1c53089353f4",
+  "selected_shots": [
+    "S02"
+  ],
+  "impacts": [
+    {
+      "shot_id": "S02",
+      "from_version": 1,
+      "to_version": 2,
+      "old_media": {
+        "status": "planned",
+        "path": "planned/S02_v1.mp4"
+      },
+      "new_media": {
+        "status": "planned",
+        "path": "planned/S02_v2.mp4"
+      },
+      "changed_fields": [
+        "action"
+      ],
+      "dependencies": [
+        {
+          "shot_id": "S01",
+          "relation": "upstream",
+          "shared": [
+            "人物",
+            "道具",
+            "声音",
+            "空间",
+            "相邻出入场/裁切/节奏"
+          ],
+          "action": "仅人工核对连戏；未自动加入返修、未失效原通过结果"
+        },
+        {
+          "shot_id": "S03",
+          "relation": "downstream",
+          "shared": [
+            "人物",
+            "道具",
+            "声音",
+            "空间",
+            "相邻出入场/裁切/节奏"
+          ],
+          "action": "仅人工核对连戏；未自动加入返修、未失效原通过结果"
+        },
+        {
+          "shot_id": "S04",
+          "relation": "downstream",
+          "shared": [
+            "人物",
+            "道具",
+            "声音",
+            "空间"
+          ],
+          "action": "仅人工核对连戏；未自动加入返修、未失效原通过结果"
+        }
+      ],
+      "manual_lock_review": false
+    }
+  ],
+  "preserved_shots": [
+    "S01",
+    "S03",
+    "S04"
+  ],
+  "preserved_passed_shots": [],
+  "explicitly_reopened_passed_shots": [],
+  "original_state_mutated": false,
+  "media_overwritten": false,
+  "media_tasks_submitted": false,
+  "status": "ready_for_human_review",
+  "source_validation": {
+    "schema_version": "2.1.0",
+    "valid": true,
+    "media_inspected": false,
+    "history_verified": false,
+    "total_edit_duration": 30.0,
+    "observation_shots": [
+      "S01"
+    ],
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "MEDIA_NOT_RUN",
+        "path": "shots.S01.media",
+        "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+      },
+      {
+        "severity": "warning",
+        "code": "MEDIA_NOT_RUN",
+        "path": "shots.S02.media",
+        "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+      },
+      {
+        "severity": "warning",
+        "code": "MEDIA_NOT_RUN",
+        "path": "shots.S03.media",
+        "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+      },
+      {
+        "severity": "warning",
+        "code": "MEDIA_NOT_RUN",
+        "path": "shots.S04.media",
+        "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+      }
+    ],
+    "scope": "静态 JSON 校验，不证明素材存在、画面语义、历史真实性或版权实际有效"
+  },
+  "validation": {
+    "schema_version": "2.1.0",
+    "valid": true,
+    "media_inspected": false,
+    "history_verified": false,
+    "total_edit_duration": 30.0,
+    "observation_shots": [
+      "S01"
+    ],
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "MEDIA_NOT_RUN",
+        "path": "shots.S01.media",
+        "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+      },
+      {
+        "severity": "warning",
+        "code": "MEDIA_NOT_RUN",
+        "path": "shots.S02.media",
+        "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+      },
+      {
+        "severity": "warning",
+        "code": "MEDIA_NOT_RUN",
+        "path": "shots.S03.media",
+        "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+      },
+      {
+        "severity": "warning",
+        "code": "MEDIA_NOT_RUN",
+        "path": "shots.S04.media",
+        "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+      }
+    ],
+    "scope": "静态 JSON 校验，不证明素材存在、画面语义、历史真实性或版权实际有效"
+  },
+  "note": "指定镜产生新版本计划。上下游仅提示人工核对，不自动重生成或改写通过镜；planned 媒体未创建。"
+}

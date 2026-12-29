@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.1.0",
+  "project_id": "LAST_BUS",
+  "state_fingerprint": "ed9d8eebb27de5574f63a2e711b1ad9d9bfb4018611cf3a6e3526a1dc6f1a9ae",
+  "reviewer": "",
+  "media_inspected_by_tool": false,
+  "basis": "registered_human_or_not_run",
+  "counts": {
+    "fail": 0,
+    "not_run": 4,
+    "pass": 0
+  },
+  "results": [
+    {
+      "shot_id": "S01",
+      "version": 1,
+      "status": "not_run",
+      "basis": "not_run",
+      "checks": {
+        "identity": "not_run",
+        "space_props": "not_run",
+        "time_trim": "not_run",
+        "sound_rights": "not_run",
+        "script_locks": "not_run",
+        "observation": "not_run"
+      },
+      "evidence": "",
+      "notes": [],
+      "measurements": {},
+      "media_path": "planned/S01_v1.mp4"
+    },
+    {
+      "shot_id": "S02",
+      "version": 1,
+      "status": "not_run",
+      "basis": "not_run",
+      "checks": {
+        "identity": "not_run",
+        "space_props": "not_run",
+        "time_trim": "not_run",
+        "sound_rights": "not_run",
+        "script_locks": "not_run",
+        "observation": "not_run"
+      },
+      "evidence": "",
+      "notes": [],
+      "measurements": {},
+      "media_path": "planned/S02_v1.mp4"
+    },
+    {
+      "shot_id": "S03",
+      "version": 1,
+      "status": "not_run",
+      "basis": "not_run",
+      "checks": {
+        "identity": "not_run",
+        "space_props": "not_run",
+        "time_trim": "not_run",
+        "sound_rights": "not_run",
+        "script_locks": "not_run",
+        "observation": "not_run"
+      },
+      "evidence": "",
+      "notes": [],
+      "measurements": {},
+      "media_path": "planned/S03_v1.mp4"
+    },
+    {
+      "shot_id": "S04",
+      "version": 1,
+      "status": "not_run",
+      "basis": "not_run",
+      "checks": {
+        "identity": "not_run",
+        "space_props": "not_run",
+        "time_trim": "not_run",
+        "sound_rights": "not_run",
+        "script_locks": "not_run",
+        "observation": "not_run"
+      },
+      "evidence": "",
+      "notes": [],
+      "measurements": {},
+      "media_path": "planned/S04_v1.mp4"
+    }
+  ],
+  "measurement_deviations": [],
+  "note": "结果仅登记用户提供的人工判断/实测；未提供项为 not_run。"
+}

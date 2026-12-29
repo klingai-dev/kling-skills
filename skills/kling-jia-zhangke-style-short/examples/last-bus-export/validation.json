@@ -1,0 +1,37 @@
+{
+  "schema_version": "2.1.0",
+  "valid": true,
+  "media_inspected": false,
+  "history_verified": false,
+  "total_edit_duration": 30.0,
+  "observation_shots": [
+    "S01"
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "MEDIA_NOT_RUN",
+      "path": "shots.S01.media",
+      "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+    },
+    {
+      "severity": "warning",
+      "code": "MEDIA_NOT_RUN",
+      "path": "shots.S02.media",
+      "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+    },
+    {
+      "severity": "warning",
+      "code": "MEDIA_NOT_RUN",
+      "path": "shots.S03.media",
+      "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+    },
+    {
+      "severity": "warning",
+      "code": "MEDIA_NOT_RUN",
+      "path": "shots.S04.media",
+      "message": "计划媒体未生成/未观看；路径仅占位，不代表文件存在"
+    }
+  ],
+  "scope": "静态 JSON 校验，不证明素材存在、画面语义、历史真实性或版权实际有效"
+}

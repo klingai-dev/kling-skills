@@ -1,0 +1,5 @@
+﻿shot_id,version,space_id,generation_seconds,edit_seconds,trim_start,trim_end,camera,action,observation,reference_ids,media_status,planned_media_path,location,era
+S01,1,STREET,10,10,0,10,locked,林师傅在工作台合上收音机后盖，拧最后一颗螺丝，轻转旋钮确认关机并拿起。门外乘客分批走向站台，有人看电子到站牌再抬头找车，另有人捏着零钱；背景活动保持可读。,True,,planned,planned/S01_v1.mp4,河桥县（虚构的县城街区）,2020年代（原创叙事设定）
+S02,1,STREET,8,8,0,8,slow_pan,林师傅拿着收音机从敞开的修理铺门走向同侧候车点。老式手写维修价目卡与站台的电子到站牌处于同一实际街道空间。陈姐在候车队伍边抬手示意，林师傅走近。,False,,planned,planned/S02_v1.mp4,河桥县（虚构的县城街区）,2020年代（原创叙事设定）
+S03,1,STREET,8,8,0,8,locked,林师傅将收音机送到陈姐双手。陈姐用手掌摸一下合好的后盖，朝林师傅点头。其他乘客顺次向公交车门走，不安排解释台词或悲伤表演。,False,,planned,planned/S03_v1.mp4,河桥县（虚构的县城街区）,2020年代（原创叙事设定）
+S04,1,STREET,4,4,0,4,locked,陈姐把关机收音机收在左臂，顺着队伍走向公交车门；林师傅转身返回仍亮着灯的修理铺。两人的日常任务各自继续，不规定离乡、悲苦或拆迁。,False,,planned,planned/S04_v1.mp4,河桥县（虚构的县城街区）,2020年代（原创叙事设定）

@@ -1,0 +1,17 @@
+{
+  "project_id": "NIGHT",
+  "state_fingerprint": "688dd56fa273ee2e89ab3ee59ae6ad8cd6e9d5af703335e24001c31fd1a9db46",
+  "offline": true,
+  "media_inspected": false,
+  "generation_seconds": 12,
+  "edit_seconds": 12.0,
+  "billing": "不计价；实际生成秒数与剪辑秒数不同，本操作无付费任务",
+  "files": [
+    "prompts/S01_v1.txt",
+    "qc_checklist.md",
+    "qc_template.json",
+    "storyboard.csv",
+    "storyboard.md",
+    "validation.json"
+  ]
+}

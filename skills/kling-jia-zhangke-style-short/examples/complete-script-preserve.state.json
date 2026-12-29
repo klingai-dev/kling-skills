@@ -1,0 +1,696 @@
+{
+  "schema_version": "2.1.0",
+  "project_id": "LAST_BUS_LOCKED",
+  "title": "最后一班车（完整剧本保留示例）",
+  "brief": {
+    "input_mode": "complete_script",
+    "creative_mode": "preserve",
+    "source_text": "示例作者提供的完整剧本，锁定清单视为输入已确认，并非工具实际征询用户。\n林师傅在工作台合上收音机后盖，拧最后一颗螺丝，轻转旋钮确认关机并拿起。门外乘客分批走向站台，有人看电子到站牌再抬头找车，另有人捏着零钱；背景活动保持可读。\n林师傅拿着收音机从敞开的修理铺门走向同侧候车点。老式手写维修价目卡与站台的电子到站牌处于同一实际街道空间。陈姐在候车队伍边抬手示意，林师傅走近。\n林师傅将收音机送到陈姐双手。陈姐用手掌摸一下合好的后盖，朝林师傅点头。其他乘客顺次向公交车门走，不安排解释台词或悲伤表演。\n陈姐把关机收音机收在左臂，顺着队伍走向公交车门；林师傅转身返回仍亮着灯的修理铺。两人的日常任务各自继续，不规定离乡、悲苦或拆迁。",
+    "target_duration": 30,
+    "pace": "balanced",
+    "pace_observation_confirmed": false,
+    "boundaries": [
+      "虚构县城与人物，不冒充实地采访或历史核实",
+      "不加入拆迁、迁离、苦难结局或解释旁白",
+      "计划媒体路径仅占位，不创建假媒体；无音乐，无字幕"
+    ]
+  },
+  "fact_card": {
+    "location": {
+      "label": "河桥县（虚构的县城街区）",
+      "setting_type": "fictional",
+      "source_kind": "user",
+      "source_locator": "本原创示例作者的虚构设定，不是现实县城调查"
+    },
+    "era": {
+      "label": "2020年代（原创叙事设定）",
+      "setting_type": "fictional",
+      "source_kind": "user",
+      "source_locator": "本原创示例作者的年代设定，未核实历史"
+    },
+    "assertions": [
+      {
+        "id": "F_SPACE",
+        "claim": "修理铺与公交候车点位于同侧街道，铺门仍营业",
+        "kind": "space",
+        "source_kind": "user",
+        "source_locator": "本原创示例作者的虚构设定；不是现实调查资料",
+        "verification": "user_declared"
+      },
+      {
+        "id": "F_ERA",
+        "claim": "设定为电子公交服务与手工维修并存的2020年代",
+        "kind": "era",
+        "source_kind": "user",
+        "source_locator": "本原创示例作者的虚构设定；不是现实调查资料",
+        "verification": "user_declared"
+      },
+      {
+        "id": "F_OLD",
+        "claim": "手写维修价目卡、旧收音机和修理工具构成可见手工维修生活系统",
+        "kind": "life_system",
+        "source_kind": "user",
+        "source_locator": "本原创示例作者的虚构设定；不是现实调查资料",
+        "verification": "user_declared"
+      },
+      {
+        "id": "F_NEW",
+        "claim": "电子到站牌与扫码乘车界面构成可见数字公交生活系统",
+        "kind": "life_system",
+        "source_kind": "user",
+        "source_locator": "本原创示例作者的虚构设定；不是现实调查资料",
+        "verification": "user_declared"
+      }
+    ],
+    "limitations": [
+      "所有县城、年代和生活设施均为创作声明，工具没有核实历史",
+      "未拍摄或生成音视频；后续实拍/生成需人工确认设备、空间与声源"
+    ]
+  },
+  "roles": [
+    {
+      "id": "LIN",
+      "name": "林师傅",
+      "description": "48岁的修理铺主人，熟练、平常地完成工作，不强加苦难表情",
+      "keep": [
+        "浅蓝工作衬衫、深色裤子",
+        "短发、朴素仪容；行为利落",
+        "行动由修理铺左侧向站台右侧，再返回"
+      ],
+      "reference_ids": []
+    },
+    {
+      "id": "CHEN",
+      "name": "陈姐",
+      "description": "36岁的熟客，拿回自己送修的收音机后乘当天最后一班公交",
+      "keep": [
+        "米色外套、黑色帆布袋",
+        "接到收音机后持于左臂",
+        "平静点头，不加入迁离情绪"
+      ],
+      "reference_ids": []
+    }
+  ],
+  "spaces": [
+    {
+      "id": "STREET",
+      "name": "修理铺门口与同侧公交站",
+      "description": "营业中的修理铺与使用中的站台相邻，公共生活与人物任务同时可见",
+      "layout": "从同侧观察，修理铺在左、站台和车门在右；门口无遮挡，交付距离可用步行连接",
+      "keep": [
+        "铺门左、候车点右，同侧街道",
+        "修理铺暖灯，站台冷灯，傍晚残余天光",
+        "保持手写维修价目卡、工具、电子到站牌与扫码乘车界面"
+      ],
+      "reference_ids": [],
+      "public_activity": "乘客看站牌、整理零钱、按队伍上车，不依赖解释旁白",
+      "lighting": [
+        "傍晚天空与铺窗残余自然光",
+        "铺内有明确位置的暖色工作灯",
+        "站台有明确位置的冷色顶灯；不强加灰滤镜"
+      ],
+      "life_systems": [
+        {
+          "id": "REPAIR",
+          "label": "手工维修与可维修旧电器",
+          "era_signal": "手写价格卡和收音机继续被使用，不宣称任何历史年代已经核实",
+          "visible_detail": "螺丝刀、后盖、维修卡与主人手上操作",
+          "fact_ids": [
+            "F_OLD"
+          ]
+        },
+        {
+          "id": "DIGITAL_BUS",
+          "label": "数字公交与公共出行",
+          "era_signal": "电子到站显示与扫码界面，属于本示例的2020年代设定",
+          "visible_detail": "电子到站牌、车门附近扫码界面与候车乘客",
+          "fact_ids": [
+            "F_NEW"
+          ]
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "RADIO",
+      "name": "修好的收音机",
+      "description": "棕色便携收音机，后盖合上后一直关机，不播放任何真实广播或音乐",
+      "keep": [
+        "棕色外壳与后盖螺丝位置不变",
+        "S01合上后盖；交付前林师傅持有，之后陈姐持有",
+        "保持关机，不凭空出现音乐"
+      ],
+      "reference_ids": []
+    }
+  ],
+  "sounds": [
+    {
+      "id": "STREET",
+      "name": "街边有来源现场混合声",
+      "description": "近处公交低怠速、候车乘客低声交谈；螺丝动作只作可选同期细声，无广播无配乐",
+      "keep": [
+        "声源来自可声明的街边公交与乘客",
+        "连续街边底声，交付不加入煽情音乐",
+        "生成后人工试听声源，不当真实录音"
+      ],
+      "reference_ids": [],
+      "kind": "ambience",
+      "source": {
+        "status": "user_declared",
+        "location": "本虚构场景中的站台公交与候车乘客；是拟生成现场声音，不是已录音频",
+        "reference_id": null
+      },
+      "rights": {
+        "status": "not_applicable",
+        "proof": "不引用外部录音或真实音乐；拟生成环境声仍需人工听审"
+      }
+    }
+  ],
+  "references": [],
+  "audio_policy": {
+    "voiceover": false,
+    "music": false,
+    "subtitles": false
+  },
+  "story": {
+    "relationships": [
+      {
+        "id": "R01",
+        "role_ids": [
+          "LIN",
+          "CHEN"
+        ],
+        "text": "修理铺主人与送修收音机的熟客，关系日常平等"
+      }
+    ],
+    "events": [
+      {
+        "id": "E01",
+        "text": "完成后盖装配并关机"
+      },
+      {
+        "id": "E02",
+        "text": "走到候车点"
+      },
+      {
+        "id": "E03",
+        "text": "把修好的收音机交给熟客"
+      },
+      {
+        "id": "E04",
+        "text": "熟客上车，主人返回仍营业的修理铺"
+      }
+    ],
+    "dialogue": [],
+    "ending": {
+      "id": "END01",
+      "text": "陈姐拿回收音机乘车，林师傅返回修理铺，日常继续，不预设悲苦"
+    }
+  },
+  "script_locks": {
+    "status": "user_confirmed",
+    "characters": [
+      {
+        "role_id": "LIN",
+        "name": "林师傅"
+      },
+      {
+        "role_id": "CHEN",
+        "name": "陈姐"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "R01",
+        "role_ids": [
+          "LIN",
+          "CHEN"
+        ],
+        "text": "修理铺主人与送修收音机的熟客，关系日常平等"
+      }
+    ],
+    "events": [
+      {
+        "id": "E01",
+        "text": "完成后盖装配并关机"
+      },
+      {
+        "id": "E02",
+        "text": "走到候车点"
+      },
+      {
+        "id": "E03",
+        "text": "把修好的收音机交给熟客"
+      },
+      {
+        "id": "E04",
+        "text": "熟客上车，主人返回仍营业的修理铺"
+      }
+    ],
+    "dialogue": [],
+    "ending": {
+      "id": "END01",
+      "text": "陈姐拿回收音机乘车，林师傅返回修理铺，日常继续，不预设悲苦"
+    }
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "number": 1,
+      "version": 1,
+      "space_id": "STREET",
+      "role_ids": [
+        "LIN"
+      ],
+      "prop_ids": [
+        "RADIO"
+      ],
+      "sound_ids": [
+        "STREET"
+      ],
+      "reference_ids": [],
+      "fact_ids": [
+        "F_SPACE",
+        "F_ERA",
+        "F_OLD",
+        "F_NEW"
+      ],
+      "relationship_ids": [],
+      "event_ids": [
+        "E01"
+      ],
+      "dialogue_ids": [],
+      "ending_id": null,
+      "action": "林师傅在工作台合上收音机后盖，拧最后一颗螺丝，轻转旋钮确认关机并拿起。门外乘客分批走向站台，有人看电子到站牌再抬头找车，另有人捏着零钱；背景活动保持可读。",
+      "camera": {
+        "framing": "WS",
+        "movement": "handheld",
+        "axis_side": "A",
+        "position": "修理铺与站台同侧，保持门左站台右的可读方位"
+      },
+      "generation_duration": 10,
+      "edit_duration": 10,
+      "trim": {
+        "start": 0,
+        "end": 10
+      },
+      "observation": {
+        "enabled": false
+      },
+      "continuity": {
+        "in": {
+          "roles": {
+            "LIN": {
+              "screen_position": "left",
+              "direction": "still",
+              "task_state": "在工作台装回后盖",
+              "wardrobe": "浅蓝工作衬衫，深色裤子"
+            }
+          },
+          "props": {
+            "RADIO": {
+              "holder": "LIN",
+              "location": "工作台",
+              "state": "修好的机芯，后盖待合"
+            }
+          },
+          "space": {
+            "landmark": "修理铺门在画面左，候车点与车门在右，同侧街道",
+            "light": "傍晚窗外天光与铺内暖灯、站台冷灯并存"
+          },
+          "sounds": {
+            "STREET": "街边人声与近处公交低怠速，连续现场底声"
+          }
+        },
+        "out": {
+          "roles": {
+            "LIN": {
+              "screen_position": "left",
+              "direction": "still",
+              "task_state": "装好收音机，准备送出",
+              "wardrobe": "浅蓝工作衬衫，深色裤子"
+            }
+          },
+          "props": {
+            "RADIO": {
+              "holder": "LIN",
+              "location": "左手",
+              "state": "后盖合上，已修好，关机无广播"
+            }
+          },
+          "space": {
+            "landmark": "修理铺门在画面左，候车点与车门在右，同侧街道",
+            "light": "傍晚窗外天光与铺内暖灯、站台冷灯并存"
+          },
+          "sounds": {
+            "STREET": "街边人声与近处公交低怠速，连续现场底声"
+          }
+        }
+      },
+      "bridge_from_previous": null,
+      "media": {
+        "status": "planned",
+        "path": "planned/S01_v1.mp4"
+      }
+    },
+    {
+      "id": "S02",
+      "number": 2,
+      "version": 1,
+      "space_id": "STREET",
+      "role_ids": [
+        "LIN",
+        "CHEN"
+      ],
+      "prop_ids": [
+        "RADIO"
+      ],
+      "sound_ids": [
+        "STREET"
+      ],
+      "reference_ids": [],
+      "fact_ids": [
+        "F_SPACE",
+        "F_ERA",
+        "F_OLD",
+        "F_NEW"
+      ],
+      "relationship_ids": [],
+      "event_ids": [
+        "E02"
+      ],
+      "dialogue_ids": [],
+      "ending_id": null,
+      "action": "林师傅拿着收音机从敞开的修理铺门走向同侧候车点。老式手写维修价目卡与站台的电子到站牌处于同一实际街道空间。陈姐在候车队伍边抬手示意，林师傅走近。",
+      "camera": {
+        "framing": "WS",
+        "movement": "slow_pan",
+        "axis_side": "A",
+        "position": "修理铺与站台同侧，保持门左站台右的可读方位"
+      },
+      "generation_duration": 8,
+      "edit_duration": 8,
+      "trim": {
+        "start": 0,
+        "end": 8
+      },
+      "observation": {
+        "enabled": false
+      },
+      "continuity": {
+        "in": {
+          "roles": {
+            "LIN": {
+              "screen_position": "left",
+              "direction": "still",
+              "task_state": "装好收音机，准备送出",
+              "wardrobe": "浅蓝工作衬衫，深色裤子"
+            },
+            "CHEN": {
+              "screen_position": "right",
+              "direction": "still",
+              "task_state": "候车",
+              "wardrobe": "米色外套，黑色帆布袋"
+            }
+          },
+          "props": {
+            "RADIO": {
+              "holder": "LIN",
+              "location": "左手",
+              "state": "后盖合上，已修好，关机无广播"
+            }
+          },
+          "space": {
+            "landmark": "修理铺门在画面左，候车点与车门在右，同侧街道",
+            "light": "傍晚窗外天光与铺内暖灯、站台冷灯并存"
+          },
+          "sounds": {
+            "STREET": "街边人声与近处公交低怠速，连续现场底声"
+          }
+        },
+        "out": {
+          "roles": {
+            "LIN": {
+              "screen_position": "center",
+              "direction": "left_to_right",
+              "task_state": "走到候车处，准备交付",
+              "wardrobe": "浅蓝工作衬衫，深色裤子"
+            },
+            "CHEN": {
+              "screen_position": "right",
+              "direction": "still",
+              "task_state": "看见林师傅，抬手示意",
+              "wardrobe": "米色外套，黑色帆布袋"
+            }
+          },
+          "props": {
+            "RADIO": {
+              "holder": "LIN",
+              "location": "双手",
+              "state": "后盖合上，已修好，关机无广播"
+            }
+          },
+          "space": {
+            "landmark": "修理铺门在画面左，候车点与车门在右，同侧街道",
+            "light": "傍晚窗外天光与铺内暖灯、站台冷灯并存"
+          },
+          "sounds": {
+            "STREET": "街边人声与近处公交低怠速，连续现场底声"
+          }
+        }
+      },
+      "bridge_from_previous": null,
+      "media": {
+        "status": "planned",
+        "path": "planned/S02_v1.mp4"
+      }
+    },
+    {
+      "id": "S03",
+      "number": 3,
+      "version": 1,
+      "space_id": "STREET",
+      "role_ids": [
+        "LIN",
+        "CHEN"
+      ],
+      "prop_ids": [
+        "RADIO"
+      ],
+      "sound_ids": [
+        "STREET"
+      ],
+      "reference_ids": [],
+      "fact_ids": [
+        "F_SPACE",
+        "F_ERA",
+        "F_OLD",
+        "F_NEW"
+      ],
+      "relationship_ids": [
+        "R01"
+      ],
+      "event_ids": [
+        "E03"
+      ],
+      "dialogue_ids": [],
+      "ending_id": null,
+      "action": "林师傅将收音机送到陈姐双手。陈姐用手掌摸一下合好的后盖，朝林师傅点头。其他乘客顺次向公交车门走，不安排解释台词或悲伤表演。",
+      "camera": {
+        "framing": "MS",
+        "movement": "handheld",
+        "axis_side": "A",
+        "position": "修理铺与站台同侧，保持门左站台右的可读方位"
+      },
+      "generation_duration": 8,
+      "edit_duration": 8,
+      "trim": {
+        "start": 0,
+        "end": 8
+      },
+      "observation": {
+        "enabled": false
+      },
+      "continuity": {
+        "in": {
+          "roles": {
+            "LIN": {
+              "screen_position": "center",
+              "direction": "left_to_right",
+              "task_state": "走到候车处，准备交付",
+              "wardrobe": "浅蓝工作衬衫，深色裤子"
+            },
+            "CHEN": {
+              "screen_position": "right",
+              "direction": "still",
+              "task_state": "看见林师傅，抬手示意",
+              "wardrobe": "米色外套，黑色帆布袋"
+            }
+          },
+          "props": {
+            "RADIO": {
+              "holder": "LIN",
+              "location": "双手",
+              "state": "后盖合上，已修好，关机无广播"
+            }
+          },
+          "space": {
+            "landmark": "修理铺门在画面左，候车点与车门在右，同侧街道",
+            "light": "傍晚窗外天光与铺内暖灯、站台冷灯并存"
+          },
+          "sounds": {
+            "STREET": "街边人声与近处公交低怠速，连续现场底声"
+          }
+        },
+        "out": {
+          "roles": {
+            "LIN": {
+              "screen_position": "center",
+              "direction": "still",
+              "task_state": "递交完成",
+              "wardrobe": "浅蓝工作衬衫，深色裤子"
+            },
+            "CHEN": {
+              "screen_position": "right",
+              "direction": "still",
+              "task_state": "接到收音机",
+              "wardrobe": "米色外套，黑色帆布袋"
+            }
+          },
+          "props": {
+            "RADIO": {
+              "holder": "CHEN",
+              "location": "双手",
+              "state": "后盖合上，已修好，关机无广播"
+            }
+          },
+          "space": {
+            "landmark": "修理铺门在画面左，候车点与车门在右，同侧街道",
+            "light": "傍晚窗外天光与铺内暖灯、站台冷灯并存"
+          },
+          "sounds": {
+            "STREET": "街边人声与近处公交低怠速，连续现场底声"
+          }
+        }
+      },
+      "bridge_from_previous": null,
+      "media": {
+        "status": "planned",
+        "path": "planned/S03_v1.mp4"
+      }
+    },
+    {
+      "id": "S04",
+      "number": 4,
+      "version": 1,
+      "space_id": "STREET",
+      "role_ids": [
+        "LIN",
+        "CHEN"
+      ],
+      "prop_ids": [
+        "RADIO"
+      ],
+      "sound_ids": [
+        "STREET"
+      ],
+      "reference_ids": [],
+      "fact_ids": [
+        "F_SPACE",
+        "F_ERA",
+        "F_OLD",
+        "F_NEW"
+      ],
+      "relationship_ids": [],
+      "event_ids": [
+        "E04"
+      ],
+      "dialogue_ids": [],
+      "ending_id": "END01",
+      "action": "陈姐把关机收音机收在左臂，顺着队伍走向公交车门；林师傅转身返回仍亮着灯的修理铺。两人的日常任务各自继续，不规定离乡、悲苦或拆迁。",
+      "camera": {
+        "framing": "WS",
+        "movement": "handheld",
+        "axis_side": "A",
+        "position": "修理铺与站台同侧，保持门左站台右的可读方位"
+      },
+      "generation_duration": 4,
+      "edit_duration": 4,
+      "trim": {
+        "start": 0,
+        "end": 4
+      },
+      "observation": {
+        "enabled": false
+      },
+      "continuity": {
+        "in": {
+          "roles": {
+            "LIN": {
+              "screen_position": "center",
+              "direction": "still",
+              "task_state": "递交完成",
+              "wardrobe": "浅蓝工作衬衫，深色裤子"
+            },
+            "CHEN": {
+              "screen_position": "right",
+              "direction": "still",
+              "task_state": "接到收音机",
+              "wardrobe": "米色外套，黑色帆布袋"
+            }
+          },
+          "props": {
+            "RADIO": {
+              "holder": "CHEN",
+              "location": "双手",
+              "state": "后盖合上，已修好，关机无广播"
+            }
+          },
+          "space": {
+            "landmark": "修理铺门在画面左，候车点与车门在右，同侧街道",
+            "light": "傍晚窗外天光与铺内暖灯、站台冷灯并存"
+          },
+          "sounds": {
+            "STREET": "街边人声与近处公交低怠速，连续现场底声"
+          }
+        },
+        "out": {
+          "roles": {
+            "LIN": {
+              "screen_position": "left",
+              "direction": "right_to_left",
+              "task_state": "返回仍营业的修理铺",
+              "wardrobe": "浅蓝工作衬衫，深色裤子"
+            },
+            "CHEN": {
+              "screen_position": "right",
+              "direction": "front",
+              "task_state": "向公交车门走去",
+              "wardrobe": "米色外套，黑色帆布袋"
+            }
+          },
+          "props": {
+            "RADIO": {
+              "holder": "CHEN",
+              "location": "左臂",
+              "state": "后盖合上，已修好，关机无广播"
+            }
+          },
+          "space": {
+            "landmark": "修理铺门在画面左，候车点与车门在右，同侧街道",
+            "light": "傍晚窗外天光与铺内暖灯、站台冷灯并存"
+          },
+          "sounds": {
+            "STREET": "街边人声与近处公交低怠速，连续现场底声"
+          }
+        }
+      },
+      "bridge_from_previous": null,
+      "media": {
+        "status": "planned",
+        "path": "planned/S04_v1.mp4"
+      }
+    }
+  ]
+}

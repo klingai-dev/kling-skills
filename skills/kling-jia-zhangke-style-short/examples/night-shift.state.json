@@ -1,0 +1,232 @@
+{
+  "schema_version": "2.1.0",
+  "project_id": "NIGHT",
+  "title": "最后一趟地铁",
+  "brief": {
+    "input_mode": "one_line",
+    "creative_mode": "original",
+    "source_text": "深圳写字楼，夜班保洁员拔下充电器，准备赶末班地铁。",
+    "target_duration": 12,
+    "pace": "observational",
+    "boundaries": [
+      "虚构场景，未实拍，不添加对白或配乐"
+    ]
+  },
+  "fact_card": {
+    "location": {
+      "label": "深圳",
+      "setting_type": "fictional",
+      "source_kind": "user",
+      "source_locator": "示例作者的虚构设定"
+    },
+    "era": {
+      "label": "2020年代",
+      "setting_type": "fictional",
+      "source_kind": "user",
+      "source_locator": "示例作者的虚构设定"
+    },
+    "assertions": [
+      {
+        "id": "LOBBYF0",
+        "claim": "车把上夹着一张手写交班表",
+        "kind": "life_system",
+        "source_kind": "user",
+        "source_locator": "本场虚构设定",
+        "verification": "user_declared"
+      },
+      {
+        "id": "LOBBYF1",
+        "claim": "闸机读卡区闪过两次绿光",
+        "kind": "life_system",
+        "source_kind": "user",
+        "source_locator": "本场虚构设定",
+        "verification": "user_declared"
+      }
+    ],
+    "limitations": [
+      "设施与人物为虚构设定，未做历史核实，未生成媒体"
+    ]
+  },
+  "roles": [
+    {
+      "id": "YAN",
+      "name": "阿燕",
+      "description": "夜班保洁员",
+      "keep": [
+        "短发，青绿色工服，腰间一串钥匙"
+      ],
+      "reference_ids": []
+    }
+  ],
+  "spaces": [
+    {
+      "id": "LOBBY",
+      "name": "写字楼大堂",
+      "description": "墙面插座在左，保洁车在中央，右后方有一排闸机",
+      "keep": [
+        "墙面插座在左，保洁车在中央，右后方有一排闸机"
+      ],
+      "reference_ids": [],
+      "layout": "墙面插座在左，保洁车在中央，右后方有一排闸机",
+      "public_activity": "两名下班的人先后刷卡离场，第二个人回身扶了一下玻璃门",
+      "lighting": [
+        "大堂顶灯和玻璃门外的公交站灯箱"
+      ],
+      "life_systems": [
+        {
+          "id": "LOBBY0",
+          "label": "保洁交班",
+          "era_signal": "手写交班和电子门禁在同一大堂并行",
+          "visible_detail": "车把上夹着一张手写交班表",
+          "fact_ids": [
+            "LOBBYF0"
+          ]
+        },
+        {
+          "id": "LOBBY1",
+          "label": "门禁通勤",
+          "era_signal": "手写交班和电子门禁在同一大堂并行",
+          "visible_detail": "闸机读卡区闪过两次绿光",
+          "fact_ids": [
+            "LOBBYF1"
+          ]
+        }
+      ]
+    }
+  ],
+  "props": [],
+  "sounds": [
+    {
+      "id": "ALOBBY",
+      "name": "写字楼大堂现场声",
+      "description": "两声短促的读卡提示，随后车轮轻响",
+      "keep": [
+        "声源位置与本场一致"
+      ],
+      "reference_ids": [],
+      "kind": "ambience",
+      "source": {
+        "status": "user_declared",
+        "location": "右后方闸口与近处保洁车",
+        "reference_id": null
+      },
+      "rights": {
+        "status": "not_applicable",
+        "proof": "设计声源，无已有音频"
+      }
+    }
+  ],
+  "references": [],
+  "audio_policy": {
+    "voiceover": false,
+    "music": false,
+    "subtitles": false
+  },
+  "story": {
+    "relationships": [],
+    "events": [
+      {
+        "id": "E1",
+        "text": "拔下充电器，收线后推车"
+      }
+    ],
+    "dialogue": [],
+    "ending": {
+      "id": "END",
+      "text": "手机和线已收起，车轮刚转动"
+    }
+  },
+  "script_locks": null,
+  "shots": [
+    {
+      "id": "S01",
+      "number": 1,
+      "version": 1,
+      "space_id": "LOBBY",
+      "role_ids": [
+        "YAN"
+      ],
+      "prop_ids": [],
+      "sound_ids": [
+        "ALOBBY"
+      ],
+      "reference_ids": [],
+      "fact_ids": [
+        "LOBBYF0",
+        "LOBBYF1"
+      ],
+      "relationship_ids": [],
+      "event_ids": [
+        "E1"
+      ],
+      "dialogue_ids": [],
+      "ending_id": "END",
+      "action": "阿燕拔下充电器。第二声闸机响时抬眼看了看门，手里绕线的动作快了半拍。她把手机和线收进口袋，双手推动车把。",
+      "camera": {
+        "framing": "MWS",
+        "movement": "locked",
+        "axis_side": "A",
+        "position": "平视，插座、双手与右侧闸机同框，闸口人流不挡手"
+      },
+      "generation_duration": 12,
+      "edit_duration": 12,
+      "trim": {
+        "start": 0,
+        "end": 12
+      },
+      "observation": {
+        "enabled": true,
+        "character_task": "拔下充电器，收线后推车",
+        "public_activity": "两名下班的人先后刷卡离场，第二个人回身扶了一下玻璃门",
+        "era_information": "手写交班和电子门禁在同一大堂并行",
+        "life_system_ids": [
+          "LOBBY0",
+          "LOBBY1"
+        ]
+      },
+      "continuity": {
+        "in": {
+          "roles": {
+            "YAN": {
+              "wardrobe": "青绿色工服",
+              "screen_position": "center",
+              "direction": "still",
+              "task_state": "手机充电中"
+            }
+          },
+          "props": {},
+          "space": {
+            "landmark": "墙面插座在左，保洁车在中央，右后方有一排闸机",
+            "light": "大堂顶灯和玻璃门外的公交站灯箱"
+          },
+          "sounds": {
+            "ALOBBY": "两声短促的读卡提示，随后车轮轻响"
+          }
+        },
+        "out": {
+          "roles": {
+            "YAN": {
+              "wardrobe": "青绿色工服",
+              "screen_position": "center",
+              "direction": "still",
+              "task_state": "手机和线已收起，车轮刚转动"
+            }
+          },
+          "props": {},
+          "space": {
+            "landmark": "墙面插座在左，保洁车在中央，右后方有一排闸机",
+            "light": "大堂顶灯和玻璃门外的公交站灯箱"
+          },
+          "sounds": {
+            "ALOBBY": "两声短促的读卡提示，随后车轮轻响"
+          }
+        }
+      },
+      "bridge_from_previous": null,
+      "media": {
+        "status": "planned",
+        "path": "planned/NIGHT-S01_v1.mp4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Optional local complete image decode / cover-title rendering and film assembly.
+# Generation + review use Python 3.9+ standard library; binding uses Node.js 18+.
+# Prefer a preinstalled FFmpeg; runtime never auto-installs dependencies.
+Pillow>=10,<13
+imageio-ffmpeg>=0.6,<1

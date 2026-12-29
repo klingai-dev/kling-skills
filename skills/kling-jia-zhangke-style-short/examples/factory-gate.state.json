@@ -1,0 +1,407 @@
+{
+  "schema_version": "2.1.0",
+  "project_id": "GATE",
+  "title": "两次推门",
+  "brief": {
+    "input_mode": "one_line",
+    "creative_mode": "original",
+    "source_text": "同一个工人隔了二十年再推开工厂侧门，保留他抬肩顶门的习惯。",
+    "target_duration": 20,
+    "pace": "observational",
+    "boundaries": [
+      "虚构场景，未实拍，不添加对白或配乐"
+    ]
+  },
+  "fact_card": {
+    "location": {
+      "label": "武汉江边一座虚构的工厂",
+      "setting_type": "fictional",
+      "source_kind": "user",
+      "source_locator": "示例作者的虚构设定"
+    },
+    "era": {
+      "label": "2003年至2023年",
+      "setting_type": "fictional",
+      "source_kind": "user",
+      "source_locator": "示例作者的虚构设定"
+    },
+    "assertions": [
+      {
+        "id": "EARLYF0",
+        "claim": "铁架自行车后座夹着饭盒",
+        "kind": "life_system",
+        "source_kind": "user",
+        "source_locator": "本场虚构设定",
+        "verification": "user_declared"
+      },
+      {
+        "id": "EARLYF1",
+        "claim": "值班窗的小木格里插着成排纸质工票",
+        "kind": "life_system",
+        "source_kind": "user",
+        "source_locator": "本场虚构设定",
+        "verification": "user_declared"
+      },
+      {
+        "id": "LATEF0",
+        "claim": "墙边取件柜弹开一格",
+        "kind": "life_system",
+        "source_kind": "user",
+        "source_locator": "本场虚构设定",
+        "verification": "user_declared"
+      },
+      {
+        "id": "LATEF1",
+        "claim": "门边感应读卡器亮了一下",
+        "kind": "life_system",
+        "source_kind": "user",
+        "source_locator": "本场虚构设定",
+        "verification": "user_declared"
+      }
+    ],
+    "limitations": [
+      "设施与人物为虚构设定，未做历史核实，未生成媒体"
+    ]
+  },
+  "roles": [
+    {
+      "id": "LU",
+      "name": "陆平",
+      "description": "同一工人在两个年龄阶段的动作",
+      "keep": [
+        "右眉尾有浅疤，推门用左手，习惯抬起左肩"
+      ],
+      "reference_ids": []
+    }
+  ],
+  "spaces": [
+    {
+      "id": "EARLY",
+      "name": "厂区侧门",
+      "description": "侧门在中央，右侧有一条白瓷砖腰线，门向里开",
+      "keep": [
+        "侧门在中央，右侧有一条白瓷砖腰线，门向里开"
+      ],
+      "reference_ids": [],
+      "layout": "侧门在中央，右侧有一条白瓷砖腰线，门向里开",
+      "public_activity": "骑车的工友下车推行，值班员在窗口分发纸质工票",
+      "lighting": [
+        "门外清晨天光，值班窗里一盏暖灯"
+      ],
+      "life_systems": [
+        {
+          "id": "EARLY0",
+          "label": "自行车通勤",
+          "era_signal": "纸质工票与自行车通勤并置",
+          "visible_detail": "铁架自行车后座夹着饭盒",
+          "fact_ids": [
+            "EARLYF0"
+          ]
+        },
+        {
+          "id": "EARLY1",
+          "label": "手工计件",
+          "era_signal": "纸质工票与自行车通勤并置",
+          "visible_detail": "值班窗的小木格里插着成排纸质工票",
+          "fact_ids": [
+            "EARLYF1"
+          ]
+        }
+      ],
+      "era": {
+        "label": "2003年",
+        "setting_type": "fictional",
+        "source_kind": "user",
+        "source_locator": "示例作者的虚构设定"
+      }
+    },
+    {
+      "id": "LATE",
+      "name": "厂区侧门",
+      "description": "侧门在中央，右侧有一条白瓷砖腰线，门向里开",
+      "keep": [
+        "侧门在中央，右侧有一条白瓷砖腰线，门向里开"
+      ],
+      "reference_ids": [],
+      "layout": "侧门在中央，右侧有一条白瓷砖腰线，门向里开",
+      "public_activity": "配送员扫过取件柜，快步从侧门旁经过",
+      "lighting": [
+        "同方向的清晨天光，门禁旁有一盏白灯"
+      ],
+      "life_systems": [
+        {
+          "id": "LATE0",
+          "label": "自助配送",
+          "era_signal": "自助取件柜和电子门禁并置",
+          "visible_detail": "墙边取件柜弹开一格",
+          "fact_ids": [
+            "LATEF0"
+          ]
+        },
+        {
+          "id": "LATE1",
+          "label": "电子通行",
+          "era_signal": "自助取件柜和电子门禁并置",
+          "visible_detail": "门边感应读卡器亮了一下",
+          "fact_ids": [
+            "LATEF1"
+          ]
+        }
+      ],
+      "era": {
+        "label": "2023年",
+        "setting_type": "fictional",
+        "source_kind": "user",
+        "source_locator": "示例作者的虚构设定"
+      }
+    }
+  ],
+  "props": [],
+  "sounds": [
+    {
+      "id": "AEARLY",
+      "name": "厂区侧门现场声",
+      "description": "门轴吱响，自行车脚撑弹起，车铃轻碰一声",
+      "keep": [
+        "声源位置与本场一致"
+      ],
+      "reference_ids": [],
+      "kind": "ambience",
+      "source": {
+        "status": "user_declared",
+        "location": "近处侧门和门外自行车",
+        "reference_id": null
+      },
+      "rights": {
+        "status": "not_applicable",
+        "proof": "设计声源，无已有音频"
+      }
+    },
+    {
+      "id": "ALATE",
+      "name": "厂区侧门现场声",
+      "description": "一声读卡短响，闭门器慢慢回位，锁舌轻扣",
+      "keep": [
+        "声源位置与本场一致"
+      ],
+      "reference_ids": [],
+      "kind": "ambience",
+      "source": {
+        "status": "user_declared",
+        "location": "左侧读卡器与门框顶端的闭门器",
+        "reference_id": null
+      },
+      "rights": {
+        "status": "not_applicable",
+        "proof": "设计声源，无已有音频"
+      }
+    }
+  ],
+  "references": [],
+  "audio_policy": {
+    "voiceover": false,
+    "music": false,
+    "subtitles": false
+  },
+  "story": {
+    "relationships": [],
+    "events": [
+      {
+        "id": "E1",
+        "text": "顶门让自行车通过，手掌松开"
+      },
+      {
+        "id": "E2",
+        "text": "推门、抬肩、放下，让门合上"
+      }
+    ],
+    "dialogue": [],
+    "ending": {
+      "id": "END",
+      "text": "陆平站在门里，门轻轻扣上"
+    }
+  },
+  "script_locks": null,
+  "shots": [
+    {
+      "id": "S01",
+      "number": 1,
+      "version": 1,
+      "space_id": "EARLY",
+      "role_ids": [
+        "LU"
+      ],
+      "prop_ids": [],
+      "sound_ids": [
+        "AEARLY"
+      ],
+      "reference_ids": [],
+      "fact_ids": [
+        "EARLYF0",
+        "EARLYF1"
+      ],
+      "relationship_ids": [],
+      "event_ids": [
+        "E1"
+      ],
+      "dialogue_ids": [],
+      "ending_id": null,
+      "action": "26岁的陆平穿蓝色斜纹工装，左手推开门，侧身抬肩替工友抵住门板。车后轮过了门槛，他才松手。",
+      "camera": {
+        "framing": "MWS",
+        "movement": "locked",
+        "axis_side": "A",
+        "position": "门内平视正对门框，白瓷砖腰线压在画面下三分之一"
+      },
+      "generation_duration": 10,
+      "edit_duration": 10,
+      "trim": {
+        "start": 0,
+        "end": 10
+      },
+      "observation": {
+        "enabled": true,
+        "character_task": "顶门让自行车通过，手掌松开",
+        "public_activity": "骑车的工友下车推行，值班员在窗口分发纸质工票",
+        "era_information": "纸质工票与自行车通勤并置",
+        "life_system_ids": [
+          "EARLY0",
+          "EARLY1"
+        ]
+      },
+      "continuity": {
+        "in": {
+          "roles": {
+            "LU": {
+              "wardrobe": "蓝色斜纹工装，黑短发",
+              "screen_position": "center",
+              "direction": "still",
+              "task_state": "手刚碰到门板"
+            }
+          },
+          "props": {},
+          "space": {
+            "landmark": "侧门在中央，右侧有一条白瓷砖腰线，门向里开",
+            "light": "门外清晨天光，值班窗里一盏暖灯"
+          },
+          "sounds": {
+            "AEARLY": "门轴吱响，自行车脚撑弹起，车铃轻碰一声"
+          }
+        },
+        "out": {
+          "roles": {
+            "LU": {
+              "wardrobe": "蓝色斜纹工装，黑短发",
+              "screen_position": "center",
+              "direction": "still",
+              "task_state": "车轮过门，手离开门板"
+            }
+          },
+          "props": {},
+          "space": {
+            "landmark": "侧门在中央，右侧有一条白瓷砖腰线，门向里开",
+            "light": "门外清晨天光，值班窗里一盏暖灯"
+          },
+          "sounds": {
+            "AEARLY": "门轴吱响，自行车脚撑弹起，车铃轻碰一声"
+          }
+        }
+      },
+      "bridge_from_previous": null,
+      "media": {
+        "status": "planned",
+        "path": "planned/GATE-S01_v1.mp4"
+      }
+    },
+    {
+      "id": "S02",
+      "number": 2,
+      "version": 1,
+      "space_id": "LATE",
+      "role_ids": [
+        "LU"
+      ],
+      "prop_ids": [],
+      "sound_ids": [
+        "ALATE"
+      ],
+      "reference_ids": [],
+      "fact_ids": [
+        "LATEF0",
+        "LATEF1"
+      ],
+      "relationship_ids": [],
+      "event_ids": [
+        "E2"
+      ],
+      "dialogue_ids": [],
+      "ending_id": "END",
+      "action": "46岁的陆平穿浅灰夹克，鬓角花白。左手推开门，照旧抬肩，看一眼空着的身后。他放下肩膀，手松开，门缓慢自行合拢。",
+      "camera": {
+        "framing": "MWS",
+        "movement": "locked",
+        "axis_side": "A",
+        "position": "门内平视正对门框，白瓷砖腰线压在画面下三分之一"
+      },
+      "generation_duration": 10,
+      "edit_duration": 10,
+      "trim": {
+        "start": 0,
+        "end": 10
+      },
+      "observation": {
+        "enabled": true,
+        "character_task": "推门、抬肩、放下，让门合上",
+        "public_activity": "配送员扫过取件柜，快步从侧门旁经过",
+        "era_information": "自助取件柜和电子门禁并置",
+        "life_system_ids": [
+          "LATE0",
+          "LATE1"
+        ]
+      },
+      "continuity": {
+        "in": {
+          "roles": {
+            "LU": {
+              "wardrobe": "浅灰夹克，鬓角花白",
+              "screen_position": "center",
+              "direction": "still",
+              "task_state": "左手抵住门板"
+            }
+          },
+          "props": {},
+          "space": {
+            "landmark": "侧门在中央，右侧有一条白瓷砖腰线，门向里开",
+            "light": "同方向的清晨天光，门禁旁有一盏白灯"
+          },
+          "sounds": {
+            "ALATE": "一声读卡短响，闭门器慢慢回位，锁舌轻扣"
+          }
+        },
+        "out": {
+          "roles": {
+            "LU": {
+              "wardrobe": "浅灰夹克，鬓角花白",
+              "screen_position": "center",
+              "direction": "still",
+              "task_state": "陆平站在门里，门轻轻扣上"
+            }
+          },
+          "props": {},
+          "space": {
+            "landmark": "侧门在中央，右侧有一条白瓷砖腰线，门向里开",
+            "light": "同方向的清晨天光，门禁旁有一盏白灯"
+          },
+          "sounds": {
+            "ALATE": "一声读卡短响，闭门器慢慢回位，锁舌轻扣"
+          }
+        }
+      },
+      "bridge_from_previous": "硬切到二十年后。同一位置再推门，保持眉尾浅疤和左肩习惯，衣着、发色、设备和声源随年代改变。",
+      "media": {
+        "status": "planned",
+        "path": "planned/GATE-S02_v1.mp4"
+      }
+    }
+  ]
+}

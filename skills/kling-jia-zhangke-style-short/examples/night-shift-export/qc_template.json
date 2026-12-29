@@ -1,0 +1,24 @@
+{
+  "project_id": "NIGHT",
+  "reviewer": "",
+  "results": [
+    {
+      "shot_id": "S01",
+      "version": 1,
+      "status": "not_run",
+      "basis": "not_run",
+      "checks": {
+        "identity": "not_run",
+        "space_props": "not_run",
+        "time_trim": "not_run",
+        "sound_rights": "not_run",
+        "script_locks": "not_run",
+        "observation": "not_run"
+      },
+      "evidence": "",
+      "notes": [],
+      "measurements": {},
+      "media_path": "planned/NIGHT-S01_v1.mp4"
+    }
+  ]
+}
