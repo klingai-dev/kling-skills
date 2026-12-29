@@ -1,0 +1,35 @@
+可灵创作技能包
+
+保留第三方程序的版权、署名及许可要求；创作文本的权利与再分发授权须单独核实。
+本次仅统一包标识和说明展示，不代表取得新的授权或改变任何第三方权利。
+
+程序来源声明：
+Kling Creative Studio
+
+The device authorization flow and shared account format are adapted from
+kling-effects-video 2.0.1. The generation client and task collection helpers
+are adapted from the Kling open-platform project.
+
+2026-12-07: Updated package identification, image and video request routing,
+task receipts and recovery, and creative workflows for this release.
+
+See LICENSE.txt for the Apache License, Version 2.0.
+
+2026-12-29: This 2.0.0 release reuses the locally verified Kling B-end
+execution modules from the first-person POV package, updates package
+identity and cinematic workflow integration, and preserves existing
+third-party license and attribution requirements. The local package is
+not represented as an independently verified latest upstream release.
+
+CINEDANCE创作方法参考原作者公开文本；新增电影项目计划、连戏验收、
+指定返修与本地装配流程。程序许可不等于已取得创作文本的公开再分发授权；
+公开发布前须另行核实。本包未自动发布、未代表第三方背书。
+
+2026-12-29: Martial arts action director 2.0.0 uses the local cinematic
+workflow and B-end client. Modified shot planning, action beat validation,
+review, ledger caption, frame sampling and examples. Original program notices
+retained. New examples depict fictional stage performance only.
+
+2026-12-29: 2.1.0 augments the planning, review and revision workflow,
+adds local motion sampling, direction cards and original examples.
+The 2.0.0 project format and B-end request implementation are retained.
