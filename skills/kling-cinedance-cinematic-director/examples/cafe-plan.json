@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "cafe_reunion",
+  "language": "zh",
+  "purpose": "story",
+  "facts": {
+    "sources": ["示例用户简报：两位成年人在同一家咖啡馆重逢；以下人物、台词和场地均为本示例已给定事实，不代表真实用户素材。"],
+    "story": "林坐在窗边，明从门口走来。林把自己的杯子放在桌上，决定不再回避这次谈话。三镜完成相遇、开口、反应。",
+    "dialogue": ["你还是来了。", "这次，我想把话说完。"],
+    "director_preferences": ["克制表演；默认硬切；窗光从画面左侧进入；不加配乐；先只做策划。"]
+  },
+  "assets": [
+    {"id": "Lin", "kind": "character", "status": "identity_confirmed", "identity_lock": ["仅按用户确认角色图保持身份", "深蓝外套、白衬衫；服装状态不可自行改变", "不重选脸"], "source": {"kind": "planned", "description": "待用户提供已确认林的单人角色图"}},
+    {"id": "Ming", "kind": "character", "status": "identity_confirmed", "identity_lock": ["仅按用户确认角色图保持身份", "灰色外套；不新增配饰", "不重选脸"], "source": {"kind": "planned", "description": "待用户提供已确认明的单人角色图"}},
+    {"id": "Cafe", "kind": "scene", "status": "planned", "identity_lock": ["门在桌右后方", "窗在桌左方", "木桌和两把椅子不移动", "全景素材只用于空间地标，不当最终镜头构图"], "source": {"kind": "planned", "description": "待用户提供场地图并确认门、窗、桌位置"}},
+    {"id": "Cup", "kind": "prop", "status": "planned", "identity_lock": ["林的白色陶瓷杯", "放下后在桌左近侧；不变色、不换手"], "source": {"kind": "planned", "description": "待用户确认杯子素材；未发送生成参考"}},
+    {"id": "F02", "kind": "first_frame", "status": "planned", "identity_lock": ["林坐于木桌左侧，杯在右手", "单人中近景首帧，不使用多人拼板", "画外明的位置仍由连续性卡记录"], "source": {"kind": "planned", "description": "在资产和S01确认后另行制作/选择本镜最终首帧，不把场地全景直接使用"}}
+  ],
+  "shots": [
+    {
+      "id": "S01", "revision": 1, "duration": 5,
+      "intent": "建立重逢空间，明停在桌右侧，林看向他。代表性主镜可选，不自动生成。",
+      "generation": {"action": "reference-video", "model": "kling-4.5-preview", "resolution": "1080p", "prompt_mode": "director", "aspect_ratio": "16:9", "references": [
+        {"asset_id": "Lin", "id": "lin", "role": "林的身份与服装", "type": "refer_image"},
+        {"asset_id": "Ming", "id": "ming", "role": "明的身份与服装", "type": "refer_image"},
+        {"asset_id": "Cafe", "id": "cafe", "role": "咖啡馆空间地标", "type": "refer_image"}
+      ]},
+      "nine": {"context": "白天咖啡馆重逢，尴尬逐渐变成专注。", "format": "单一镜头生产单元，克制剧情短片。", "staging": "桌心为原点，窗在左，门在右后；林在(-0.8,0,0)坐着，明沿右侧走到(0.8,0,0)，间距1.6米；首帧两人都在本镜叙事范围。", "optics": "自然透视略带环境，约47°水平视野为设计建议，人物和门窗关系清楚。", "camera": "桌前A侧眼平固定机位，轻微向前推近但不越轴。", "action": "明走近停下后林才抬眼，林说原文台词；杯仍在林右手。", "physics": "步伐有惯性，椅子和桌不移动，杯和手接触稳定。", "lighting": "左侧柔和窗光，右侧保留细节。", "sound": "只提出对白与咖啡馆环境声意图；不加配乐，逐字对白需人工听检。"},
+      "prompt": "白天，两位成年人在咖啡馆重逢，表演克制。\n@lin 用于林的身份与服装，保持已确认外观和深蓝外套、白衬衫。\n@ming 用于明的身份与服装，保持已确认外观和灰色外套。\n@cafe 用于咖啡馆空间地标，门在木桌右后方、窗在左方，只借地标而不照搬全景构图。\n以桌心为原点，林坐在左侧，明从右后方门口走到桌右侧，两人相距约1.6米；前景为桌近沿，中景为两人，后景为门。首帧两人处在同一空间，林的杯子在右手。采用16:9单镜头，自然透视约47°视野，桌前A侧眼平机位缓慢推近，不跨过两人轴线。明停稳后，林才抬眼看向明，说：你还是来了。两人身体朝向桌心，林视线朝画面右侧，明看向画面左侧。桌椅保持不动，步伐、衣料和杯手接触符合物理。左侧柔和窗光贯穿全过程，面部保留细节。声音意图是原文对白与轻微咖啡馆环境声，不加配乐；保持身份、服装、杯子和屏幕方向连贯。",
+      "dialogue": ["你还是来了。"],
+      "requires_accepted_shots": [],
+      "continuity": {"scene_id": "Cafe", "axis_id": "table_Lin_Ming", "camera_side": "A", "transition_in": "continuous", "start": {
+        "location": "同一咖啡馆窗边木桌", "layout": "窗左、门右后、木桌中心原点", "light_direction": "画面左侧窗光",
+        "characters": {
+          "Lin": {"visible": true, "position_m": [-0.8,0,0], "body_facing": "桌心", "gaze": "桌面", "screen_side": "left", "appearance_state": "深蓝外套白衬衫", "action_state": "坐着持杯", "prop_state": {"Cup": "右手持杯"}, "emotion": "克制紧张"},
+          "Ming": {"visible": true, "position_m": [2.5,1.5,0], "body_facing": "桌心", "gaze": "林", "screen_side": "right", "appearance_state": "灰色外套", "action_state": "走近", "prop_state": {}, "emotion": "谨慎"}
+        }
+      }, "end": {
+        "location": "同一咖啡馆窗边木桌", "layout": "窗左、门右后、木桌中心原点", "light_direction": "画面左侧窗光",
+        "characters": {
+          "Lin": {"visible": true, "position_m": [-0.8,0,0], "body_facing": "桌心", "gaze": "明", "screen_side": "left", "appearance_state": "深蓝外套白衬衫", "action_state": "坐着持杯", "prop_state": {"Cup": "右手持杯"}, "emotion": "专注"},
+          "Ming": {"visible": true, "position_m": [0.8,0,0], "body_facing": "桌心", "gaze": "林", "screen_side": "right", "appearance_state": "灰色外套", "action_state": "站定", "prop_state": {}, "emotion": "谨慎"}
+        }
+      }}
+    },
+    {
+      "id": "S02", "revision": 1, "duration": 4,
+      "intent": "林放下杯子，主动开口。",
+      "generation": {"action": "animate", "model": "kling-4.5-preview", "resolution": "1080p", "prompt_mode": "director", "references": [{"asset_id": "F02", "id": "first", "role": "首帧", "type": "first_frame"}]},
+      "nine": {"context": "接上林的专注状态，开始直面谈话。", "format": "单人中近景、一镜到底，画幅跟随首帧。", "staging": "林仍在桌左侧，明在画外右侧0.8米；两人间距1.6米。首帧杯在林右手。", "optics": "中焦约29°视野强调微表情，不要求模型精确镜头参数。", "camera": "桌前A侧同轴眼平固定机位。", "action": "林先把杯放到桌左近侧，右手离杯后才说原文台词。", "physics": "杯底接触桌面才松手，不悬浮、不跳位置。", "lighting": "延续左侧窗光和服装亮度。", "sound": "对白和放杯轻响意图；无配乐，必须人工听检。"},
+      "prompt": "接上同一家咖啡馆重逢场景，保持已确认林的身份、深蓝外套和白衬衫。沿用本镜首帧的单人中近景构图，画幅跟随首帧：林坐在桌左侧，杯在右手，明仍在画外右侧约1.6米处。身体朝向桌心，视线看向画外右侧的明，不把身体朝向与视线混为一谈。采用中焦约29°视野作为叙事设计，桌前A侧眼平固定机位，保持轴线。林先将白杯稳稳放到桌左近侧，杯底接触桌面后右手松开；停顿片刻，再说：这次，我想把话说完。右手随后放在桌沿，杯子保持原位置。左侧柔和窗光延续上一镜。声音意图为原文对白、轻微放杯声和咖啡馆环境声，不加配乐。保持微表情克制，杯、手、衣料和光向连续。",
+      "dialogue": ["这次，我想把话说完。"], "requires_accepted_shots": ["S01"],
+      "continuity": {"scene_id": "Cafe", "axis_id": "table_Lin_Ming", "camera_side": "A", "transition_in": "continuous", "start": {
+        "location": "同一咖啡馆窗边木桌", "layout": "窗左、门右后、木桌中心原点", "light_direction": "画面左侧窗光",
+        "characters": {
+          "Lin": {"visible": true, "position_m": [-0.8,0,0], "body_facing": "桌心", "gaze": "明", "screen_side": "left", "appearance_state": "深蓝外套白衬衫", "action_state": "坐着持杯", "prop_state": {"Cup": "右手持杯"}, "emotion": "专注"},
+          "Ming": {"visible": false, "position_m": [0.8,0,0], "body_facing": "桌心", "gaze": "林", "screen_side": "offscreen", "appearance_state": "灰色外套", "action_state": "站定", "prop_state": {}, "emotion": "谨慎"}
+        }
+      }, "end": {
+        "location": "同一咖啡馆窗边木桌", "layout": "窗左、门右后、木桌中心原点", "light_direction": "画面左侧窗光",
+        "characters": {
+          "Lin": {"visible": true, "position_m": [-0.8,0,0], "body_facing": "桌心", "gaze": "明", "screen_side": "left", "appearance_state": "深蓝外套白衬衫", "action_state": "杯已放下右手桌沿", "prop_state": {"Cup": "桌左近侧"}, "emotion": "坦诚"},
+          "Ming": {"visible": false, "position_m": [0.8,0,0], "body_facing": "桌心", "gaze": "林", "screen_side": "offscreen", "appearance_state": "灰色外套", "action_state": "站定", "prop_state": {}, "emotion": "谨慎"}
+        }
+      }}
+    },
+    {
+      "id": "S03", "revision": 1, "duration": 3,
+      "intent": "明听完后的细小反应，不新增对白。",
+      "generation": {"action": "reference-video", "model": "kling-4.5-preview", "resolution": "1080p", "prompt_mode": "director", "aspect_ratio": "16:9", "references": [
+        {"asset_id": "Ming", "id": "ming", "role": "明的身份与服装", "type": "refer_image"}, {"asset_id": "Cafe", "id": "cafe", "role": "咖啡馆空间地标", "type": "refer_image"}
+      ]},
+      "nine": {"context": "接上林的坦诚开口，明消化听到的话。", "format": "反应中近景，单镜头生产单元。", "staging": "明在桌右侧0.8米处，林画外左侧，杯留桌左近侧；不把角色位置镜像。", "optics": "中长焦约18°视野压缩背景以集中反应。", "camera": "桌前A侧看向明，眼平固定机位，不越轴。", "action": "明先看着林，吸一口气后轻点头，无新增对白。", "physics": "呼吸和衣料有细微惯性，桌杯不变。", "lighting": "左侧窗光延续，不随切镜反向。", "sound": "轻微呼吸和咖啡馆环境声意图；不加配乐、不添对白。"},
+      "prompt": "同一家咖啡馆，接上林放杯后坦诚开口的状态。\n@ming 用于明的身份与服装，保持已确认外观和灰色外套。\n@cafe 用于咖啡馆空间地标，只保持窗左、门右后的关系，不把全景素材直接作为本镜构图。\n明站在桌右侧，林在画外左侧约1.6米处，白杯留在桌左近侧。本镜首帧只呈现明的中近景，身体仍朝桌心，视线朝画面左侧的林。16:9单镜头，约18°中长焦视野让背景退后，桌前A侧眼平固定机位，不越轴、不镜像人物。明认真听着，吸一口气后轻轻点头，情绪从谨慎变为愿意倾听，不新增对白。呼吸、衣料、桌杯接触符合物理。延续左侧柔和窗光。声音意图为细微呼吸和咖啡馆环境声，不加配乐，不产生额外人声。",
+      "dialogue": [], "requires_accepted_shots": ["S02"],
+      "continuity": {"scene_id": "Cafe", "axis_id": "table_Lin_Ming", "camera_side": "A", "transition_in": "continuous", "start": {
+        "location": "同一咖啡馆窗边木桌", "layout": "窗左、门右后、木桌中心原点", "light_direction": "画面左侧窗光",
+        "characters": {
+          "Lin": {"visible": false, "position_m": [-0.8,0,0], "body_facing": "桌心", "gaze": "明", "screen_side": "offscreen", "appearance_state": "深蓝外套白衬衫", "action_state": "杯已放下右手桌沿", "prop_state": {"Cup": "桌左近侧"}, "emotion": "坦诚"},
+          "Ming": {"visible": true, "position_m": [0.8,0,0], "body_facing": "桌心", "gaze": "林", "screen_side": "right", "appearance_state": "灰色外套", "action_state": "站定", "prop_state": {}, "emotion": "谨慎"}
+        }
+      }, "end": {
+        "location": "同一咖啡馆窗边木桌", "layout": "窗左、门右后、木桌中心原点", "light_direction": "画面左侧窗光",
+        "characters": {
+          "Lin": {"visible": false, "position_m": [-0.8,0,0], "body_facing": "桌心", "gaze": "明", "screen_side": "offscreen", "appearance_state": "深蓝外套白衬衫", "action_state": "杯已放下右手桌沿", "prop_state": {"Cup": "桌左近侧"}, "emotion": "坦诚"},
+          "Ming": {"visible": true, "position_m": [0.8,0,0], "body_facing": "桌心", "gaze": "林", "screen_side": "right", "appearance_state": "灰色外套", "action_state": "轻点头", "prop_state": {}, "emotion": "愿意倾听"}
+        }
+      }}
+    }
+  ]
+}

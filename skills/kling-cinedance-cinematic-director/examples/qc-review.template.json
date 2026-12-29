@@ -1,0 +1,33 @@
+{
+  "reviewer": "",
+  "reviewed_at": "",
+  "method": "human_view_and_listen",
+  "revision": 1,
+  "media_sha256": "",
+  "spec_sha256": "",
+  "checks": {
+    "context": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "填写实际叙事/情绪观察，不可直接用模板验收"}]},
+    "format": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "填写实际单元/内部切镜观察"}]},
+    "staging": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "填写首帧、地标、人物距离和前中后景观察"}]},
+    "optics": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "填写实际透视、景深和叙事适配，不以文字角度当保证"}]},
+    "camera": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "填写机位和轴线观察"}]},
+    "action": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "填写动作先后与反应观察"}]},
+    "physics": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "填写手、道具、接触和惯性观察"}]},
+    "lighting": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "填写实际光向和明暗观察"}]},
+    "sound": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "填写实际听检：对白原文、重复人声/配乐、声音意图与缺陷"}]},
+    "source_identity": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "对照用户已确认源图/事实，记录身份、造型及关键保持项"}]}
+  },
+  "junction_before": {
+    "from_shot": "S01", "to_shot": "S02", "from_revision": 1, "to_revision": 1,
+    "from_media_sha256": "", "to_media_sha256": "", "out_time_seconds": 0, "in_time_seconds": 0,
+    "checks": {
+      "identity": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "记录双镜身份/服装一致性"}]},
+      "screen_direction": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "记录轴线和运动屏幕方向"}]},
+      "eyeline": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "记录视线匹配"}]},
+      "light_direction": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "记录接点光向"}]},
+      "action_prop": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "记录动作/杯子等道具状态"}]},
+      "emotion": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "记录情绪衔接"}]},
+      "space": {"result": "failed", "evidence": [{"time_seconds": 0, "note": "记录空间地标、距离和位置"}]}
+    }
+  }
+}

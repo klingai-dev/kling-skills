@@ -1,0 +1,15 @@
+{
+  "kind": "manual_account_record",
+  "reviewer": "",
+  "reviewed_at": "",
+  "evidence": [],
+  "state_sha256": "",
+  "credential_sha256": "",
+  "region": "cn",
+  "task_id": "",
+  "external_task_id": "",
+  "actual_body": {},
+  "media_sha256": "",
+  "output_id": "",
+  "output_url": ""
+}
