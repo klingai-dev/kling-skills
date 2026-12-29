@@ -2,7 +2,7 @@
 
 **可灵4.5 / Kling4.5 抢先体验！！！** Turn a prompt or a pair of keyframes into a video with [Kling 4.5 AI Video Generator](skills/kling-4-5-video/SKILL.md). 用文字、图片或首尾帧生成视频，先看 480p 样片，满意后再转 1080p 正片。
 
-[Creative Asset Studio 2.0.1 · 创作资产工作室](https://github.com/klingai-dev/kling-skills/releases/tag/kling-asset-production-master-v2.0.1) · [Symmetrical short films 2.0.0 · 韦斯安德森风对称短片](https://github.com/klingai-dev/kling-skills/releases/tag/kling-wes-anderson-film-v2.0.0) · [Manga 1.4.0 · 八种日漫画风与图生视频](https://github.com/klingai-dev/kling-skills/releases/tag/kling-clamp-manga-v1.4.0) · [Music Video 2.2.0 · 多类型 MV 与歌词视频](https://github.com/klingai-dev/kling-skills/releases/tag/kling-music-video-v2.2.0) · [78 individual ZIPs · 78 款独立安装包](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Download index · 按名称下载](DOWNLOADS.md)
+[Industrial Product Commercial 2.0.0 · 工业产品宣传片](https://github.com/klingai-dev/kling-skills/releases/tag/kling-industrial-product-commercial-v2.0.0) · [Creative Asset Studio 2.0.1 · 创作资产工作室](https://github.com/klingai-dev/kling-skills/releases/tag/kling-asset-production-master-v2.0.1) · [Symmetrical short films 2.0.0 · 韦斯安德森风对称短片](https://github.com/klingai-dev/kling-skills/releases/tag/kling-wes-anderson-film-v2.0.0) · [Manga 1.4.0 · 八种日漫画风与图生视频](https://github.com/klingai-dev/kling-skills/releases/tag/kling-clamp-manga-v1.4.0) · [Music Video 2.2.0 · 多类型 MV 与歌词视频](https://github.com/klingai-dev/kling-skills/releases/tag/kling-music-video-v2.2.0) · [78 individual ZIPs · 78 款独立安装包](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Download index · 按名称下载](DOWNLOADS.md)
 
 ## Quick start · 安装可灵4.5 AI视频生成工作室
 
@@ -58,9 +58,9 @@ Planning and local request previews create no paid tasks. A 480p video draft and
 </details>
 
 <details>
-<summary>Products & advertising · 电商与广告 (12)</summary>
+<summary>Products & advertising · 电商与广告 (13)</summary>
 
-[kling-three-shot-ad](skills/kling-three-shot-ad/SKILL.md) · [kling-ecommerce-video-maker](skills/kling-ecommerce-video-maker/SKILL.md) · [kling-one-shot-ad-film](skills/kling-one-shot-ad-film/SKILL.md) · [kling-product-multiview-sheet](skills/kling-product-multiview-sheet/SKILL.md) · [kling-product-scene-set](skills/kling-product-scene-set/SKILL.md) · [kling-product-ugc-video](skills/kling-product-ugc-video/SKILL.md) · [kling-product-video-script-gen](skills/kling-product-video-script-gen/SKILL.md) · [kling-product-voiceover-video](skills/kling-product-voiceover-video/SKILL.md) · [product-photoshoot](skills/product-photoshoot/SKILL.md) · [kling-marketplace-cards](skills/kling-marketplace-cards/SKILL.md) · [kling-brand-mascot](skills/kling-brand-mascot/SKILL.md) · [kling-brand-tvc-ad](skills/kling-brand-tvc-ad/SKILL.md)
+[kling-industrial-product-commercial](skills/kling-industrial-product-commercial/SKILL.md) · [kling-three-shot-ad](skills/kling-three-shot-ad/SKILL.md) · [kling-ecommerce-video-maker](skills/kling-ecommerce-video-maker/SKILL.md) · [kling-one-shot-ad-film](skills/kling-one-shot-ad-film/SKILL.md) · [kling-product-multiview-sheet](skills/kling-product-multiview-sheet/SKILL.md) · [kling-product-scene-set](skills/kling-product-scene-set/SKILL.md) · [kling-product-ugc-video](skills/kling-product-ugc-video/SKILL.md) · [kling-product-video-script-gen](skills/kling-product-video-script-gen/SKILL.md) · [kling-product-voiceover-video](skills/kling-product-voiceover-video/SKILL.md) · [product-photoshoot](skills/product-photoshoot/SKILL.md) · [kling-marketplace-cards](skills/kling-marketplace-cards/SKILL.md) · [kling-brand-mascot](skills/kling-brand-mascot/SKILL.md) · [kling-brand-tvc-ad](skills/kling-brand-tvc-ad/SKILL.md)
 
 </details>
 

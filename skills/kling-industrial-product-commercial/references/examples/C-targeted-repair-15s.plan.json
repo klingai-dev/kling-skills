@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "product_id": "CASE_C_PENDING",
+  "product_name": "待从原项目复制真实产品名",
+  "facts": [
+    {
+      "fact_id": "C-F01", "label": "已确认产品外观",
+      "value": "待从真实原计划复制已核对的外观事实及来源，不凭模板声明已确认",
+      "status": "unknown",
+      "source": {"kind": "product_image", "path": "待用户填入/原项目真实产品图.png", "note": "原计划的事实与来源应原样保留；模板未核对任何媒体"}
+    },
+    {
+      "fact_id": "C-F02", "label": "失败镜头需保持的接口数量与位置",
+      "value": "待从真实资料逐项复制接口数量、位置和形状，不预设数量",
+      "status": "unknown",
+      "source": {"kind": "product_image", "path": "待用户填入/原项目真实接口图.png", "note": "仅针对C02接口变形返修；缺证据先补资料"}
+    }
+  ],
+  "claims": [],
+  "coverage": [{"view": "front", "path": "待用户填入/原项目真实产品图.png"}],
+  "shots": [
+    {
+      "shot_id": "C01", "category": "appearance", "duration": 5,
+      "claim_ids": [], "required_fact_ids": ["C-F01"],
+      "prompt_file": "待用户填入/原项目提示词/C01-v1.txt", "first_frame": "待用户填入/原项目真实产品图.png",
+      "note": "实际使用时从原计划保留真实state/file/qc；若确为passed，则本次不重新生成。模板未填写任何虚假QC或文件"
+    },
+    {
+      "shot_id": "C02", "category": "detail", "duration": 5,
+      "claim_ids": [], "required_fact_ids": ["C-F01", "C-F02"],
+      "prompt_file": "待用户填入/返修提示词/C02-v2.txt", "first_frame": "待用户填入/原项目真实接口图.png",
+      "note": "唯一允许新预览的失败镜头；先查原state，再依真实QC记录接口变形；新版本不得沿用旧QC"
+    },
+    {
+      "shot_id": "C03", "category": "appearance", "duration": 5,
+      "claim_ids": [], "required_fact_ids": ["C-F01"],
+      "prompt_file": "待用户填入/原项目提示词/C03-v1.txt", "first_frame": "待用户填入/原项目真实产品图.png",
+      "note": "从原计划保留真实state/file/qc；若确为passed不重提，返修后只复核时间线受影响部分"
+    }
+  ],
+  "total_duration": 15
+}

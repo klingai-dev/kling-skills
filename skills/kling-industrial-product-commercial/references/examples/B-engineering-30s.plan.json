@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "product_id": "CASE_B_PENDING",
+  "product_name": "工业设备（待用户填写真实名称）",
+  "facts": [
+    {
+      "fact_id": "B-F01", "label": "外观与多视角一致性",
+      "value": "待核对同一型号正面、侧面、背面，记录真实轮廓与接口",
+      "status": "unknown",
+      "source": {"kind": "product_image", "path": "待用户填入/同型号产品图目录", "note": "这是待填模板，不声称已收到或验证图片"}
+    },
+    {
+      "fact_id": "B-F02", "label": "模块清单、层位与拆解方向",
+      "value": "待从真实工程拆解资料逐项录入；禁止默认推断电源、温控或主板层位",
+      "status": "unknown",
+      "source": {"kind": "technical_document", "path": "待用户填入/工程拆解资料.pdf", "note": "待填写对应型号及页/章节；资料实际核对或获得明确结构确认前不得改为confirmed"}
+    },
+    {
+      "fact_id": "B-F03", "label": "PCB布局与连接",
+      "value": "待核对真实主板图片/工程文件中的芯片布局、连接与允许展示范围",
+      "status": "unknown",
+      "source": {"kind": "technical_document", "path": "待用户填入/主板资料.pdf", "note": "不得依据外壳图推定内部；当前unknown会阻止PCB镜头就绪"}
+    },
+    {
+      "fact_id": "B-F04", "label": "功能路径与输入输出关系",
+      "value": "待从用户真实说明书核对，未确认前无性能主张",
+      "status": "unknown",
+      "source": {"kind": "technical_document", "path": "待用户填入/功能说明书.pdf", "note": "确认后才能新增有依据的claim；说明图形不能冒充实测"}
+    }
+  ],
+  "claims": [],
+  "coverage": [
+    {"view": "front", "path": "待用户填入/正面.png"},
+    {"view": "side", "path": "待用户填入/侧面.png"},
+    {"view": "rear", "path": "待用户填入/背面.png"},
+    {"view": "detail", "path": "待用户填入/接口细节.png"}
+  ],
+  "shots": [
+    {
+      "shot_id": "B01", "category": "appearance", "duration": 5,
+      "claim_ids": [], "required_fact_ids": ["B-F01"],
+      "prompt_file": "待用户填入/已确认提示词/B01-v1.txt", "first_frame": "待用户填入/正面.png", "orbit_degrees": 45,
+      "note": "首先只预览这一条5秒代表镜头；预览不是提交，人工QC通过后才展开其余镜头"
+    },
+    {
+      "shot_id": "B02", "category": "detail", "duration": 5,
+      "claim_ids": [], "required_fact_ids": ["B-F01"],
+      "prompt_file": "待用户填入/已确认提示词/B02-v1.txt", "first_frame": "待用户填入/接口细节.png",
+      "note": "接口与材质外观特写，真实数量、位置和形状优先"
+    },
+    {
+      "shot_id": "B03", "category": "exploded", "duration": 5,
+      "claim_ids": [], "required_fact_ids": ["B-F02"],
+      "prompt_file": "待用户填入/已确认提示词/B03-v1.txt", "first_frame": "待用户填入/经确认的结构首帧.png",
+      "note": "B-F02全部确认且工程来源实际可查后才可生成；默认模板应被商业门禁阻止"
+    },
+    {
+      "shot_id": "B04", "category": "pcb", "duration": 5,
+      "claim_ids": [], "required_fact_ids": ["B-F03"],
+      "prompt_file": "待用户填入/已确认提示词/B04-v1.txt", "first_frame": "待用户填入/真实主板.png",
+      "note": "无真实内部资料不得生成；不让科技粒子虚构电路功能"
+    },
+    {
+      "shot_id": "B05", "category": "function", "duration": 5,
+      "claim_ids": [], "required_fact_ids": ["B-F04"],
+      "prompt_file": "待用户填入/已确认提示词/B05-v1.txt", "first_frame": "待用户填入/正面.png",
+      "note": "确认输入输出后再编写功能原理示意；性能文字须新增confirmed事实与claim，不凭流光强度暗示性能"
+    },
+    {
+      "shot_id": "B06", "category": "appearance", "duration": 5,
+      "claim_ids": [], "required_fact_ids": ["B-F01"],
+      "prompt_file": "待用户填入/已确认提示词/B06-v1.txt", "first_frame": "待用户填入/正面.png", "orbit_degrees": 0,
+      "note": "稳定产品收尾，产品名可用独立字幕；任意品牌Logo/图形只用真实素材并通过额外实际工具叠加，本包不自动制作标题卡"
+    }
+  ],
+  "total_duration": 30
+}

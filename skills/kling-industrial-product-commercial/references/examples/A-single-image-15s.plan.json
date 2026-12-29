@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "product_id": "CASE_A_PENDING",
+  "product_name": "无线模块（案例名称，待用户确认全称）",
+  "facts": [
+    {
+      "fact_id": "A-F01",
+      "label": "唯一产品图的可见面与轮廓",
+      "value": "待用户提供清晰产品图后按实际可见面记录；不推定背面",
+      "status": "unknown",
+      "source": {"kind": "product_image", "path": "待用户填入/产品可见面.png", "note": "仅为素材占位路径；须核对型号、可见面、轮廓与材质外观后才可改为confirmed"}
+    },
+    {
+      "fact_id": "A-F02",
+      "label": "可见接口数量与位置",
+      "value": "待用户提供图后逐一计数与定位，不预填接口规格或性能",
+      "status": "unknown",
+      "source": {"kind": "product_image", "path": "待用户填入/产品可见面.png", "note": "须用实际图片核对；图片不清则维持unknown并调整为不依赖该细节的方案"}
+    }
+  ],
+  "claims": [],
+  "coverage": [{"view": "front", "path": "待用户填入/产品可见面.png"}],
+  "shots": [
+    {
+      "shot_id": "A01", "category": "appearance", "duration": 5,
+      "claim_ids": [], "required_fact_ids": ["A-F01"],
+      "prompt_file": "待用户填入/已确认提示词/A01-v1.txt",
+      "first_frame": "待用户填入/产品可见面.png", "orbit_degrees": 0,
+      "note": "正面或实际可见面缓推，只给方案；不能主动生成、查账号或露出背面"
+    },
+    {
+      "shot_id": "A02", "category": "detail", "duration": 5,
+      "claim_ids": [], "required_fact_ids": ["A-F01", "A-F02"],
+      "prompt_file": "待用户填入/已确认提示词/A02-v1.txt",
+      "first_frame": "待用户填入/产品可见面.png", "orbit_degrees": 0,
+      "note": "可见接口微距，接口数与位置为人工QC重点；没有图则不生成"
+    },
+    {
+      "shot_id": "A03", "category": "appearance", "duration": 5,
+      "claim_ids": [], "required_fact_ids": ["A-F01"],
+      "prompt_file": "待用户填入/已确认提示词/A03-v1.txt",
+      "first_frame": "待用户填入/产品可见面.png", "orbit_degrees": 0,
+      "note": "保持可见面稳定展示；可按用户选择独立字幕/产品信息，不配旁白；任意Logo或品牌片尾卡需额外实际编辑工具"
+    }
+  ],
+  "total_duration": 15
+}

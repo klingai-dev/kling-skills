@@ -1,0 +1,140 @@
+# Modified 2026-12-27: scoped, per-credential evidence for choosing Kling 4.5 Preview.
+"""Per-credential, per-operation evidence for choosing Kling 4.5 Preview.
+
+No remote probing, no log of API responses, and no access based on login alone.
+Evidence is only recorded from the response of an already approved real creation.
+A dry run, a preview file or a receipt never counts as evidence.
+"""
+import hashlib
+import hmac
+import json
+import os
+import stat
+import time
+
+import account
+import jobs
+
+ACTIONS = ("text-video", "animate")
+MAX_AGE = 900
+HOST_FIELD = "KLING_45_ACCESS"
+MODEL = "kling-4.5-preview"
+
+
+class ResourceDenied(Exception):
+    """The requested resource returned Kling business code 1103."""
+
+
+def _secret(identity, action):
+    key, source = identity
+    scope = json.dumps([account.USER_AGENT, "cn", MODEL, source, action],
+                       separators=(",", ":")).encode()
+    return hmac.new(key.encode(), scope, "sha256").hexdigest()
+
+
+def _dir():
+    return account.config_dir() / "access45"
+
+
+def _path(secret):
+    return _dir() / ("evidence-" + secret[:32] + ".json")
+
+
+def _tag(secret, when, status):
+    return hmac.new(secret.encode(), f"{when}:{status}".encode(), hashlib.sha256).hexdigest()
+
+
+def _recent(secret, now):
+    path = _path(secret)
+    if _dir().is_symlink() or path.is_symlink():
+        return None
+    try:
+        meta = path.lstat()
+    except FileNotFoundError:
+        return None
+    if (not stat.S_ISREG(meta.st_mode) or meta.st_size > 512
+            or (os.name != "nt" and (meta.st_uid != os.getuid() or meta.st_mode & 0o077))):
+        raise ValueError()
+    record = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(record, dict):
+        raise ValueError()
+    when, status = record.get("time"), record.get("state")
+    if (type(when) is not int or status not in ("granted", "denied", "unknown")
+            or not hmac.compare_digest(_tag(secret, when, status), record.get("tag", ""))):
+        raise ValueError()
+    return (when, status) if 0 <= now - when < MAX_AGE else None
+
+
+def remember(identity, region, action, status):
+    """Use only the response of an already approved real creation, never a receipt file."""
+    if (not identity or not identity[0] or region != "cn" or action not in ACTIONS
+            or status not in ("granted", "denied", "unknown")):
+        return
+    try:
+        secret = _secret(identity, action)
+        path = _path(secret)
+        _dir().mkdir(parents=True, exist_ok=True, mode=0o700)
+        with jobs.state_lock(path):
+            if path.is_symlink():
+                return
+            when = int(time.time())
+            jobs.save(path, {"time": when, "state": status, "tag": _tag(secret, when, status)})
+            if os.name != "nt":
+                os.chmod(path, 0o600)
+    except (OSError, ValueError, TypeError, RuntimeError):
+        # Optional cache failure must never cause a second submission or hide a task ID.
+        return
+
+
+def _host(raw, identity, action, now):
+    """Optional contract with a trusted host, not a Kling API response."""
+    if not raw or len(raw) > 2048:
+        return None
+    obj = json.loads(raw)
+    if not isinstance(obj, dict) or obj.get("region") != "cn":
+        return None
+    when, allowed = obj.get("checked_at"), obj.get(action)
+    if (type(when) is not int or not 0 <= now - when < MAX_AGE or type(allowed) is not bool
+            or not hmac.compare_digest(jobs.key_hash(identity[0]), obj.get("key_sha256", ""))):
+        return None
+    return when, "granted" if allowed else "denied"
+
+
+def check(identity, region, action):
+    if region != "cn" or action not in ACTIONS:
+        return "unsupported", "region_or_action"
+    if not identity or not identity[0]:
+        return "unknown", "no_identity"
+    now = int(time.time())
+    try:
+        recent = _recent(_secret(identity, action), now)
+        if HOST_FIELD in os.environ:
+            host = _host(os.environ[HOST_FIELD], identity, action, now)
+            if not host:
+                return "unknown", "unverified_host"
+            # A denial takes priority over an earlier or concurrent host grant.
+            if host[1] == "denied" or not recent or recent[1] == "granted" or host[0] > recent[0]:
+                return host[1], "host"
+        if recent:
+            return recent[1], "recent_response"
+    except (OSError, TypeError, ValueError, RuntimeError):
+        return "unknown", "unverified"
+    return "unknown", "no_evidence"
+
+
+def selection(args, region, identity):
+    """No permission evidence ever selects a cheaper/older model implicitly."""
+    if args.action not in ACTIONS:
+        return {"mode": "fixed", "access_45": "not_checked", "reason": "图像和视频改编使用 Kling 4.0。"}
+    requested = getattr(args, "model", None) or "4.5-preview"
+    if requested == "4.0":
+        return {"mode": "explicit", "access_45": "not_checked", "reason": "用户另选 Kling 4.0，须单独确认本次完整预览。"}
+    if requested not in ("4.5", "4.5-preview", MODEL):
+        raise ValueError("本技能默认明确请求 4.5-preview，不提供自动降级。")
+    status, source = check(identity, region, args.action)
+    if status in ("denied", "unsupported"):
+        raise ValueError("当前权限或区域不支持此项 4.5；暂停，不替换模型、不提交。")
+    reason = "本次明确请求 Kling 4.5 Preview。"
+    if status == "unknown":
+        reason += "权限尚未核实；批准后仅提交本模型一次，若 1103 则暂停，不降级。"
+    return {"mode": "explicit", "access_45": status, "source": source, "reason": reason}

@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "工业产品营销视频商业计划结构schema（版本1）",
+  "description": "只检查字段结构。待填路径、事实真实性、跨表引用、总时长求和和实际产物人工QC须另由商业门禁及人工复核完成。模板不能直接提交。",
+  "type": "object",
+  "required": ["schema_version", "product_id", "product_name", "facts", "claims", "coverage", "shots", "total_duration"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "product_id": {"$ref": "#/$defs/id"},
+    "product_name": {"type": "string", "minLength": 1},
+    "facts": {"type": "array", "items": {"$ref": "#/$defs/fact"}, "description": "允许空数组，如不描绘实物、不声明产品性能的纯文生/抽象概念方案；不得通过删除所需事实绕过产品证据门禁。"},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "coverage": {"type": "array", "items": {"$ref": "#/$defs/coverage"}, "description": "允许空数组；使用真实产品视角或大环绕时仍须满足实际材料与覆盖门禁。"},
+    "shots": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/shot"}},
+    "total_duration": {
+      "type": "integer",
+      "minimum": 3,
+      "description": "整数且等于全部shots.duration之和；15/30/60/120/180秒只是常用建议，不是枚举限制。求和由商业校验检查。"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"shots": {"contains": {"required": ["orbit_degrees"], "properties": {"orbit_degrees": {"minimum": 180}}}}},
+        "required": ["shots"]
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "allOf": [
+              {"contains": {"required": ["view"], "properties": {"view": {"const": "front"}}}},
+              {"contains": {"required": ["view"], "properties": {"view": {"const": "side"}}}},
+              {"contains": {"required": ["view"], "properties": {"view": {"const": "rear"}}}}
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "id": {
+      "type": "string", "minLength": 1, "maxLength": 80,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+      "not": {"pattern": "[^A-Za-z0-9_.-]"},
+      "description": "与commercial.py的ID.fullmatch一致：稳定ASCII，1–80字符，字母数字开头，其余仅字母数字/点/下划线/连字符。产品、事实、声明和镜头ID全局唯一性由商业校验检查。"
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind", "path", "note"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "confirmed允许technical_document、user_confirmed_structure、product_document、test_report、user_confirmation、reference_image、product_image、user_parameter、brand_asset；unknown/inferred可留待填种类。工程所需事实仅允许前两种来源。"
+        },
+        "path": {"type": "string", "description": "confirmed须指向真实证据文件或确认记录；unknown/inferred可待填。占位路径只用于未就绪模板。"},
+        "note": {"type": "string", "description": "注明型号、视角、文档页/章节、确认范围及适用条件。"}
+      },
+      "additionalProperties": true
+    },
+    "fact": {
+      "type": "object",
+      "required": ["fact_id", "label", "value", "status", "source"],
+      "properties": {
+        "fact_id": {"$ref": "#/$defs/id"},
+        "label": {"type": "string", "minLength": 1},
+        "value": {
+          "oneOf": [
+            {"type": "string", "minLength": 1, "pattern": "\\S"},
+            {"type": "number"}
+          ],
+          "description": "非空、非全空白文字，或有限int/float；bool不允许。标准JSON不含NaN/Infinity，读取时脚本仍检查数字有限性。"
+        },
+        "status": {"enum": ["confirmed", "inferred", "unknown"]},
+        "source": {"$ref": "#/$defs/source"}
+      },
+      "additionalProperties": true
+    },
+    "claim": {
+      "type": "object",
+      "required": ["claim_id", "text", "fact_ids"],
+      "properties": {
+        "claim_id": {"$ref": "#/$defs/id"},
+        "text": {"type": "string", "minLength": 1},
+        "fact_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"},
+          "description": "每个引用必须实际存在、confirmed、来源可查，且内容支持text；跨表关系不由本schema证明。"
+        }
+      },
+      "additionalProperties": true
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["view", "path"],
+      "properties": {
+        "view": {"enum": ["front", "side", "rear", "detail"]},
+        "path": {"type": "string", "minLength": 1, "description": "对应同一型号的真实视角素材；生成补面不构成证据覆盖。"}
+      },
+      "additionalProperties": true
+    },
+    "shot": {
+      "type": "object",
+      "required": ["shot_id", "category", "duration", "claim_ids", "required_fact_ids"],
+      "properties": {
+        "shot_id": {"$ref": "#/$defs/id"},
+        "category": {"enum": ["appearance", "detail", "function", "exploded", "pcb", "operation"]},
+        "duration": {"type": "integer", "minimum": 3, "maximum": 45},
+        "claim_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "required_fact_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}, "description": "所有类别的所需事实都须confirmed；exploded/pcb还须非空并具有工程来源。"},
+        "prompt_file": {"type": ["string", "null"], "minLength": 1, "description": "非null时须为本镜实际提示词文件路径及版本；占位文件不构成可执行稿。未使用宜省略。"},
+        "first_frame": {"type": ["string", "null"], "minLength": 1, "description": "非null时须为图生路线实际首帧路径；未使用宜省略。"},
+        "state": {"type": "string", "minLength": 1, "description": "原任务实际state记录路径，不是人工填写的成功状态。"},
+        "file": {"type": "string", "minLength": 1, "description": "实际取回且可播放的媒体文件路径；未生成时不得预填。"},
+        "qc": {"$ref": "#/$defs/qc"},
+        "execution": {"type": "object", "description": "record-shot写入的实际任务、模型/路由、文件/设计哈希与实测记录；详见台账，未运行不得伪造。", "additionalProperties": true},
+        "orbit_degrees": {"type": "number", "minimum": 0, "maximum": 360, "description": "镜头计划环绕角度；大于等于180度需实际正面、侧面、背面覆盖。"},
+        "concept_only": {"type": "boolean", "description": "额外风险字段：抽象功能概念示意，不描绘该产品真实内部、不绑定claim，不豁免工程镜头门禁。"},
+        "concept_label": {"type": "string", "description": "概念路线的显著画面标注，须含非实测。"},
+        "note": {"type": "string", "description": "创作目的与人工验收重点；不能替代事实或任务记录。"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"category": {"enum": ["exploded", "pcb"]}}, "required": ["category"]},
+          "then": {"properties": {"required_fact_ids": {"minItems": 1, "description": "商业门禁须逐一确认事实为confirmed，且source.kind为technical_document或user_confirmed_structure。"}}}
+        },
+        {
+          "if": {"properties": {"concept_only": {"const": true}}, "required": ["concept_only"]},
+          "then": {
+            "required": ["concept_label"],
+            "properties": {
+              "category": {"const": "function"},
+              "claim_ids": {"maxItems": 0},
+              "concept_label": {"type": "string", "pattern": "非实测"}
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "qc": {
+      "type": "object",
+      "required": ["decision"],
+      "properties": {
+        "decision": {"enum": ["not_run", "passed", "failed"], "description": "record-shot先写not_run；只有实际人工qc才写passed/failed。"},
+        "reviewer": {"type": "string", "minLength": 1, "pattern": "\\S", "description": "真实人工姓名；脚本拒绝自动/占位身份。not_run不要求此字段。"},
+        "note": {"type": "string", "minLength": 1, "pattern": "\\S", "description": "实际播放并对照资料的核对结论。not_run不要求此字段。"},
+        "file": {"type": "string", "minLength": 1, "description": "人工qc实际绑定的当前媒体文件。"},
+        "file_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "当前媒体内容哈希，脚本生成。"},
+        "task_id": {"type": "string", "minLength": 1, "description": "实际原任务标识，不由业务ID猜测。"},
+        "design_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "镜头级shot_design_sha256的同值别名，不是validate的全局诊断哈希；脚本生成。"},
+        "shot_design_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "本镜设计与共享证据哈希；仅另一镜头修改不废除本镜有效QC。"},
+        "design_scope": {"const": "shot-v1", "description": "镜头级执行绑定版本；delivery要求实际回执和QC均一致，拒绝旧全局绑定。"},
+        "reviewed_ms": {"type": "integer", "minimum": 0, "description": "人工qc记录的实际毫秒时间戳。"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"decision": {"enum": ["passed", "failed"]}}, "required": ["decision"]},
+          "then": {"required": ["reviewer", "note"]}
+        }
+      ],
+      "description": "结构允许not_run及人工结论；实际qc写入reviewer/note/file/file_sha256/task_id/shot_design_sha256/design_sha256/design_scope/reviewed_ms。delivery另检查与当前文件、原任务和设计的真实绑定，schema通过不能代替该检查。",
+      "additionalProperties": true
+    }
+  }
+}
