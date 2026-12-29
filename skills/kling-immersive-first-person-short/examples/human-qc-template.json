@@ -1,0 +1,21 @@
+{
+  "shot_id": "S02",
+  "revision": 1,
+  "human_reviewed": false,
+  "reviewer": {"name": ""},
+  "reviewed_at": "",
+  "media": {"file": "", "sha256": "", "state": "", "task_id": null},
+  "overall": "pending",
+  "dimensions": {
+    "pov": {"result": "pending", "evidence": [], "reason": ""},
+    "space": {"result": "pending", "evidence": [], "reason": ""},
+    "contact": {"result": "pending", "evidence": [], "reason": ""},
+    "identity": {"result": "pending", "evidence": [], "reason": ""},
+    "props": {"result": "pending", "evidence": [], "reason": ""},
+    "sound": {"result": "pending", "evidence": [], "reason": ""},
+    "continuity": {"result": "pending", "evidence": [], "reason": ""},
+    "event": {"result": "pending", "evidence": [], "reason": ""},
+    "facts": {"result": "pending", "evidence": [], "reason": ""}
+  },
+  "template_notice": "EMPTY HUMAN FORM, NOT A PASS. 真实观看后填审阅者、时间、实际文件SHA256和各维度时间点/现象；不得自动补pass。"
+}

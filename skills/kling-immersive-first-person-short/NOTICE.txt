@@ -1,0 +1,28 @@
+可灵AI第一人称POV短片｜沉浸式故事与视频制作 · 2.0.0
+
+程序来源声明（保留相关上游归属）：
+Kling Creative Studio
+
+The device authorization flow and shared account format are adapted from
+kling-effects-video 2.0.1. The generation client and task collection helpers
+are adapted from the Kling open-platform project.
+
+2026-12-07: Updated package identification, image and video request routing,
+task receipts and recovery, and creative workflows for the original release.
+
+2026-12-29: This POV release reuses the inspected B-end generation/account
+helpers from the local kling-asset-production-master release, and changes
+only the required business identity, current official Kling 4.5 flat video
+contract, request review, full receipt/usage persistence, local media checks,
+and independent task/QC tracking. It does not copy assets.py, preview45.py,
+old examples, C-end MCP execution or asset-business workflows. The shared
+PKCE binding endpoints and credential storage contract are preserved.
+
+新增 contract.py、pricing.py 及离线回归；studio/review/jobs/preflight/ledger 等改动
+详见 references/runtime.md 的逐文件 SHA256 与差异。LICENSE.txt 完整保留 Apache
+License, Version 2.0。软件许可不代表取得用户媒体、人物肖像、声音、第三方创作文本
+或商标的使用/再分发权。创作文本及参考素材的权利须单独核实。
+
+本次未查询真实账号、未真实绑定/授权、未上报、未生成付费任务、未发布。
+离线模拟回执和合成色块/音调仅作测试，不是可灵生成结果，也不随发布包打包。
+不包含凭证、设备ID、实际用户媒体、运行state或外部声线克隆/口型功能。

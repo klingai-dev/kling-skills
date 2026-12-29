@@ -1,0 +1,201 @@
+{
+  "schema_version": "2.0.0",
+  "project": {
+    "id": "old-house-pov",
+    "title": "老屋开门",
+    "plan_version": 1,
+    "locked_facts": {
+      "protagonist_pov": "protagonist_eyes",
+      "language": "zh-CN",
+      "aspect_ratio": "16:9",
+      "target_duration": 15,
+      "sound_intention": "保留门响、脚步及环境声；默认无配乐",
+      "music": "none",
+      "story_facts": [
+        "主角来到老屋门前，推开木门，停在门槛内侧。"
+      ],
+      "dialogue": [],
+      "post_text_authorized": false
+    },
+    "note": "三镜十五秒未运行方案示例，不是已经生成或验收的视频。"
+  },
+  "assets": [],
+  "scenes": [
+    {
+      "id": "old_house",
+      "axes": "北=木门与北墙；西=暖光窗；主角由南向北进门",
+      "entrances": "南侧木门入口，门左侧合页，向内开启",
+      "light": "西窗稳定暖光",
+      "landmarks": [
+        "木门",
+        "门槛",
+        "北墙前旧木桌"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "revision": 1,
+      "segment": "老屋开门",
+      "story_job": "确认入口并握住门把",
+      "duration": 5,
+      "scene_id": "old_house",
+      "camera_pov": "protagonist_eyes",
+      "gaze": {
+        "start": "门前的旧木门",
+        "trigger": "看见门把",
+        "path": "视线向右下轻移到门把",
+        "end": "门把与右手接触处"
+      },
+      "body_anchor": {
+        "kind": "hands",
+        "reason": "手与门把交互"
+      },
+      "contact": {
+        "actor": "右手",
+        "object": "木门把",
+        "action": "握住",
+        "feedback": "右手五指合拢握住门把，门把轻微受压"
+      },
+      "visible_event_evidence": [
+        "右手五指合拢握住门把，门把轻微受压"
+      ],
+      "start_state": {
+        "location": "门前一步",
+        "heading": "朝北看木门",
+        "door": "关闭",
+        "hand": "右手放低",
+        "light": "西窗暖光"
+      },
+      "end_state": {
+        "location": "门前一步",
+        "heading": "朝北看木门",
+        "door": "关闭",
+        "hand": "右手握住门把",
+        "light": "西窗暖光"
+      },
+      "refs": [],
+      "input": {
+        "mode": "text"
+      },
+      "negative_locks": [
+        "不展示主角正脸、全身或背影",
+        "不以声音替代开门的可见运动"
+      ],
+      "output": {
+        "status": "planned",
+        "task_id": null,
+        "file": null,
+        "qc": null
+      }
+    },
+    {
+      "id": "S02",
+      "revision": 1,
+      "segment": "老屋开门",
+      "story_job": "推开木门看见门内",
+      "duration": 5,
+      "scene_id": "old_house",
+      "camera_pov": "protagonist_eyes",
+      "gaze": {
+        "start": "门把接触处",
+        "trigger": "木门受推开始转动",
+        "path": "随门打开抬眼看向屋内",
+        "end": "门内地板"
+      },
+      "body_anchor": {
+        "kind": "hands",
+        "reason": "手与门把交互"
+      },
+      "contact": {
+        "actor": "右手",
+        "object": "木门把",
+        "action": "向内推门并松手",
+        "feedback": "门扇绕左侧合页向内转动，门口缝隙扩大露出地板"
+      },
+      "visible_event_evidence": [
+        "门扇绕左侧合页向内转动，门口缝隙扩大露出地板"
+      ],
+      "start_state": {
+        "location": "门前一步",
+        "heading": "朝北看木门",
+        "door": "关闭",
+        "hand": "右手握住门把",
+        "light": "西窗暖光"
+      },
+      "end_state": {
+        "location": "门前一步",
+        "heading": "朝北看门内",
+        "door": "向内开启",
+        "hand": "右手离开门把",
+        "light": "西窗暖光"
+      },
+      "refs": [],
+      "input": {
+        "mode": "text"
+      },
+      "negative_locks": [
+        "不展示主角正脸、全身或背影",
+        "不以声音替代开门的可见运动"
+      ],
+      "output": {
+        "status": "planned",
+        "task_id": null,
+        "file": null,
+        "qc": null
+      }
+    },
+    {
+      "id": "S03",
+      "revision": 1,
+      "segment": "老屋开门",
+      "story_job": "跨过门槛停下确认屋内",
+      "duration": 5,
+      "scene_id": "old_house",
+      "camera_pov": "protagonist_eyes",
+      "gaze": {
+        "start": "门内地板",
+        "trigger": "跨过门槛站稳",
+        "path": "缓慢抬眼看向北墙前的桌面",
+        "end": "北墙前桌面"
+      },
+      "body_anchor": {
+        "kind": "none",
+        "reason": "抬眼确认空间，无需身体入画"
+      },
+      "contact": null,
+      "visible_event_evidence": [
+        "门槛从视野下缘经过，前景地板接近后停止移动"
+      ],
+      "start_state": {
+        "location": "门前一步",
+        "heading": "朝北看门内",
+        "door": "向内开启",
+        "hand": "右手离开门把",
+        "light": "西窗暖光"
+      },
+      "end_state": {
+        "location": "门槛内侧",
+        "heading": "朝北看屋内桌面",
+        "door": "向内开启",
+        "hand": "右手放低",
+        "light": "西窗暖光"
+      },
+      "refs": [],
+      "input": {
+        "mode": "text"
+      },
+      "negative_locks": [
+        "不展示主角正脸、全身或背影",
+        "不以声音替代开门的可见运动"
+      ],
+      "output": {
+        "status": "planned",
+        "task_id": null,
+        "file": null,
+        "qc": null
+      }
+    }
+  ]
+}

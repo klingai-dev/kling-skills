@@ -1,0 +1,10 @@
+{
+  "name": "kling-immersive-first-person-short",
+  "slug": "kling-immersive-first-person-short",
+  "displayName": "可灵AI第一人称POV短片｜沉浸式故事与视频制作",
+  "user_agent_name": "kling-immersive-first-person-short",
+  "skillId": "kling-immersive-first-person-short",
+  "version": "2.0.0",
+  "skillVersion": "2.0.0",
+  "channel": "github"
+}
