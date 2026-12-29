@@ -1,0 +1,12 @@
+{
+  "fingerprint": "",
+  "reviewer": "",
+  "checks": {
+    "people_costume": "pending",
+    "motion_direction": "pending",
+    "light": "pending",
+    "medium_direction": "pending",
+    "landmarks": "pending"
+  },
+  "notes": []
+}

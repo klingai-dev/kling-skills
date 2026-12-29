@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "chain": [
+    "创意／参考",
+    "世界设定与主场景",
+    "主镜试样",
+    "分镜与关键帧",
+    "视频镜头",
+    "连续性检查",
+    "剪辑验收",
+    "指定镜头返修"
+  ],
+  "revision": 1,
+  "brief": {
+    "theme": "",
+    "references": [],
+    "rendering": "realistic",
+    "density": "elegant",
+    "sound": "environment",
+    "spec": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24
+    },
+    "myth_sources": []
+  },
+  "world": {
+    "realm": "",
+    "law": "",
+    "terrain": "",
+    "scale": "",
+    "culture": "",
+    "motif": "",
+    "avoid": "",
+    "overlay": ""
+  },
+  "space": {
+    "camera_position": "",
+    "pressure_side": "",
+    "overflow_edges": [],
+    "architecture_anchors": [],
+    "rhythm": "",
+    "anomaly": "",
+    "people_count": 1,
+    "people_position_action": "",
+    "negative_space": "",
+    "anchors": [],
+    "light_material": ""
+  },
+  "pilot_shot": "S01",
+  "shots": [
+    {
+      "id": "S01",
+      "version": 1,
+      "facts": {},
+      "duration": 5,
+      "camera_motion": "",
+      "environment_layers": [],
+      "references": [],
+      "continuity": {
+        "people_costume": "",
+        "motion_direction": "",
+        "light": "",
+        "medium_direction": "",
+        "landmarks": ""
+      }
+    }
+  ],
+  "assets": {},
+  "approvals": {},
+  "timeline": {
+    "items": [],
+    "sound": "environment",
+    "transition": "cut"
+  },
+  "repairs": [],
+  "exports": []
+}

@@ -1,0 +1,12 @@
+{
+  "sha256": "",
+  "reviewer": "",
+  "checks": {
+    "world_structure": "pending",
+    "composition": "pending",
+    "people": "pending",
+    "motion": "pending",
+    "sound": "pending"
+  },
+  "notes": []
+}
