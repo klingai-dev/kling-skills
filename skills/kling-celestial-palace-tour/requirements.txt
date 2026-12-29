@@ -1,0 +1,4 @@
+# Python 3.9+; use existing system ffmpeg, or optionally this binary distribution.
+# Node.js 18+ only for explicit device binding. No automatic installation.
+# imageio-ffmpeg>=0.5
+# Pillow>=10
