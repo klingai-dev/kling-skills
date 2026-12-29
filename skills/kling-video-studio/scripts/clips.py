@@ -61,8 +61,8 @@ def normalize(binary, path, info, size, audio, dest):
     args = input_args(path)
     if audio and not info["has_audio"]:
         args += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
-    args += ["-map", "0:V:0", "-vf", f"scale={w}:{h}:force_original_aspect_ratio=decrease,"
-             f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p",
+    args += ["-map", "0:V:0", "-vf", f"fps=30,scale={w}:{h}:force_original_aspect_ratio=decrease,"
+             f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p",
              "-c:v", "libx264", "-crf", "18", "-preset", "fast"]
     if audio:
         audio_input = "0:a:0" if info["has_audio"] else "1:a:0"

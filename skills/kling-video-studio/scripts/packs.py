@@ -1,4 +1,5 @@
 """Read-only Kling resource pack observations. No purchase or inference requests."""
+import client_checks
 import json
 import re
 import time
@@ -35,7 +36,9 @@ def fetch(region, key, start, end):
             with request.build_opener(account.NoRedirect()).open(req, timeout=12) as response:
                 obj = json.load(response)
         except error.HTTPError as exc:
-            if exc.code in (401, 403):
+            if exc.code == 401:
+                raise PermissionError("资源包授权失败。"+client_checks.unauthorized(exc,key)) from None
+            if exc.code == 403:
                 raise PermissionError("资源包查询未授权，请核对账号。") from None
             raise OSError("资源包查询暂不可用") from None
     data = obj.get("data") if isinstance(obj, dict) else None
@@ -130,3 +133,5 @@ def inspect(rows, media, model, since, needed, now):
     else:
         result["status"] = "quantity_pending"
     return result
+
+# Modified: release, approval and request safeguards.

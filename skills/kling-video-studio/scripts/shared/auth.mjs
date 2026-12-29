@@ -63,3 +63,4 @@ export function getSkillUserAgent(options = {}) {
   const host = detectAgentHost(options);
   return `${base} (${host ? `host=${host}; ` : ''}channel=${resolveDistributionChannel()})`;
 }
+

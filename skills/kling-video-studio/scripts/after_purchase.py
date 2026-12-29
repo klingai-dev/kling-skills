@@ -248,6 +248,8 @@ def run(args):
 
     key, current = context(marker)
     if args.command == "recover":
+        if not getattr(args,"confirm_resume",False):
+            raise ValueError("需用户明确继续原任务。")
         with jobs.state_lock(path):
             ref = indexed(pointer(marker),key)
             ctx = previous()
@@ -358,6 +360,7 @@ def main():
         if action != "cancel":
             cmd.add_argument("--session",required=True)
         if action == "recover":
+            cmd.add_argument("--confirm-resume", action="store_true", required=True)
             cmd.add_argument("--handle",required=True)
         if action == "authorize":
             cmd.add_argument("--approve-once",required=True)
@@ -384,3 +387,5 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+# Modified: release, approval and request safeguards.

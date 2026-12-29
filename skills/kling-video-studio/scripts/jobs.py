@@ -2,6 +2,7 @@
 # 2026-12-15: P0 security update.
 # Modified 2026-12-15: Kling 4.5 Preview integration and draft workflow.
 """Local receipts and recovery of chargeable Kling generation requests."""
+import client_checks
 import hashlib
 import json
 import os
@@ -117,15 +118,12 @@ def release(state):
 
 
 def assign_task(path,state,row):
-    ext = row.get('external_id') or row.get('external_task_id')
-    if ext and state.get('external_task_id') and str(ext)!=state['external_task_id']:
-        raise ValueError('返回的编号与原请求不符。')
-    status=row.get('status') or 'submitted'
-    if status not in ('submitted','processing','succeeded','failed'):
-        status='submitted'
+    verified = client_checks.match_receipt(state,row,required=False)
+    status=row["status"]
     state.update(task_id=safe_log.identifier(row['id']),status=status)
     save(path,state)
-    release(state)
+    if verified:
+        release(state)
     return state
 
 
@@ -282,3 +280,5 @@ def recover(api, path, key, task_id):
                 raise ValueError("候选任务的媒体类型与原记录不符，请继续核对原单")
             assign_task(path, state, row)
         return state
+
+# Modified: release, approval and request safeguards.

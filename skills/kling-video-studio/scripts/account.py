@@ -1,5 +1,6 @@
 # 2026-12-15: P0 security update.
 """Resolve a shared Kling account and check it without creating a generation task."""
+import client_checks
 import vault
 import json
 import os
@@ -124,7 +125,7 @@ def credential_status(area, key):
             success = True
     except error.HTTPError as exc:
         if exc.code == 401:
-            return "rejected"
+            return client_checks.unauthorized(exc, key)
         # A bare 403/404 or gateway response cannot establish validity.
         if exc.code not in (400, 403, 404):
             return "unknown"
@@ -145,3 +146,7 @@ def credential_status(area, key):
     if success and code in ("0", "200"):
         return "accepted"
     return "unknown"
+
+# Modified for SkillHub client regression: version, authorization and task safeguards.
+
+# Modified: release, approval and request safeguards.

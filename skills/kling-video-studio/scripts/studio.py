@@ -1,5 +1,7 @@
 # Adapted for Kling Video Studio 2.1.2: preserve 4.0 media roles and select compatible 4.5 routes.
 """可灵 AI 视频工作室。生成调用使用可灵开放平台当前账号。"""
+import client_checks
+import re
 import argparse
 import safe_log
 import base64
@@ -44,6 +46,7 @@ def image_value(raw, frame45=False):
     if path.suffix.lower() not in {".png", ".jpg", ".jpeg"} or not 0 < path.stat().st_size <= 30 * 1024**2:
         raise ValueError("本地图片须为 30 MB 以内的 PNG 或 JPEG")
     data = path.read_bytes()
+    client_checks.validate_image(data,path.suffix)
     if not (data.startswith(b"\x89PNG\r\n\x1a\n") or data.startswith(b"\xff\xd8\xff")):
         raise ValueError("本地素材内容不是 PNG 或 JPEG")
     if frame45:
@@ -95,7 +98,19 @@ def build(args, assets=None, *, route=None):
             raise ValueError("单张关键帧最多接受 10 张参考图")
         settings.update(result_type="single", n=1, resolution="2k")
         slots = [("refer_image", f"ref{i}", value) for i, value in enumerate(args.reference, 1)]
+    elif args.action == "multi-image":
+        if not modern or not 1 <= len(args.ref) <= 9:
+            raise ValueError("4.5 多图参考需要 1–9 张有序图片。")
+        ids = [label for label, _ in args.ref]
+        if len(ids) != len(set(ids)) or not all(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,31}", x) for x in ids):
+            raise ValueError("请给每张图唯一的英文标识，字母开头，最多 32 位。")
+        refs = re.findall(r"@([A-Za-z0-9_]+)", prompt)
+        if list(dict.fromkeys(refs)) != ids or len(refs) != prompt.count("@"):
+            raise ValueError("请按提示词首次引用顺序提供图片，逐一检查 @标识 与图片用途。")
+        slots = [("refer_image", label, value) for label, value in args.ref]
     elif args.action == "frames":
+        if modern and (not args.first or args.middle):
+            raise ValueError("4.5 需要首帧，不接收中间帧或单尾帧。")
         if not (args.first or args.last):
             raise ValueError("请提供首帧或尾帧。只有外观参考时用 reference。")
         if args.first:
@@ -144,6 +159,8 @@ def api(region, route, key, body=None):
             obj = json.load(response)
             trial_pricing.check(obj, region, route, body)
     except error.HTTPError as exc:
+        if exc.code == 401:
+            raise ValueError("授权未通过。"+client_checks.unauthorized(exc, key)) from None
         detail = trial_pricing.http_detail(exc)
         trial_pricing.check(detail,region,route,body)
         if exc.code == 403 and route in v45.ROUTES.values() and isinstance(detail,dict) and str(detail.get('code')) == '1103':
@@ -174,6 +191,9 @@ def submit(args):
     args.model_selection = model_access.selection(args, args.region, identity)
     route = v45.choose(args, args.region, ROUTES)
     body = build(args, assets, route=route)
+    if route in v45.ROUTES.values() and getattr(args, "prompt_mode", None) == "precision" and not args.dry_run:
+        if not getattr(args, "precision_verified", False):
+            raise ValueError("请先核实精准模式权限，再加 --precision-verified 重新预览。")
     if not args.dry_run or getattr(args,"bind_first",False) or hasattr(args,"_restoring"):
         purchase.prepare(args,body,route,args.state,account.key_and_source()[0],args.region)
     return review.handle(args, body, assets, route, api, identity=identity)
@@ -182,7 +202,7 @@ def submit(args):
 def collect(args):
     path = jobs.checked_path(args.state)
     state = json.loads(path.read_text(encoding="utf-8"))
-    if state["region"] not in account.HOSTS or state["action"] not in (*ROUTES, v45.DRAFT):
+    if state["region"] not in account.HOSTS or state["action"] not in (*ROUTES, "multi-image", v45.DRAFT):
         raise ValueError("任务记录中的区域或类型无效")
     if state.get("model") == v45.MODEL and state["region"] != "cn":
         raise ValueError("4.5 Preview 仅支持北京区任务。")
@@ -191,8 +211,6 @@ def collect(args):
     key = get_key()
     if state.get('credential_sha256') not in (None,jobs.key_hash(key)):
         raise ValueError('账号已变化，请切回原凭据。')
-    if state.get('task_id') and state.get('guard'):
-        jobs.release(state)
     if state.get("model") == v45.MODEL:
         v45.verify_identity(state, key)
     if args.wait < 0:
@@ -215,11 +233,9 @@ def collect(args):
             if row is None:
                 result = {"task_id": task_id, "status": "not_yet_visible"}
             else:
-                if row.get('external_id') and state.get('external_task_id') and row['external_id']!=state['external_task_id']:
-                    raise ValueError('原任务外部编号不符。')
-                status = row['status']
-                if status not in ('submitted','processing','succeeded','failed'):
-                    raise ValueError('任务状态未知，请只查询原单。')
+                client_checks.match_receipt(state,row)
+                status = row["status"]
+                jobs.release(state)
                 result = {"task_id": task_id, "status": status}
                 if status == "succeeded":
                     media = [m for m in row.get("outputs") or [] if m.get("type") == kind]
@@ -239,6 +255,7 @@ def collect(args):
                         result['download_ready']=True
                     return result
                 if status == "failed":
+                    client_checks.check_timeout(row,task_id)
                     purchase.failed(path,row,state,kind)
                     raise ValueError('生成失败，请在原区域核对任务，未自动重提。')
                 if status not in ("submitted", "processing"):
@@ -250,6 +267,7 @@ def collect(args):
 
 
 def main():
+    client_checks.parse_version(sys.argv,account.USER_AGENT,"--skill-version")
     if purchase.dispatch(submit):
         return
     parser = safe_log.Parser(description=__doc__)
@@ -262,7 +280,7 @@ def main():
     sub=commands.add_parser('reconcile',allow_abbrev=False,help='仅在人工核实原单后解除不明提交保护，不生成')
     sub.add_argument('--state',required=True)
     sub.add_argument('--confirmed-checked',required=True,metavar='TRACKING_ID')
-    for name in (*ROUTES, v45.DRAFT):
+    for name in (*ROUTES, "multi-image", v45.DRAFT):
         sub = commands.add_parser(name, allow_abbrev=False)
         if name != v45.DRAFT:
             sub.add_argument("--prompt-file", required=name != "frames")
@@ -271,6 +289,9 @@ def main():
             sub.add_argument("--draft-id", help="可选，核对原视频产物 ID，不是任务 ID")
         sub.add_argument("--state", required=True, help="每项任务一个固定 JSON 路径")
         purchase.options(sub)
+        sub.add_argument("--max-estimated-units", help="本项允许的最高预估积分")
+        if name in ("text-video","frames","multi-image"):
+            sub.add_argument("--precision-verified", action="store_true", help="已核实本账号的精准模式权限")
         mode = sub.add_mutually_exclusive_group()
         mode.add_argument("--dry-run", action="store_true", help="本地预检，不保存预览编号")
         mode.add_argument("--submit-approved", metavar="REVIEW_ID", help="用户确认本次预览后提交一次")
@@ -279,7 +300,13 @@ def main():
             sub.add_argument('--prompt-mode',choices=('director','precision'),help='限 4.5；precision 需另有权限')
             sub.add_argument('--resolution',choices=('480p','720p','1080p','4k'),help='4.5 仅支持 480p 样片或 1080p 正片')
             sub.add_argument('--duration',type=int,help='4.5 为 3–45 秒，4.0 为 3–30 秒')
-        if name == 'text-video':
+        if name == "multi-image":
+            sub.add_argument("--ref", nargs=2, action="append", required=True, metavar=("ID","IMAGE"))
+            sub.add_argument("--model", choices=("4.5","4.5-preview",v45.MODEL), default="4.5")
+            sub.add_argument("--duration", type=int, required=True)
+            sub.add_argument("--resolution", choices=("480p","1080p"), default="1080p")
+            sub.add_argument("--prompt-mode", choices=("director","precision"), default="director")
+        if name in ("text-video","multi-image"):
             sub.add_argument('--aspect-ratio',choices=(*VIDEO_RATIOS,'adaptive'))
         if name == 'image':
             sub.add_argument('--reference',action='append',default=[])
@@ -327,7 +354,8 @@ def main():
         result = {"region": region, "credentials": credentials, "source": source,
                   "access_45": {name: model_access.check(identity, region, name)[0]
                                 for name in model_access.ACTIONS}}
-        if credentials == "rejected":
+        result.update(client_checks.auth_fields(credentials))
+        if result["credentials"] == "rejected":
             result["access_45"] = {name: "unknown" for name in model_access.ACTIONS}
     elif args.action == "cancel-review":
         result = review.cancel(args.state)
@@ -345,3 +373,5 @@ if __name__=='__main__':
         except trial_pricing.BillingNotice as exc:
             trial_pricing.show_notice(exc)
     safe_log.entry(run)
+
+# Modified: release, approval and request safeguards.

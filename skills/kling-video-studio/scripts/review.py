@@ -16,6 +16,7 @@ import jobs
 import purchase
 import preview45 as v45
 import model_access
+import official_pricing
 
 
 def asset_label(media_type, label, source):
@@ -62,6 +63,7 @@ def handle(args, body, assets, route, api, *, identity=None):
         "settings": settings, "aspect_ratio": settings.get("aspect_ratio", default_ratio),
         "resolution": settings.get("resolution", "接口默认（未指定）"),
         "planned_tasks": 1, "generation_tasks": 0,
+        "estimate": getattr(args,"estimate",None) or "金额待核对",
         "billing_type": "可灵 B 端图片生成，1 张" if is_image else "可灵 B 端视频生成，1 段",
     }
     if not is_image:
@@ -128,6 +130,8 @@ def confirm(args,body,assets,route,api,preview,selection_identity=None):
         preview["quote"]=purchase.quote(args)
         if "estimate" in preview and not getattr(args,"estimate",None):
             preview["estimate"]=preview["quote"]["estimated_credits"]+" "+preview["quote"]["pool"]+"积分，"+preview["quote"]["basis"]
+    if official_pricing.preflight(preview, args):
+        return preview
     if args.dry_run:
         return preview
     state=jobs.checked_path(args.state)
@@ -144,13 +148,24 @@ def confirm(args,body,assets,route,api,preview,selection_identity=None):
         v45.verify_identity(args.source_receipt,key)
     # Bind the actual route and explicit/auto intent. A changed model always needs a new review.
     choice = preview.get("model_selection", {}).get("mode", "fixed")
-    mark = digest([account.USER_AGENT, str(state),area,route,args.action,body,assets,choice])
-    mark=digest([mark,preview.get("quote"),getattr(args,"_review_scope",None)])
+    mark = digest([account.USER_AGENT, str(state),area,route,args.action,body,assets,choice,preview.get("estimate")])
+    mark=digest([mark,preview.get("quote"),preview["price_check"],getattr(args,"_review_scope",None)])
     identity = dict(credential=jobs.key_hash(key) if key else None,source=source,epoch=epoch)
     path=preview_path(state)
     state.parent.mkdir(parents=True,exist_ok=True)
     with jobs.state_lock(path):
         if state.exists():
+            if key and state.is_file() and not state.is_symlink() and state.stat().st_size<1024*1024:
+                try:
+                    previous=load(state)
+                    ident=safe_log.identifier(previous.get('task_id'))
+                    same_account=previous.get('credential_sha256')==jobs.key_hash(key) and previous.get('region')==area
+                    same_task=previous.get('action')==args.action and previous.get('route')==route
+                except (TypeError,ValueError,AttributeError,OSError):
+                    pass
+                else:
+                    if same_account and same_task and key not in ident:
+                        raise ValueError('已有任务 '+ident+'，请用 collect 查询原单，未重复提交。')
             raise FileExistsError()
         saved=load(path)
         same=(fresh(saved) and not saved.get('binding') and saved.get('fingerprint')==mark and
@@ -179,3 +194,5 @@ def confirm(args,body,assets,route,api,preview,selection_identity=None):
         saved['used']=True
         jobs.save(path,saved)
         return jobs.submit_once(api,route,key,body,args,area,identity=(key,source,epoch))
+
+# Modified: release, approval and request safeguards.

@@ -12,7 +12,7 @@ import time
 import jobs
 import vault
 
-ACTIONS = ("text-video", "frames", "draft-to-video")
+ACTIONS = ("text-video", "frames", "draft-to-video", "multi-image")
 AUTO = ACTIONS[:2]
 MAX_AGE = 900
 HOST_FIELD = "KLING_45_ACCESS"
@@ -122,14 +122,17 @@ def selection(args, region, identity):
     """Choose once for both the request settings and the reviewed route."""
     action = args.action
     requested = getattr(args, "model", None) or "auto"
+    if action == "multi-image":
+        if region != "cn" or requested not in ("4.5", "4.5-preview", "kling-4.5-preview"):
+            raise ValueError("4.5 多图参考需要北京区的对应服务。")
     if action not in ACTIONS or requested in ("4.0", "kling-4.0"):
         return {"mode": "explicit" if action in AUTO else "fixed", "access_45": "not_checked",
                 "reason": "用户指定 Kling 4.0。" if action in AUTO else "该操作使用 Kling 4.0。"}
-    if action in AUTO and (getattr(args,'middle',None) or args.resolution in ('720p','4k')):
+    if action in AUTO and ((action == 'frames' and not args.first) or getattr(args,'middle',None) or args.resolution in ('720p','4k')):
         if requested != 'auto':
-            raise ValueError('4.5 不支持中间帧、720p 或 4k，请修改规格或另选 4.0。')
+            raise ValueError('4.5 不支持单尾帧、中间帧、720p 或 4k，请修改规格或另选 4.0。')
         return {'mode':'auto','access_45':'unsupported','source':'input_constraints',
-                'reason':'本次含中间帧或指定了 720p / 4k，仅使用原 4.0 路线。'}
+                'reason':'本次含单尾帧、中间帧或指定了 720p / 4k，仅使用原 4.0 路线。'}
     status, source = check(identity, region, action)
     mode = "draft" if action == "draft-to-video" else ("auto" if requested == "auto" else "explicit")
     if mode != "auto":

@@ -15,6 +15,7 @@ LEGACY = "kling-4.0"
 ALIASES = {"4.5": MODEL, "4.5-preview": MODEL, MODEL: MODEL, "4.0": LEGACY, LEGACY: LEGACY}
 ROUTES = {"text-video": "/text-to-video/kling-4.5-preview",
           "frames": "/image-to-video/kling-4.5-preview",
+          "multi-image": "/image-to-video/kling-4.5-preview",
           "draft-to-video": "/draft-to-video/kling-4.5-preview"}
 DRAFT = "draft-to-video"
 
@@ -24,12 +25,12 @@ def choose(args, region, legacy):
     requested = getattr(args, "model", None)
     auto = requested in (None, "auto")
     access = getattr(args, "model_selection", {}).get("access_45", "unknown")
-    constrained = bool(getattr(args,'middle',None)) or getattr(args,'resolution',None) in ('720p','4k')
+    constrained = (args.action == 'frames' and not args.first) or bool(getattr(args,'middle',None)) or getattr(args,'resolution',None) in ('720p','4k')
     eligible = region == 'cn' and args.action in ('text-video','frames') and access == 'granted' and not constrained
     default = MODEL if args.action == DRAFT or eligible else LEGACY
     model = default if auto else ALIASES[requested]
     if model == MODEL and constrained:
-        raise ValueError('4.5 不接受中间帧、720p 或 4k。')
+        raise ValueError('4.5 不接受单尾帧、中间帧、720p 或 4k。')
     if model == MODEL:
         if access == "denied":
             raise ValueError("当前账号没有此项 4.5 权限，未提交。")
@@ -38,10 +39,12 @@ def choose(args, region, legacy):
         if args.action not in ROUTES:
             raise ValueError("4.5 Preview 仅支持文生视频、图生视频和样片转正片。")
         return ROUTES[args.action]
+    if args.action == "multi-image":
+        raise ValueError("4.5 多图参考不可改走其他接口。")
     if args.action == DRAFT:
         raise ValueError("转正片仅适用于 4.5 Preview 样片。")
     if getattr(args,'resolution',None) == '480p' or getattr(args,'prompt_mode',None) or getattr(args,'aspect_ratio',None) == 'adaptive' or (getattr(args,'duration',None) or 0)>30:
-        raise ValueError('当前使用 4.0。480p、提示词模式、自动画幅或超过 30 秒仅可用于符合条件的 4.5 请求，未提交。')
+        raise ValueError('当前使用 4.0。480p、提示词模式、自动画幅或时长超过 30 秒仅可用于符合条件的 4.5 请求，未提交。')
     return legacy[args.action]
 
 
@@ -90,11 +93,12 @@ def settings_for(args, modern=True):
     settings = dict(resolution=args.resolution or '1080p',prompt_mode=args.prompt_mode or 'director')
     if settings['resolution'] not in ('480p','1080p'):
         raise ValueError('4.5 仅支持 480p / 1080p。')
+    settings['duration'] = 5
     if args.duration is not None:
         if not 3 <= args.duration <= 45:
             raise ValueError('4.5 单段时长应为 3–45 秒。')
         settings['duration']=args.duration
-    if args.action == 'text-video':
+    if args.action in ('text-video','multi-image'):
         settings['aspect_ratio']=args.aspect_ratio or 'adaptive'
     return settings
 
@@ -120,7 +124,7 @@ def draft_request(args, assets):
         raise ValueError("正片需要新的任务记录，不得覆盖样片。")
     src = json.loads(path.read_text(encoding="utf-8"))
     cfg = src.get("settings") or {}
-    if (src.get("action") not in ("text-video", "frames") or src.get("region") != "cn"
+    if (src.get("action") not in ("text-video", "frames", "multi-image") or src.get("region") != "cn"
             or src.get("model") != MODEL or src.get("route") != ROUTES[src["action"]]
             or cfg.get("resolution") != "480p" or src.get("status") != "succeeded"
             or not src.get("task_id") or not src.get("credential_sha256")):
@@ -134,7 +138,7 @@ def draft_request(args, assets):
     args.source_receipt = src
     assets.append({"type": "draft", "id": identifier, "task_id": src["task_id"],
                    "expires_at": src["expires_at"], "deadline_utc": utc_text(src["expires_at"]),
-                   "duration_seconds": src.get("output_duration") or cfg.get("duration") or "沿用原样片计费时长",
+                   "duration_seconds": src.get("output_duration") or "待查询原样片计费时长",
                    "aspect_ratio": cfg.get("aspect_ratio", "沿用原边界帧画幅")})
     return {"draft_id": identifier, "settings": {"resolution": "1080p"}}
 
@@ -154,6 +158,8 @@ def verify_live(src, key, api):
     row = next((x for x in rows if str(x.get("id")) == str(src["task_id"])), None)
     if not row or row.get("status") != "succeeded":
         raise ValueError("原样片未成功或不可见，未提交正片。")
+    import client_checks
+    client_checks.match_receipt(src,row)
     if row.get("external_id") and row["external_id"] != src.get("external_task_id"):
         raise ValueError("样片外部编号不符，请核对原单。")
     video = next((m for m in row.get("outputs") or [] if m.get("type") == "video"
@@ -161,13 +167,18 @@ def verify_live(src, key, api):
     if not video or video.get("resolution", "480p") != "480p" or video.get("expires_at") != src["expires_at"]:
         raise ValueError("样片产物或期限不符，请重新查询并预览。")
     current_duration = (row.get("usage") or {}).get("output_duration")
-    if current_duration and src.get("output_duration") and str(current_duration) != str(src["output_duration"]):
+    if not current_duration or not src.get("output_duration") or str(current_duration) != str(src["output_duration"]):
         raise ValueError("样片计费时长变化，请重新查询并预览。")
     check_expiry(video.get("expires_at"))
 
 
 def collect_metadata(path, state, row, output, result, key):
-    # Never persist signed media links. Keep IDs, actual and billable duration separate.
+    # Preserve verified charges independently from the selected model.
+    if row.get("billing") is not None:
+        result["billing"] = safe_log.billing(row["billing"])
+    for field in ("final_unit_deduction", "final_balance_deduction"):
+        if row.get(field) is not None:
+            result[field] = safe_log.number(row[field])
     if state.get("model") != MODEL:
         return
     import jobs
@@ -184,7 +195,7 @@ def collect_metadata(path, state, row, output, result, key):
         info["output_duration"] = safe_log.number(usage["output_duration"])
     if row.get("billing") is not None:
         result["billing"] = safe_log.billing(row["billing"])
-    if info["resolution"] == "480p" and state["action"] in ("frames", "text-video"):
+    if info["resolution"] == "480p" and state["action"] in ("frames", "text-video", "multi-image"):
         if (info.get("output_id") and valid_expiry(output.get("expires_at"))
                 and output.get("resolution", "480p") == "480p"):
             info.update(draft_id=info["output_id"], expires_at=output["expires_at"],
@@ -226,3 +237,5 @@ def describe(preview, body, args):
         preview.update(stage="direct_final", billing_type="直接生成 1080p 正片，1 笔视频生成费用。")
     if cfg["prompt_mode"] == "precision":
         preview["permission_notice"] = "precision 需额外白名单，未开通请勿提交。"
+
+# Modified: release, approval and request safeguards.

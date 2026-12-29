@@ -1,4 +1,5 @@
 """Local account-bound drafts. Polling only reads resources and rebuilds previews."""
+import client_checks
 import argparse
 import hashlib
 import hmac
@@ -255,7 +256,10 @@ def card(marker,submit,approval=None,evidence=None,updated=None):
         dest=target(rec)
         if dest is None:
             raise ValueError("单独绑定没有草稿，请先开始创作。")
-        if account.credential_status(rec["region"],key)!="accepted":
+        auth_status=account.credential_status(rec["region"],key)
+        if auth_status.startswith("rejected "):
+            raise ValueError("账号授权失败。"+auth_status)
+        if auth_status!="accepted":
             raise ValueError("当前账号未通过验证，请核对授权。")
         now=packs.now_ms()
         if updated:
@@ -404,3 +408,5 @@ def dispatch(submit):
     else:
         print(json.dumps(out,ensure_ascii=False))
     return True
+
+# Modified: release, approval and request safeguards.

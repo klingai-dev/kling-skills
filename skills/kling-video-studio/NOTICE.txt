@@ -1,14 +1,3 @@
-Kling Video Studio
-
-The device authorization flow and shared account format are adapted from
-kling-effects-video 2.0.1. The generation client and task collection helpers
-are adapted from the Kling open-platform project.
-
-2026-12-07: Updated package identification, image and video request routing,
-task receipts and recovery, shot direction and clip continuation for this release.
-
-See LICENSE.txt for the Apache License, Version 2.0.
-
 Kling Creative Studio
 
 The device authorization flow and shared account format are adapted from
@@ -40,4 +29,4 @@ SkillHub 2.1.8 (2026-12-20): Updated trial package guidance and distribution met
 
 2026-12-20  2.2.0  新增按媒体和区域推荐试用套餐、授权后检测到账、跨对话恢复和单次提交保护。
 
-2026-12-21: GitHub distribution of kling-video-studio 2.2.0.
+2026-12-30  2.3.0  原生多图参考、分镜衔接检查、费用预览与原任务保护。

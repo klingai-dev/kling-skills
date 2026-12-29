@@ -154,7 +154,7 @@ def bind_with_node(node, script, media, draft=None):
 
 def show_bound(area, media, **extra):
     if extra.get("draft_saved"):
-        extra["purchase_preview"] = "after_purchase.py offer"
+        extra["purchase_preview"] = "after_purchase.py offer" 
     print(json.dumps(dict(status="bound", first_bind=True, generation_tasks=0,
                           requires_new_preview=True, **extra, **lookup(area, media, "first_bind")), ensure_ascii=False))
 

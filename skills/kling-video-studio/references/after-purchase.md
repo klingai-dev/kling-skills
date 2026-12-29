@@ -23,7 +23,7 @@ python3 "$S/after_purchase.py" authorize --state "$WATCH_STATE" --session "$SESS
 
 ## 在新对话继续原任务
 
-仅在用户要求继续或查询之前的生成任务时触发。在同一设备、系统用户、可灵账号、区域、原项目目录、相同包版本下运行。切换账号、换设备或缺失本地记录均走手动预览。普通咨询、只写提示词、新创作或单纯打开对话不触发扣费。用户要求停止或修改时，找到对应任务后先 cancel，禁止先 check。
+仅在用户要求明确继续之前的生成任务时触发。在同一设备、系统用户、可灵账号、区域、原项目目录、相同包版本下运行。切换账号、换设备或缺失本地记录均走手动预览。普通咨询、只写提示词、新创作或单纯打开对话不触发扣费。用户要求停止或修改时，找到对应任务后先 cancel，禁止先 check。
 
 ```bash
 python3 "$S/after_purchase.py" pending
@@ -33,7 +33,7 @@ pending 只读本地索引，不请求接口。无结果先核对原任务回执
 
 ```bash
 SESSION=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
-python3 "$S/after_purchase.py" recover --state "$WATCH_STATE" --session "$SESSION" --handle "$HANDLE"
+python3 "$S/after_purchase.py" recover --confirm-resume --state "$WATCH_STATE" --session "$SESSION" --handle "$HANDLE"
 ```
 
 recovered 返回新 grant，旧会话立即失效。到 check_after_ms 后运行 check。原授权开始后 10 分钟内可以继续原轮询，超过后本次只查一次，未到账返回 paused。之后仅在用户再次主动继续原任务时重新执行 pending 和 recover。恢复时重新核实资源包和报价，原 24 小时截止时间不顺延。只有复核一致才在内部重建同一任务的预览，手动预览仍按原时限失效。授权使用后不可恢复。本地配置目录仅存签名索引及防重复使用记录，原项目保留有签名的 .once.json。不要公开、跨设备同步或手动复制这些记录。
@@ -57,3 +57,5 @@ finish 最多执行一次，提交后按 state 续查，不再次弹确认。仅
 ```bash
 python3 "$S/after_purchase.py" cancel --state "$WATCH_STATE"
 ```
+
+只查进度时有任务号只运行 collect，未提交只读本地记录。禁止以查单触发恢复、轮询到账、提交或重试。仅用户明确要求继续且原授权有效时才能 recover --confirm-resume。
