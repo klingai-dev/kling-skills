@@ -1,0 +1,894 @@
+{
+  "schema_version": "2.1.0",
+  "project_id": "colossus_user_colossus",
+  "title": "用户巨物参考待锁定",
+  "direction": "user_colossus",
+  "version": 1,
+  "spec": {
+    "target_duration_s": 50,
+    "aspect_ratio": "16:9",
+    "delivery_resolution": "1080p",
+    "delivery_fps": 24,
+    "language": "中文",
+    "post_4k_requested": false
+  },
+  "sources": [
+    {
+      "id": "DESIGN",
+      "kind": "creative_design",
+      "label": "原创方向模板，不代表用户确认",
+      "locator": "本地workflows/directions.py中的可编辑设定",
+      "confirmed": false
+    },
+    {
+      "id": "OPTICS",
+      "kind": "science_reference",
+      "label": "Eugene Hecht, Optics：几何光学与遮挡/阴影",
+      "locator": "教材章节 geometric optics；仅支持一般遮挡关系，不支持本片具体巨物光场推导",
+      "confirmed": false
+    }
+  ],
+  "world": {
+    "timeline": "待用户提供或确认",
+    "summary": "用户自带巨物的轮廓、尺寸、材质及城市关系优先；本模板240米重载舰只是可替换占位设定，不据此上传或生成。",
+    "facts": [
+      {
+        "id": "F_DIM",
+        "claim": "临时重载舰长240米、宽60米、高45米，仅用于可编辑分镜占位；用户确认前不属于项目已确认事实。",
+        "classification": "fictional",
+        "source_ids": [
+          "DESIGN"
+        ],
+        "confirmed": false,
+        "limitation": "需用户真实授权参考及可确认尺寸；未定义的推进/飞行机制不推测为科学事实。"
+      },
+      {
+        "id": "F_SHADOW",
+        "claim": "不透明结构会遮挡直射光；阴影方向须与明确光源位置相对应。",
+        "classification": "known",
+        "source_ids": [
+          "OPTICS"
+        ],
+        "confirmed": false,
+        "limitation": "只用于一般视觉一致性；具体半影、装甲缝隙投影宽度与雾散射需几何/介质参数，不能直接由缝隙宽度推得。"
+      },
+      {
+        "id": "F_WORLD",
+        "claim": "用户自带巨物的轮廓、尺寸、材质及城市关系优先；本模板240米重载舰只是可替换占位设定，不据此上传或生成。",
+        "classification": "fictional",
+        "source_ids": [
+          "DESIGN"
+        ],
+        "confirmed": false,
+        "limitation": "群体、城市与机械技术均为示例世界观，用户设定优先；数字意识/改造比例等不属于已证实科学。"
+      }
+    ]
+  },
+  "colossi": [
+    {
+      "id": "K01",
+      "label": "用户巨物（临时重载舰占位）",
+      "dimensions_m": {
+        "length": 240,
+        "width": 60,
+        "height": 45
+      },
+      "structure_anchors": {
+        "silhouette": "待按用户参考锁定；临时长方形船体",
+        "modules": "待按用户参考锁定；临时船体两侧各三段货仓",
+        "mark": "待按用户参考锁定；临时右舷单条白色识别线"
+      },
+      "source_ids": [
+        "DESIGN"
+      ],
+      "scale_anchors": [
+        {
+          "id": "HUMAN",
+          "kind": "human",
+          "known_size_m": 1.75,
+          "source_ids": [
+            "DESIGN"
+          ]
+        },
+        {
+          "id": "VEHICLE",
+          "kind": "vehicle",
+          "known_size_m": 4.5,
+          "source_ids": [
+            "DESIGN"
+          ]
+        },
+        {
+          "id": "MID_BUILDING",
+          "kind": "platform",
+          "known_size_m": 80,
+          "source_ids": [
+            "DESIGN"
+          ]
+        }
+      ]
+    }
+  ],
+  "city_layers": [
+    {
+      "id": "L01",
+      "label": "待确认地面层",
+      "min_z_m": 0,
+      "max_z_m": 10,
+      "source_ids": [
+        "DESIGN"
+      ]
+    },
+    {
+      "id": "L02",
+      "label": "待确认中层通道",
+      "min_z_m": 10,
+      "max_z_m": 100,
+      "source_ids": [
+        "DESIGN"
+      ]
+    },
+    {
+      "id": "L03",
+      "label": "待确认城市天际层",
+      "min_z_m": 100,
+      "max_z_m": 600,
+      "source_ids": [
+        "DESIGN"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "G01",
+      "label": "用户角色占位",
+      "identity_anchors": [
+        "待确认外观，不捏造用户身份",
+        "无真实角色文件"
+      ],
+      "source_ids": [
+        "DESIGN"
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "id": "SUN",
+      "type": "sun",
+      "origin": "画面左上方太阳直射，遮挡来自已定义巨物结构",
+      "direction": "左上到右下",
+      "parent_light_id": null,
+      "source_ids": [
+        "DESIGN"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "K_REF",
+      "local_path": null,
+      "responsibility": "只参考巨物轮廓、结构和材质，不继承背景",
+      "availability": "placeholder"
+    },
+    {
+      "id": "C_REF",
+      "local_path": null,
+      "responsibility": "只参考场景层级、地标与光向，不固定机位",
+      "availability": "placeholder"
+    }
+  ],
+  "audio_assets": [],
+  "shots": [
+    {
+      "id": "S01",
+      "title": "宏观揭示",
+      "version": 1,
+      "start_s": 0,
+      "duration_s": 10,
+      "end_s": 10,
+      "scene": "用户城市天际（待确认）",
+      "story_beat": "巨物轮廓进入用户城市天际",
+      "start_state": "宏观空间尚未被阴影覆盖",
+      "end_state": "遮光边界进入公共空间",
+      "main_action": "巨物轮廓进入用户城市天际",
+      "continuity_note": null,
+      "world_fact_ids": [
+        "F_DIM",
+        "F_SHADOW",
+        "F_WORLD"
+      ],
+      "group_ids": [
+        "G01"
+      ],
+      "city_layer_ids": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "city_state": {
+        "L01": {
+          "label": "待确认地面层",
+          "min_z_m": 0,
+          "max_z_m": 10
+        },
+        "L02": {
+          "label": "待确认中层通道",
+          "min_z_m": 10,
+          "max_z_m": 100
+        },
+        "L03": {
+          "label": "待确认城市天际层",
+          "min_z_m": 100,
+          "max_z_m": 600
+        }
+      },
+      "colossus_ids": [
+        "K01"
+      ],
+      "colossus_state": {
+        "K01": {
+          "silhouette": "待按用户参考锁定；临时长方形船体",
+          "modules": "待按用户参考锁定；临时船体两侧各三段货仓",
+          "mark": "待按用户参考锁定；临时右舷单条白色识别线"
+        }
+      },
+      "declared_changes": [],
+      "photography": {
+        "shot_size": "macro_wide",
+        "angle": "高侧位俯角50度",
+        "movement": "缓慢侧向平移带轻微呼吸感",
+        "optical_intent": "大景深与自然透视；f/11、35–50毫米只是风格意图，不是API精确参数；不过度虚化，不用纯黑纯白吞没结构。"
+      },
+      "emotion": {
+        "from": "陌生",
+        "to": "压抑",
+        "mapping": "空间层级和小幅手持呼吸感服务情绪，不为炫技连续晃动；尺度始终由同画幅参照支撑。"
+      },
+      "lighting": {
+        "light_ids": [
+          "SUN"
+        ],
+        "shadow_direction": "左上方太阳直射，影带朝右下推进",
+        "edge": "硬边保留局部半影，亮暗均保留纹理",
+        "scatter": "none",
+        "scatter_cause": null
+      },
+      "vertical_span": true,
+      "scale_references": [
+        {
+          "colossus_id": "K01",
+          "anchor_id": "VEHICLE",
+          "target_area_pct": 1,
+          "in_same_frame": true,
+          "intermediate_anchor_id": "MID_BUILDING",
+          "vertical_gap_m": 600
+        }
+      ],
+      "cameras": [
+        {
+          "id": "A",
+          "shot_size": "macro_wide",
+          "angle": "高侧位俯角50度",
+          "movement": "缓慢侧向平移带轻微呼吸感",
+          "switch_trigger": null
+        }
+      ],
+      "multi_camera_note": null,
+      "route": "multi_reference",
+      "frame_inputs": {
+        "first_id": null,
+        "last_id": null
+      },
+      "reference_bindings": [
+        {
+          "id": "K_REF",
+          "role": "只参考巨物轮廓、结构和材质，不继承背景",
+          "use": "structure"
+        },
+        {
+          "id": "C_REF",
+          "role": "只参考场景层级、地标与光向，不固定机位",
+          "use": "scene"
+        }
+      ],
+      "prompt": "@K_REF @C_REF\n按用户确认的地标与结构设计运动。",
+      "sound_intent": {
+        "ambience": "建议合法环境声表现城市交通和巨大结构的低频存在感；当前无音轨。",
+        "music": "可选合法用户配乐，克制低频60–90 BPM只是剪辑建议，不要求生成音乐。",
+        "narration_text": "",
+        "tts_voice_id": null,
+        "provided_audio_ids": [],
+        "handling": "undecided"
+      },
+      "human_qc_items": [
+        "同画幅人或车辆目标0.5%–2%是否可辨",
+        "巨物轮廓与结构锚点是否跨镜稳定",
+        "城市层级与起止状态是否连续",
+        "光源方向、阴影和散射是否相符",
+        "特写后是否回归宏观空间",
+        "情感与运镜是否匹配，声音是否真实复核"
+      ],
+      "media": {
+        "path": null,
+        "sha256": null,
+        "task_id": null
+      },
+      "qc": {
+        "status": "not_run",
+        "evidence_path": null,
+        "evidence_sha256": null
+      }
+    },
+    {
+      "id": "S02",
+      "title": "压抑反应",
+      "version": 1,
+      "start_s": 10,
+      "duration_s": 10,
+      "end_s": 20,
+      "scene": "用户开放街道（待确认），天空保留巨物",
+      "story_beat": "观察者抬头辨认巨物",
+      "start_state": "遮光边界进入公共空间",
+      "end_state": "观察者已抬头看向巨物",
+      "main_action": "观察者抬头辨认巨物",
+      "continuity_note": null,
+      "world_fact_ids": [
+        "F_DIM",
+        "F_SHADOW",
+        "F_WORLD"
+      ],
+      "group_ids": [
+        "G01"
+      ],
+      "city_layer_ids": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "city_state": {
+        "L01": {
+          "label": "待确认地面层",
+          "min_z_m": 0,
+          "max_z_m": 10
+        },
+        "L02": {
+          "label": "待确认中层通道",
+          "min_z_m": 10,
+          "max_z_m": 100
+        },
+        "L03": {
+          "label": "待确认城市天际层",
+          "min_z_m": 100,
+          "max_z_m": 600
+        }
+      },
+      "colossus_ids": [
+        "K01"
+      ],
+      "colossus_state": {
+        "K01": {
+          "silhouette": "待按用户参考锁定；临时长方形船体",
+          "modules": "待按用户参考锁定；临时船体两侧各三段货仓",
+          "mark": "待按用户参考锁定；临时右舷单条白色识别线"
+        }
+      },
+      "declared_changes": [],
+      "photography": {
+        "shot_size": "closeup",
+        "angle": "侧面低仰角，保留开放天空",
+        "movement": "克制手持，随抬眼小幅抬轴",
+        "optical_intent": "大景深与自然透视；f/11、35–50毫米只是风格意图，不是API精确参数；不过度虚化，不用纯黑纯白吞没结构。"
+      },
+      "emotion": {
+        "from": "压抑",
+        "to": "敬畏",
+        "mapping": "空间层级和小幅手持呼吸感服务情绪，不为炫技连续晃动；尺度始终由同画幅参照支撑。"
+      },
+      "lighting": {
+        "light_ids": [
+          "SUN"
+        ],
+        "shadow_direction": "左上方太阳直射，影带朝右下推进",
+        "edge": "硬边保留局部半影，亮暗均保留纹理",
+        "scatter": "none",
+        "scatter_cause": null
+      },
+      "vertical_span": false,
+      "scale_references": [
+        {
+          "colossus_id": "K01",
+          "anchor_id": "HUMAN",
+          "target_area_pct": 1,
+          "in_same_frame": true,
+          "intermediate_anchor_id": null,
+          "vertical_gap_m": 0
+        }
+      ],
+      "cameras": [
+        {
+          "id": "A",
+          "shot_size": "closeup",
+          "angle": "侧面低仰角，保留开放天空",
+          "movement": "克制手持，随抬眼小幅抬轴",
+          "switch_trigger": null
+        }
+      ],
+      "multi_camera_note": null,
+      "route": "multi_reference",
+      "frame_inputs": {
+        "first_id": null,
+        "last_id": null
+      },
+      "reference_bindings": [
+        {
+          "id": "K_REF",
+          "role": "只参考巨物轮廓、结构和材质，不继承背景",
+          "use": "structure"
+        },
+        {
+          "id": "C_REF",
+          "role": "只参考场景层级、地标与光向，不固定机位",
+          "use": "scene"
+        }
+      ],
+      "prompt": "@K_REF @C_REF\n按用户确认的地标与结构设计运动。",
+      "sound_intent": {
+        "ambience": "建议合法环境声表现城市交通和巨大结构的低频存在感；当前无音轨。",
+        "music": "可选合法用户配乐，克制低频60–90 BPM只是剪辑建议，不要求生成音乐。",
+        "narration_text": "",
+        "tts_voice_id": null,
+        "provided_audio_ids": [],
+        "handling": "undecided"
+      },
+      "human_qc_items": [
+        "同画幅人或车辆目标0.5%–2%是否可辨",
+        "巨物轮廓与结构锚点是否跨镜稳定",
+        "城市层级与起止状态是否连续",
+        "光源方向、阴影和散射是否相符",
+        "特写后是否回归宏观空间",
+        "情感与运镜是否匹配，声音是否真实复核"
+      ],
+      "media": {
+        "path": null,
+        "sha256": null,
+        "task_id": null
+      },
+      "qc": {
+        "status": "not_run",
+        "evidence_path": null,
+        "evidence_sha256": null
+      }
+    },
+    {
+      "id": "S03",
+      "title": "光影切割与宏观回归",
+      "version": 1,
+      "start_s": 20,
+      "duration_s": 10,
+      "end_s": 30,
+      "scene": "用户中层通道（待确认）",
+      "story_beat": "巨物遮影越过城市中层通道",
+      "start_state": "观察者已抬头看向巨物",
+      "end_state": "中层空间已被遮影越过",
+      "main_action": "巨物遮影越过城市中层通道",
+      "continuity_note": null,
+      "world_fact_ids": [
+        "F_DIM",
+        "F_SHADOW",
+        "F_WORLD"
+      ],
+      "group_ids": [
+        "G01"
+      ],
+      "city_layer_ids": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "city_state": {
+        "L01": {
+          "label": "待确认地面层",
+          "min_z_m": 0,
+          "max_z_m": 10
+        },
+        "L02": {
+          "label": "待确认中层通道",
+          "min_z_m": 10,
+          "max_z_m": 100
+        },
+        "L03": {
+          "label": "待确认城市天际层",
+          "min_z_m": 100,
+          "max_z_m": 600
+        }
+      },
+      "colossus_ids": [
+        "K01"
+      ],
+      "colossus_state": {
+        "K01": {
+          "silhouette": "待按用户参考锁定；临时长方形船体",
+          "modules": "待按用户参考锁定；临时船体两侧各三段货仓",
+          "mark": "待按用户参考锁定；临时右舷单条白色识别线"
+        }
+      },
+      "declared_changes": [],
+      "photography": {
+        "shot_size": "wide",
+        "angle": "侧逆光斜轴20度",
+        "movement": "沿光影边界短距离侧移",
+        "optical_intent": "大景深与自然透视；f/11、35–50毫米只是风格意图，不是API精确参数；不过度虚化，不用纯黑纯白吞没结构。"
+      },
+      "emotion": {
+        "from": "敬畏",
+        "to": "沉思",
+        "mapping": "空间层级和小幅手持呼吸感服务情绪，不为炫技连续晃动；尺度始终由同画幅参照支撑。"
+      },
+      "lighting": {
+        "light_ids": [
+          "SUN"
+        ],
+        "shadow_direction": "左上方太阳直射，影带朝右下推进",
+        "edge": "硬边保留局部半影，亮暗均保留纹理",
+        "scatter": "thin",
+        "scatter_cause": "城市空气中的稀薄尘粒，只在日照束附近显露"
+      },
+      "vertical_span": true,
+      "scale_references": [
+        {
+          "colossus_id": "K01",
+          "anchor_id": "VEHICLE",
+          "target_area_pct": 1,
+          "in_same_frame": true,
+          "intermediate_anchor_id": "MID_BUILDING",
+          "vertical_gap_m": 600
+        }
+      ],
+      "cameras": [
+        {
+          "id": "A",
+          "shot_size": "wide",
+          "angle": "侧逆光斜轴20度",
+          "movement": "沿光影边界短距离侧移",
+          "switch_trigger": null
+        }
+      ],
+      "multi_camera_note": null,
+      "route": "multi_reference",
+      "frame_inputs": {
+        "first_id": null,
+        "last_id": null
+      },
+      "reference_bindings": [
+        {
+          "id": "K_REF",
+          "role": "只参考巨物轮廓、结构和材质，不继承背景",
+          "use": "structure"
+        },
+        {
+          "id": "C_REF",
+          "role": "只参考场景层级、地标与光向，不固定机位",
+          "use": "scene"
+        }
+      ],
+      "prompt": "@K_REF @C_REF\n按用户确认的地标与结构设计运动。",
+      "sound_intent": {
+        "ambience": "建议合法环境声表现城市交通和巨大结构的低频存在感；当前无音轨。",
+        "music": "可选合法用户配乐，克制低频60–90 BPM只是剪辑建议，不要求生成音乐。",
+        "narration_text": "",
+        "tts_voice_id": null,
+        "provided_audio_ids": [],
+        "handling": "undecided"
+      },
+      "human_qc_items": [
+        "同画幅人或车辆目标0.5%–2%是否可辨",
+        "巨物轮廓与结构锚点是否跨镜稳定",
+        "城市层级与起止状态是否连续",
+        "光源方向、阴影和散射是否相符",
+        "特写后是否回归宏观空间",
+        "情感与运镜是否匹配，声音是否真实复核"
+      ],
+      "media": {
+        "path": null,
+        "sha256": null,
+        "task_id": null
+      },
+      "qc": {
+        "status": "not_run",
+        "evidence_path": null,
+        "evidence_sha256": null
+      }
+    },
+    {
+      "id": "S04",
+      "title": "共同视线",
+      "version": 1,
+      "start_s": 30,
+      "duration_s": 10,
+      "end_s": 40,
+      "scene": "用户开放广场（待确认）",
+      "story_beat": "观察者停步看向主结构标记",
+      "start_state": "中层空间已被遮影越过",
+      "end_state": "群体停步共享同一视线",
+      "main_action": "观察者停步看向主结构标记",
+      "continuity_note": null,
+      "world_fact_ids": [
+        "F_DIM",
+        "F_SHADOW",
+        "F_WORLD"
+      ],
+      "group_ids": [
+        "G01"
+      ],
+      "city_layer_ids": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "city_state": {
+        "L01": {
+          "label": "待确认地面层",
+          "min_z_m": 0,
+          "max_z_m": 10
+        },
+        "L02": {
+          "label": "待确认中层通道",
+          "min_z_m": 10,
+          "max_z_m": 100
+        },
+        "L03": {
+          "label": "待确认城市天际层",
+          "min_z_m": 100,
+          "max_z_m": 600
+        }
+      },
+      "colossus_ids": [
+        "K01"
+      ],
+      "colossus_state": {
+        "K01": {
+          "silhouette": "待按用户参考锁定；临时长方形船体",
+          "modules": "待按用户参考锁定；临时船体两侧各三段货仓",
+          "mark": "待按用户参考锁定；临时右舷单条白色识别线"
+        }
+      },
+      "declared_changes": [],
+      "photography": {
+        "shot_size": "wide",
+        "angle": "低侧位弧线观察",
+        "movement": "围绕群体小幅弧线移动",
+        "optical_intent": "大景深与自然透视；f/11、35–50毫米只是风格意图，不是API精确参数；不过度虚化，不用纯黑纯白吞没结构。"
+      },
+      "emotion": {
+        "from": "疏离",
+        "to": "短暂共感",
+        "mapping": "空间层级和小幅手持呼吸感服务情绪，不为炫技连续晃动；尺度始终由同画幅参照支撑。"
+      },
+      "lighting": {
+        "light_ids": [
+          "SUN"
+        ],
+        "shadow_direction": "左上方太阳直射，影带朝右下推进",
+        "edge": "硬边保留局部半影，亮暗均保留纹理",
+        "scatter": "none",
+        "scatter_cause": null
+      },
+      "vertical_span": false,
+      "scale_references": [
+        {
+          "colossus_id": "K01",
+          "anchor_id": "HUMAN",
+          "target_area_pct": 1,
+          "in_same_frame": true,
+          "intermediate_anchor_id": null,
+          "vertical_gap_m": 0
+        }
+      ],
+      "cameras": [
+        {
+          "id": "A",
+          "shot_size": "wide",
+          "angle": "低侧位弧线观察",
+          "movement": "围绕群体小幅弧线移动",
+          "switch_trigger": null
+        }
+      ],
+      "multi_camera_note": null,
+      "route": "multi_reference",
+      "frame_inputs": {
+        "first_id": null,
+        "last_id": null
+      },
+      "reference_bindings": [
+        {
+          "id": "K_REF",
+          "role": "只参考巨物轮廓、结构和材质，不继承背景",
+          "use": "structure"
+        },
+        {
+          "id": "C_REF",
+          "role": "只参考场景层级、地标与光向，不固定机位",
+          "use": "scene"
+        }
+      ],
+      "prompt": "@K_REF @C_REF\n按用户确认的地标与结构设计运动。",
+      "sound_intent": {
+        "ambience": "建议合法环境声表现城市交通和巨大结构的低频存在感；当前无音轨。",
+        "music": "可选合法用户配乐，克制低频60–90 BPM只是剪辑建议，不要求生成音乐。",
+        "narration_text": "",
+        "tts_voice_id": null,
+        "provided_audio_ids": [],
+        "handling": "undecided"
+      },
+      "human_qc_items": [
+        "同画幅人或车辆目标0.5%–2%是否可辨",
+        "巨物轮廓与结构锚点是否跨镜稳定",
+        "城市层级与起止状态是否连续",
+        "光源方向、阴影和散射是否相符",
+        "特写后是否回归宏观空间",
+        "情感与运镜是否匹配，声音是否真实复核"
+      ],
+      "media": {
+        "path": null,
+        "sha256": null,
+        "task_id": null
+      },
+      "qc": {
+        "status": "not_run",
+        "evidence_path": null,
+        "evidence_sha256": null
+      }
+    },
+    {
+      "id": "S05",
+      "title": "宏观收束",
+      "version": 1,
+      "start_s": 40,
+      "duration_s": 10,
+      "end_s": 50,
+      "scene": "用户城市和巨物的宏观回归（待确认）",
+      "story_beat": "巨物与完整城市重新同框",
+      "start_state": "群体停步共享同一视线",
+      "end_state": "宏观城市与巨物关系重新完整可见",
+      "main_action": "巨物与完整城市重新同框",
+      "continuity_note": null,
+      "world_fact_ids": [
+        "F_DIM",
+        "F_SHADOW",
+        "F_WORLD"
+      ],
+      "group_ids": [
+        "G01"
+      ],
+      "city_layer_ids": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "city_state": {
+        "L01": {
+          "label": "待确认地面层",
+          "min_z_m": 0,
+          "max_z_m": 10
+        },
+        "L02": {
+          "label": "待确认中层通道",
+          "min_z_m": 10,
+          "max_z_m": 100
+        },
+        "L03": {
+          "label": "待确认城市天际层",
+          "min_z_m": 100,
+          "max_z_m": 600
+        }
+      },
+      "colossus_ids": [
+        "K01"
+      ],
+      "colossus_state": {
+        "K01": {
+          "silhouette": "待按用户参考锁定；临时长方形船体",
+          "modules": "待按用户参考锁定；临时船体两侧各三段货仓",
+          "mark": "待按用户参考锁定；临时右舷单条白色识别线"
+        }
+      },
+      "declared_changes": [],
+      "photography": {
+        "shot_size": "macro_wide",
+        "angle": "低位仰角向城市高层回望",
+        "movement": "低位弧线上升，保持巨物与城市共同入画",
+        "optical_intent": "大景深与自然透视；f/11、35–50毫米只是风格意图，不是API精确参数；不过度虚化，不用纯黑纯白吞没结构。"
+      },
+      "emotion": {
+        "from": "沉思",
+        "to": "开放余韵",
+        "mapping": "空间层级和小幅手持呼吸感服务情绪，不为炫技连续晃动；尺度始终由同画幅参照支撑。"
+      },
+      "lighting": {
+        "light_ids": [
+          "SUN"
+        ],
+        "shadow_direction": "左上方太阳直射，影带朝右下推进",
+        "edge": "硬边保留局部半影，亮暗均保留纹理",
+        "scatter": "none",
+        "scatter_cause": null
+      },
+      "vertical_span": true,
+      "scale_references": [
+        {
+          "colossus_id": "K01",
+          "anchor_id": "VEHICLE",
+          "target_area_pct": 1,
+          "in_same_frame": true,
+          "intermediate_anchor_id": "MID_BUILDING",
+          "vertical_gap_m": 600
+        }
+      ],
+      "cameras": [
+        {
+          "id": "A",
+          "shot_size": "macro_wide",
+          "angle": "低位仰角向城市高层回望",
+          "movement": "低位弧线上升，保持巨物与城市共同入画",
+          "switch_trigger": null
+        }
+      ],
+      "multi_camera_note": null,
+      "route": "multi_reference",
+      "frame_inputs": {
+        "first_id": null,
+        "last_id": null
+      },
+      "reference_bindings": [
+        {
+          "id": "K_REF",
+          "role": "只参考巨物轮廓、结构和材质，不继承背景",
+          "use": "structure"
+        },
+        {
+          "id": "C_REF",
+          "role": "只参考场景层级、地标与光向，不固定机位",
+          "use": "scene"
+        }
+      ],
+      "prompt": "@K_REF @C_REF\n按用户确认的地标与结构设计运动。",
+      "sound_intent": {
+        "ambience": "建议合法环境声表现城市交通和巨大结构的低频存在感；当前无音轨。",
+        "music": "可选合法用户配乐，克制低频60–90 BPM只是剪辑建议，不要求生成音乐。",
+        "narration_text": "",
+        "tts_voice_id": null,
+        "provided_audio_ids": [],
+        "handling": "undecided"
+      },
+      "human_qc_items": [
+        "同画幅人或车辆目标0.5%–2%是否可辨",
+        "巨物轮廓与结构锚点是否跨镜稳定",
+        "城市层级与起止状态是否连续",
+        "光源方向、阴影和散射是否相符",
+        "特写后是否回归宏观空间",
+        "情感与运镜是否匹配，声音是否真实复核"
+      ],
+      "media": {
+        "path": null,
+        "sha256": null,
+        "task_id": null
+      },
+      "qc": {
+        "status": "not_run",
+        "evidence_path": null,
+        "evidence_sha256": null
+      }
+    }
+  ],
+  "recommendation": {
+    "pilot_shot_id": "S01",
+    "status": "not_offered",
+    "verification_points": [
+      "巨物尺度参照可辨",
+      "三项结构锚点稳定",
+      "物理光源与城市层级明确"
+    ],
+    "next_action": "仅建议一次代表性主镜小样；获明确制作及付费授权后由执行层实施。小样通过再继续同一短片；拒绝/忽略/只查单停止推荐。"
+  },
+  "revision_history": []
+}

@@ -1,0 +1,1271 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "2.1.0",
+        "2.0.0"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "direction": {
+      "enum": [
+        "peng_city_shadow",
+        "orbital_megastructure",
+        "user_colossus"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "target_duration_s": {
+          "type": "number",
+          "minimum": 3
+        },
+        "aspect_ratio": {
+          "enum": [
+            "16:9"
+          ]
+        },
+        "delivery_resolution": {
+          "enum": [
+            "1080p"
+          ]
+        },
+        "delivery_fps": {
+          "enum": [
+            24
+          ]
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "post_4k_requested": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "target_duration_s",
+        "aspect_ratio",
+        "delivery_resolution",
+        "delivery_fps",
+        "language",
+        "post_4k_requested"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "kind": {
+            "enum": [
+              "user_brief",
+              "reference",
+              "science_reference",
+              "creative_design",
+              "unknown"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "confirmed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "locator",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "world": {
+      "type": "object",
+      "properties": {
+        "timeline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "claim": {
+                "type": "string",
+                "minLength": 1
+              },
+              "classification": {
+                "enum": [
+                  "known",
+                  "speculative",
+                  "fictional",
+                  "unknown"
+                ]
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "minItems": 1
+              },
+              "confirmed": {
+                "type": "boolean"
+              },
+              "limitation": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "claim",
+              "classification",
+              "source_ids",
+              "confirmed",
+              "limitation"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "timeline",
+        "summary",
+        "facts"
+      ],
+      "additionalProperties": false
+    },
+    "colossi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dimensions_m": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.001
+            }
+          },
+          "structure_anchors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "scale_anchors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "kind": {
+                  "enum": [
+                    "human",
+                    "vehicle",
+                    "building",
+                    "platform"
+                  ]
+                },
+                "known_size_m": {
+                  "type": "number",
+                  "minimum": 0.001
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "known_size_m",
+                "source_ids"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "dimensions_m",
+          "structure_anchors",
+          "scale_anchors",
+          "source_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "city_layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "min_z_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "max_z_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "min_z_m",
+          "max_z_m",
+          "source_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "identity_anchors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "identity_anchors",
+          "source_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "lights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "type": {
+            "enum": [
+              "sun",
+              "practical",
+              "emitter",
+              "reflection"
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "direction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parent_light_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "origin",
+          "direction",
+          "parent_light_id",
+          "source_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "local_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "responsibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "availability": {
+            "enum": [
+              "placeholder",
+              "provided"
+            ]
+          },
+          "visual_brief": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lock": {
+            "type": "object",
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "minLength": 1
+              },
+              "design_sha256": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reviewer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "origin": {
+                "enum": [
+                  "generated",
+                  "owned"
+                ]
+              },
+              "task_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              }
+            },
+            "required": [
+              "sha256",
+              "design_sha256",
+              "reviewer",
+              "note",
+              "origin",
+              "task_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "local_path",
+          "responsibility",
+          "availability"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "audio_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "local_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "responsibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "availability": {
+            "enum": [
+              "placeholder",
+              "provided"
+            ]
+          },
+          "visual_brief": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lock": {
+            "type": "object",
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "minLength": 1
+              },
+              "design_sha256": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reviewer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "origin": {
+                "enum": [
+                  "generated",
+                  "owned"
+                ]
+              },
+              "task_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              }
+            },
+            "required": [
+              "sha256",
+              "design_sha256",
+              "reviewer",
+              "note",
+              "origin",
+              "task_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "local_path",
+          "responsibility",
+          "availability"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "start_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "duration_s": {
+            "type": "number",
+            "minimum": 3
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "scene": {
+            "type": "string",
+            "minLength": 1
+          },
+          "story_beat": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_state": {
+            "type": "string",
+            "minLength": 1
+          },
+          "end_state": {
+            "type": "string",
+            "minLength": 1
+          },
+          "main_action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "continuity_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "world_fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 0
+          },
+          "group_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 0
+          },
+          "city_layer_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 1
+          },
+          "city_state": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "min_z_m": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max_z_m": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "label",
+                "min_z_m",
+                "max_z_m"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "colossus_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 0
+          },
+          "colossus_state": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "declared_changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "entity_type": {
+                  "enum": [
+                    "colossus",
+                    "city_layer"
+                  ]
+                },
+                "entity_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "field": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "from": {},
+                "to": {},
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "entity_type",
+                "entity_id",
+                "field",
+                "from",
+                "to",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "photography": {
+            "type": "object",
+            "properties": {
+              "shot_size": {
+                "enum": [
+                  "extreme_closeup",
+                  "closeup",
+                  "mid",
+                  "wide",
+                  "macro_wide"
+                ]
+              },
+              "angle": {
+                "type": "string",
+                "minLength": 1
+              },
+              "movement": {
+                "type": "string",
+                "minLength": 1
+              },
+              "optical_intent": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "shot_size",
+              "angle",
+              "movement",
+              "optical_intent"
+            ],
+            "additionalProperties": false
+          },
+          "emotion": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "minLength": 1
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mapping": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "mapping"
+            ],
+            "additionalProperties": false
+          },
+          "lighting": {
+            "type": "object",
+            "properties": {
+              "light_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "minItems": 1
+              },
+              "shadow_direction": {
+                "type": "string",
+                "minLength": 1
+              },
+              "edge": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scatter": {
+                "enum": [
+                  "none",
+                  "thin"
+                ]
+              },
+              "scatter_cause": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              }
+            },
+            "required": [
+              "light_ids",
+              "shadow_direction",
+              "edge",
+              "scatter",
+              "scatter_cause"
+            ],
+            "additionalProperties": false
+          },
+          "vertical_span": {
+            "type": "boolean"
+          },
+          "scale_references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "colossus_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "anchor_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "target_area_pct": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "in_same_frame": {
+                  "type": "boolean"
+                },
+                "intermediate_anchor_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "vertical_gap_m": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "colossus_id",
+                "anchor_id",
+                "target_area_pct",
+                "in_same_frame",
+                "intermediate_anchor_id",
+                "vertical_gap_m"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "cameras": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "shot_size": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "angle": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "movement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "switch_trigger": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "shot_size",
+                "angle",
+                "movement",
+                "switch_trigger"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "multi_camera_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "route": {
+            "enum": [
+              "text_video",
+              "first_last_frame",
+              "multi_reference",
+              "reuse_existing"
+            ]
+          },
+          "frame_inputs": {
+            "type": "object",
+            "properties": {
+              "first_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "last_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              }
+            },
+            "required": [
+              "first_id",
+              "last_id"
+            ],
+            "additionalProperties": false
+          },
+          "reference_bindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "use": {
+                  "enum": [
+                    "identity",
+                    "structure",
+                    "scene",
+                    "material",
+                    "scale"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "role",
+                "use"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sound_intent": {
+            "type": "object",
+            "properties": {
+              "ambience": {
+                "type": "string",
+                "minLength": 1
+              },
+              "music": {
+                "type": "string",
+                "minLength": 1
+              },
+              "narration_text": {
+                "type": "string"
+              },
+              "tts_voice_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "provided_audio_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "minItems": 0
+              },
+              "handling": {
+                "enum": [
+                  "undecided",
+                  "keep_user_audio",
+                  "strip_local"
+                ]
+              }
+            },
+            "required": [
+              "ambience",
+              "music",
+              "narration_text",
+              "tts_voice_id",
+              "provided_audio_ids",
+              "handling"
+            ],
+            "additionalProperties": false
+          },
+          "human_qc_items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "media": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "task_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "task_id"
+            ],
+            "additionalProperties": false
+          },
+          "qc": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_run",
+                  "needs_review",
+                  "passed",
+                  "failed"
+                ]
+              },
+              "evidence_path": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "evidence_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              }
+            },
+            "required": [
+              "status",
+              "evidence_path",
+              "evidence_sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "version",
+          "start_s",
+          "duration_s",
+          "end_s",
+          "scene",
+          "story_beat",
+          "start_state",
+          "end_state",
+          "main_action",
+          "continuity_note",
+          "world_fact_ids",
+          "group_ids",
+          "city_layer_ids",
+          "city_state",
+          "colossus_ids",
+          "colossus_state",
+          "declared_changes",
+          "photography",
+          "emotion",
+          "lighting",
+          "vertical_span",
+          "scale_references",
+          "cameras",
+          "multi_camera_note",
+          "route",
+          "frame_inputs",
+          "reference_bindings",
+          "prompt",
+          "sound_intent",
+          "human_qc_items",
+          "media",
+          "qc"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "recommendation": {
+      "type": "object",
+      "properties": {
+        "pilot_shot_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "status": {
+          "enum": [
+            "not_offered",
+            "offered",
+            "accepted",
+            "declined",
+            "ignored",
+            "lookup_only"
+          ]
+        },
+        "verification_points": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pilot_shot_id",
+        "status",
+        "verification_points",
+        "next_action"
+      ],
+      "additionalProperties": false
+    },
+    "revision_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "base_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "shot_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "changed_fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "impact_shot_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 0
+          },
+          "recorded_at": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "version",
+          "base_version",
+          "shot_id",
+          "reason",
+          "changed_fields",
+          "impact_shot_ids",
+          "recorded_at"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "title",
+    "direction",
+    "version",
+    "spec",
+    "sources",
+    "world",
+    "colossi",
+    "city_layers",
+    "groups",
+    "lights",
+    "references",
+    "audio_assets",
+    "shots",
+    "recommendation",
+    "revision_history"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kling-cyber-colossus-hard-sci-fi:storyboard:2.1.0",
+  "title": "Offline colossus storyboard 2.1.0"
+}

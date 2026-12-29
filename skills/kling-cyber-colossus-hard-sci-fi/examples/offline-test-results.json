@@ -1,0 +1,566 @@
+{
+  "summary": {
+    "status": "passed",
+    "tests": 94,
+    "passed": 94,
+    "failed": 0,
+    "cli_invocations": 81,
+    "network": "blocked by sitecustomize socket sentinel",
+    "real_generation_tasks": 0,
+    "real_media_QC": "not_run",
+    "mock_scope": "Reference bytes and media bytes are deliberately non-playable; only path/schema/ID/evidence-record tests, not visual proof."
+  },
+  "cases": [
+    {
+      "name": "network_block_active",
+      "passed": true,
+      "kind": "artifact_assertion"
+    },
+    {
+      "name": "version",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "init_peng_city_shadow",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "validate_peng_city_shadow",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "50s_5shots_not_run_peng_city_shadow",
+      "passed": true,
+      "kind": "artifact_assertion"
+    },
+    {
+      "name": "init_orbital_megastructure",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "validate_orbital_megastructure",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "50s_5shots_not_run_orbital_megastructure",
+      "passed": true,
+      "kind": "artifact_assertion"
+    },
+    {
+      "name": "init_user_colossus",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "validate_user_colossus",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "50s_5shots_not_run_user_colossus",
+      "passed": true,
+      "kind": "artifact_assertion"
+    },
+    {
+      "name": "schema",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "schema_required_sound_assets",
+      "passed": true,
+      "kind": "artifact_assertion"
+    },
+    {
+      "name": "schema_no_overwrite",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "init_no_overwrite",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "validate_report",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "validate_report_no_overwrite",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "export",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "export_8_files",
+      "passed": true,
+      "kind": "artifact_assertion"
+    },
+    {
+      "name": "export_plan_only_no_fake_tasks",
+      "passed": true,
+      "kind": "artifact_assertion"
+    },
+    {
+      "name": "export_50s_and_physics_scope",
+      "passed": true,
+      "kind": "artifact_assertion"
+    },
+    {
+      "name": "export_no_overwrite",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "export_parent_escape",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "impact",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "impact_no_mutation",
+      "passed": true,
+      "kind": "artifact_assertion"
+    },
+    {
+      "name": "revision",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "revision_versions_and_unaffected_shots",
+      "passed": true,
+      "kind": "artifact_assertion"
+    },
+    {
+      "name": "revision_validate",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "revision_no_overwrite",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "revision_different_directory",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "revision_no_reason",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "revision_forbids_QC_patch",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "revision_unknown_field",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "revision_empty_patch",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "impact_structural_drift",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "impact_reports_all_shared_shots_and_invalid_plan",
+      "passed": true,
+      "kind": "artifact_assertion"
+    },
+    {
+      "name": "revision_rejects_structural_drift",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "invalid_schema_version",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "missing_required_field",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "unknown_extra_field",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "wrong_field_type",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "boolean_is_not_duration",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "total_duration_mismatch",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "timeline_gap",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "task_over_45s",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "scale_reference_missing",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "scale_reference_too_small",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "scale_reference_too_large",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "scale_reference_not_same_frame",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "unknown_scale_id",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "missing_intermediate_layer",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "unknown_light_id",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "undefined_light_origin",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "no_physical_light_type",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "scatter_without_cause",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "reflection_self_cycle",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "structural_drift",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "missing_structural_anchor",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "city_layer_drift",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "state_discontinuity",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "missing_macro_return",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "source_id_unknown",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "scientific_claim_without_science_source",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "unknown_claim_cannot_confirm",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "unknown_source_cannot_establish",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "QC_cannot_fake_pass",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "absolute_asset_path_forbidden",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "parent_asset_escape_forbidden",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "symlink_asset_escape_forbidden",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "multi_ref_requires_input",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "unknown_audio_id",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "reuse_existing_missing_media",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "recorded_media_must_exist_even_not_run",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "macro_requires_multiple_city_layers",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "legacy_video_reference_not_in_schema",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "valid_multi_reference_plan_only",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "at_id_mismatch",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "multi_ref_cannot_mix_first_frame",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "valid_first_frame_plan_only",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "first_frame_required",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "first_frame_cannot_mix_bindings",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "declared_structure_change_inherited",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "qc_record_explicit_mock_evidence",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "qc_validate_mock_evidence_integrity_only",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "revision_preserves_other_passed_record",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "other_passed_record_byte_value_preserved",
+      "passed": true,
+      "kind": "artifact_assertion"
+    },
+    {
+      "name": "qc_requires_explicit_human",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "qc_incomplete_not_passed",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "qc_timestamp_timezone_required",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "qc_media_hash_mismatch",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "qc_empty_reviewer",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "qc_evidence_tampering_detected",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "export_invalid_project_blocked",
+      "expected_returncode": 2,
+      "actual_returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "source_project_unchanged_after_all_tests",
+      "passed": true,
+      "kind": "artifact_assertion"
+    }
+  ]
+}

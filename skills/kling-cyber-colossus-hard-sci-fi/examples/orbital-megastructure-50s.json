@@ -1,0 +1,907 @@
+{
+  "schema_version": "2.1.0",
+  "project_id": "colossus_orbital_megastructure",
+  "title": "晨线检修",
+  "direction": "orbital_megastructure",
+  "version": 1,
+  "spec": {
+    "target_duration_s": 50,
+    "aspect_ratio": "16:9",
+    "delivery_resolution": "1080p",
+    "delivery_fps": 24,
+    "language": "中文",
+    "post_4k_requested": false
+  },
+  "sources": [
+    {
+      "id": "DESIGN",
+      "kind": "creative_design",
+      "label": "原创方向模板，不代表用户确认",
+      "locator": "本地workflows/directions.py中的可编辑设定",
+      "confirmed": false
+    },
+    {
+      "id": "OPTICS",
+      "kind": "science_reference",
+      "label": "Eugene Hecht, Optics：几何光学与遮挡/阴影",
+      "locator": "教材章节 geometric optics；仅支持一般遮挡关系，不支持本片具体巨物光场推导",
+      "confirmed": false
+    }
+  ],
+  "world": {
+    "timeline": "2150年近地轨道（独立虚构时间线）",
+    "summary": "轨道维修栖居带迎来日照，外侧巨型环形船坞以结构遮挡暴露公共检修通道。不是鲲鹏世界的换名版本。",
+    "facts": [
+      {
+        "id": "F_DIM",
+        "claim": "开口环形船坞外径1200米、截面宽90米、轴向深180米；结构为六条径向桁架与双外环。",
+        "classification": "fictional",
+        "source_ids": [
+          "DESIGN"
+        ],
+        "confirmed": false,
+        "limitation": "尺度是独立设定；轨道、人工重力、结构荷载与航行能力均未推导。外部真空没有空气雾或可传播的外部轰鸣。"
+      },
+      {
+        "id": "F_SHADOW",
+        "claim": "不透明结构会遮挡直射光；阴影方向须与明确光源位置相对应。",
+        "classification": "known",
+        "source_ids": [
+          "OPTICS"
+        ],
+        "confirmed": false,
+        "limitation": "只用于一般视觉一致性；具体半影、装甲缝隙投影宽度与雾散射需几何/介质参数，不能直接由缝隙宽度推得。"
+      },
+      {
+        "id": "F_WORLD",
+        "claim": "轨道维修栖居带迎来日照，外侧巨型环形船坞以结构遮挡暴露公共检修通道。不是鲲鹏世界的换名版本。",
+        "classification": "fictional",
+        "source_ids": [
+          "DESIGN"
+        ],
+        "confirmed": false,
+        "limitation": "群体、城市与机械技术均为示例世界观，用户设定优先；数字意识/改造比例等不属于已证实科学。"
+      }
+    ]
+  },
+  "colossi": [
+    {
+      "id": "K01",
+      "label": "开口环形轨道船坞",
+      "dimensions_m": {
+        "outer_diameter": 1200,
+        "section_width": 90,
+        "axial_depth": 180
+      },
+      "structure_anchors": {
+        "silhouette": "带单一缺口的环形船坞，不出现鸟翼",
+        "ribs": "六条径向桁架连接两圈外环",
+        "dock": "缺口顺时针侧一座橙色检修坞，另一侧为双白灯"
+      },
+      "source_ids": [
+        "DESIGN"
+      ],
+      "scale_anchors": [
+        {
+          "id": "HUMAN",
+          "kind": "human",
+          "known_size_m": 1.75,
+          "source_ids": [
+            "DESIGN"
+          ]
+        },
+        {
+          "id": "VEHICLE",
+          "kind": "vehicle",
+          "known_size_m": 4.5,
+          "source_ids": [
+            "DESIGN"
+          ]
+        },
+        {
+          "id": "MID_BUILDING",
+          "kind": "platform",
+          "known_size_m": 80,
+          "source_ids": [
+            "DESIGN"
+          ]
+        }
+      ]
+    }
+  ],
+  "city_layers": [
+    {
+      "id": "L01",
+      "label": "内部维修街与交通层",
+      "min_z_m": 0,
+      "max_z_m": 15,
+      "source_ids": [
+        "DESIGN"
+      ]
+    },
+    {
+      "id": "L02",
+      "label": "检修栖居平台",
+      "min_z_m": 15,
+      "max_z_m": 80,
+      "source_ids": [
+        "DESIGN"
+      ]
+    },
+    {
+      "id": "L03",
+      "label": "外侧观测桁架",
+      "min_z_m": 80,
+      "max_z_m": 280,
+      "source_ids": [
+        "DESIGN"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "G01",
+      "label": "轨道维修人员",
+      "identity_anchors": [
+        "白灰加压服，胸前橙条",
+        "脸部不需固定名人形象"
+      ],
+      "source_ids": [
+        "DESIGN"
+      ]
+    },
+    {
+      "id": "G02",
+      "label": "货运通道值守者",
+      "identity_anchors": [
+        "深蓝工作服",
+        "右肩安全灯"
+      ],
+      "source_ids": [
+        "DESIGN"
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "id": "SUN",
+      "type": "sun",
+      "origin": "画面左上方太阳直射，遮挡来自已定义巨物结构",
+      "direction": "左上到右下",
+      "parent_light_id": null,
+      "source_ids": [
+        "DESIGN"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "K_REF",
+      "local_path": null,
+      "responsibility": "只参考巨物轮廓、结构和材质，不继承背景",
+      "availability": "placeholder"
+    },
+    {
+      "id": "C_REF",
+      "local_path": null,
+      "responsibility": "只参考场景层级、地标与光向，不固定机位",
+      "availability": "placeholder",
+      "visual_brief": "双层检修平台以橙色舷梯贯通，外侧观测桁架挂有两排白色工作灯"
+    }
+  ],
+  "audio_assets": [],
+  "shots": [
+    {
+      "id": "S01",
+      "title": "宏观揭示",
+      "version": 1,
+      "start_s": 0,
+      "duration_s": 10,
+      "end_s": 10,
+      "scene": "船坞外侧，栖居带与维修车同框",
+      "story_beat": "日照边界沿船坞外环推进",
+      "start_state": "外环尚在暗处",
+      "end_state": "亮线抵达舷窗",
+      "main_action": "日照边界沿船坞外环推进",
+      "continuity_note": null,
+      "world_fact_ids": [
+        "F_DIM",
+        "F_SHADOW",
+        "F_WORLD"
+      ],
+      "group_ids": [
+        "G01"
+      ],
+      "city_layer_ids": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "city_state": {
+        "L01": {
+          "label": "内部维修街与交通层",
+          "min_z_m": 0,
+          "max_z_m": 15
+        },
+        "L02": {
+          "label": "检修栖居平台",
+          "min_z_m": 15,
+          "max_z_m": 80
+        },
+        "L03": {
+          "label": "外侧观测桁架",
+          "min_z_m": 80,
+          "max_z_m": 280
+        }
+      },
+      "colossus_ids": [
+        "K01"
+      ],
+      "colossus_state": {
+        "K01": {
+          "silhouette": "带单一缺口的环形船坞，不出现鸟翼",
+          "ribs": "六条径向桁架连接两圈外环",
+          "dock": "缺口顺时针侧一座橙色检修坞，另一侧为双白灯"
+        }
+      },
+      "declared_changes": [],
+      "photography": {
+        "shot_size": "macro_wide",
+        "angle": "高侧位俯角50度",
+        "movement": "缓慢侧向平移带轻微呼吸感",
+        "optical_intent": "大景深与自然透视；f/11、35–50毫米只是风格意图，不是API精确参数；不过度虚化，不用纯黑纯白吞没结构。"
+      },
+      "emotion": {
+        "from": "陌生",
+        "to": "压抑",
+        "mapping": "空间层级和小幅手持呼吸感服务情绪，不为炫技连续晃动；尺度始终由同画幅参照支撑。"
+      },
+      "lighting": {
+        "light_ids": [
+          "SUN"
+        ],
+        "shadow_direction": "太阳自左上方直射，遮挡边界向右下移动",
+        "edge": "硬边保留局部半影，亮暗均保留纹理",
+        "scatter": "none",
+        "scatter_cause": null
+      },
+      "vertical_span": true,
+      "scale_references": [
+        {
+          "colossus_id": "K01",
+          "anchor_id": "VEHICLE",
+          "target_area_pct": 1,
+          "in_same_frame": true,
+          "intermediate_anchor_id": "MID_BUILDING",
+          "vertical_gap_m": 280
+        }
+      ],
+      "cameras": [
+        {
+          "id": "A",
+          "shot_size": "macro_wide",
+          "angle": "高侧位俯角50度",
+          "movement": "缓慢侧向平移带轻微呼吸感",
+          "switch_trigger": null
+        }
+      ],
+      "multi_camera_note": null,
+      "route": "multi_reference",
+      "frame_inputs": {
+        "first_id": null,
+        "last_id": null
+      },
+      "reference_bindings": [
+        {
+          "id": "K_REF",
+          "role": "只参考巨物轮廓、结构和材质，不继承背景",
+          "use": "structure"
+        },
+        {
+          "id": "C_REF",
+          "role": "只参考场景层级、地标与光向，不固定机位",
+          "use": "scene"
+        }
+      ],
+      "prompt": "@K_REF @C_REF\n检修车从桁架下经过，第一道亮线沿开口环的外缘展开。",
+      "sound_intent": {
+        "ambience": "内景仅建议设备低频与衣料细响；外部真空不设计可传播的空气声。",
+        "music": "可选合法用户配乐，克制低频60–90 BPM只是剪辑建议，不要求生成音乐。",
+        "narration_text": "",
+        "tts_voice_id": null,
+        "provided_audio_ids": [],
+        "handling": "undecided"
+      },
+      "human_qc_items": [
+        "同画幅人或车辆目标0.5%–2%是否可辨",
+        "巨物轮廓与结构锚点是否跨镜稳定",
+        "城市层级与起止状态是否连续",
+        "光源方向、阴影和散射是否相符",
+        "特写后是否回归宏观空间",
+        "情感与运镜是否匹配，声音是否真实复核"
+      ],
+      "media": {
+        "path": null,
+        "sha256": null,
+        "task_id": null
+      },
+      "qc": {
+        "status": "not_run",
+        "evidence_path": null,
+        "evidence_sha256": null
+      }
+    },
+    {
+      "id": "S02",
+      "title": "压抑反应",
+      "version": 1,
+      "start_s": 10,
+      "duration_s": 10,
+      "end_s": 20,
+      "scene": "有空气的舷窗内，外侧船坞与远处检修车可见",
+      "story_beat": "检修员透过舷窗抬眼",
+      "start_state": "亮线抵达舷窗",
+      "end_state": "检修员望向外环",
+      "main_action": "检修员透过舷窗抬眼",
+      "continuity_note": null,
+      "world_fact_ids": [
+        "F_DIM",
+        "F_SHADOW",
+        "F_WORLD"
+      ],
+      "group_ids": [
+        "G01"
+      ],
+      "city_layer_ids": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "city_state": {
+        "L01": {
+          "label": "内部维修街与交通层",
+          "min_z_m": 0,
+          "max_z_m": 15
+        },
+        "L02": {
+          "label": "检修栖居平台",
+          "min_z_m": 15,
+          "max_z_m": 80
+        },
+        "L03": {
+          "label": "外侧观测桁架",
+          "min_z_m": 80,
+          "max_z_m": 280
+        }
+      },
+      "colossus_ids": [
+        "K01"
+      ],
+      "colossus_state": {
+        "K01": {
+          "silhouette": "带单一缺口的环形船坞，不出现鸟翼",
+          "ribs": "六条径向桁架连接两圈外环",
+          "dock": "缺口顺时针侧一座橙色检修坞，另一侧为双白灯"
+        }
+      },
+      "declared_changes": [],
+      "photography": {
+        "shot_size": "closeup",
+        "angle": "侧面低仰角，保留开放天空",
+        "movement": "克制手持，随抬眼小幅抬轴",
+        "optical_intent": "大景深与自然透视；f/11、35–50毫米只是风格意图，不是API精确参数；不过度虚化，不用纯黑纯白吞没结构。"
+      },
+      "emotion": {
+        "from": "压抑",
+        "to": "敬畏",
+        "mapping": "空间层级和小幅手持呼吸感服务情绪，不为炫技连续晃动；尺度始终由同画幅参照支撑。"
+      },
+      "lighting": {
+        "light_ids": [
+          "SUN"
+        ],
+        "shadow_direction": "太阳自左上方直射，遮挡边界向右下移动",
+        "edge": "硬边保留局部半影，亮暗均保留纹理",
+        "scatter": "none",
+        "scatter_cause": null
+      },
+      "vertical_span": false,
+      "scale_references": [
+        {
+          "colossus_id": "K01",
+          "anchor_id": "HUMAN",
+          "target_area_pct": 1,
+          "in_same_frame": true,
+          "intermediate_anchor_id": null,
+          "vertical_gap_m": 0
+        }
+      ],
+      "cameras": [
+        {
+          "id": "A",
+          "shot_size": "closeup",
+          "angle": "侧面低仰角，保留开放天空",
+          "movement": "克制手持，随抬眼小幅抬轴",
+          "switch_trigger": null
+        }
+      ],
+      "multi_camera_note": null,
+      "route": "multi_reference",
+      "frame_inputs": {
+        "first_id": null,
+        "last_id": null
+      },
+      "reference_bindings": [
+        {
+          "id": "K_REF",
+          "role": "只参考巨物轮廓、结构和材质，不继承背景",
+          "use": "structure"
+        },
+        {
+          "id": "C_REF",
+          "role": "只参考场景层级、地标与光向，不固定机位",
+          "use": "scene"
+        }
+      ],
+      "prompt": "@K_REF @C_REF\n面罩映出橙色检修坞，舷窗后留出另一名工人的剪影。",
+      "sound_intent": {
+        "ambience": "内景仅建议设备低频与衣料细响；外部真空不设计可传播的空气声。",
+        "music": "可选合法用户配乐，克制低频60–90 BPM只是剪辑建议，不要求生成音乐。",
+        "narration_text": "",
+        "tts_voice_id": null,
+        "provided_audio_ids": [],
+        "handling": "undecided"
+      },
+      "human_qc_items": [
+        "同画幅人或车辆目标0.5%–2%是否可辨",
+        "巨物轮廓与结构锚点是否跨镜稳定",
+        "城市层级与起止状态是否连续",
+        "光源方向、阴影和散射是否相符",
+        "特写后是否回归宏观空间",
+        "情感与运镜是否匹配，声音是否真实复核"
+      ],
+      "media": {
+        "path": null,
+        "sha256": null,
+        "task_id": null
+      },
+      "qc": {
+        "status": "not_run",
+        "evidence_path": null,
+        "evidence_sha256": null
+      }
+    },
+    {
+      "id": "S03",
+      "title": "光影切割与宏观回归",
+      "version": 1,
+      "start_s": 20,
+      "duration_s": 10,
+      "end_s": 30,
+      "scene": "外部桁架跨越三个功能层，真空环境",
+      "story_beat": "遮光边界越过栖居平台",
+      "start_state": "检修员望向外环",
+      "end_state": "舷梯落入阴影",
+      "main_action": "遮光边界越过栖居平台",
+      "continuity_note": null,
+      "world_fact_ids": [
+        "F_DIM",
+        "F_SHADOW",
+        "F_WORLD"
+      ],
+      "group_ids": [
+        "G01"
+      ],
+      "city_layer_ids": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "city_state": {
+        "L01": {
+          "label": "内部维修街与交通层",
+          "min_z_m": 0,
+          "max_z_m": 15
+        },
+        "L02": {
+          "label": "检修栖居平台",
+          "min_z_m": 15,
+          "max_z_m": 80
+        },
+        "L03": {
+          "label": "外侧观测桁架",
+          "min_z_m": 80,
+          "max_z_m": 280
+        }
+      },
+      "colossus_ids": [
+        "K01"
+      ],
+      "colossus_state": {
+        "K01": {
+          "silhouette": "带单一缺口的环形船坞，不出现鸟翼",
+          "ribs": "六条径向桁架连接两圈外环",
+          "dock": "缺口顺时针侧一座橙色检修坞，另一侧为双白灯"
+        }
+      },
+      "declared_changes": [],
+      "photography": {
+        "shot_size": "wide",
+        "angle": "侧逆光斜轴20度",
+        "movement": "沿光影边界短距离侧移",
+        "optical_intent": "大景深与自然透视；f/11、35–50毫米只是风格意图，不是API精确参数；不过度虚化，不用纯黑纯白吞没结构。"
+      },
+      "emotion": {
+        "from": "敬畏",
+        "to": "沉思",
+        "mapping": "空间层级和小幅手持呼吸感服务情绪，不为炫技连续晃动；尺度始终由同画幅参照支撑。"
+      },
+      "lighting": {
+        "light_ids": [
+          "SUN"
+        ],
+        "shadow_direction": "太阳自左上方直射，遮挡边界向右下移动",
+        "edge": "硬边保留局部半影，亮暗均保留纹理",
+        "scatter": "none",
+        "scatter_cause": null
+      },
+      "vertical_span": true,
+      "scale_references": [
+        {
+          "colossus_id": "K01",
+          "anchor_id": "VEHICLE",
+          "target_area_pct": 1,
+          "in_same_frame": true,
+          "intermediate_anchor_id": "MID_BUILDING",
+          "vertical_gap_m": 280
+        }
+      ],
+      "cameras": [
+        {
+          "id": "A",
+          "shot_size": "wide",
+          "angle": "侧逆光斜轴20度",
+          "movement": "沿光影边界短距离侧移",
+          "switch_trigger": null
+        }
+      ],
+      "multi_camera_note": null,
+      "route": "multi_reference",
+      "frame_inputs": {
+        "first_id": null,
+        "last_id": null
+      },
+      "reference_bindings": [
+        {
+          "id": "K_REF",
+          "role": "只参考巨物轮廓、结构和材质，不继承背景",
+          "use": "structure"
+        },
+        {
+          "id": "C_REF",
+          "role": "只参考场景层级、地标与光向，不固定机位",
+          "use": "scene"
+        }
+      ],
+      "prompt": "@K_REF @C_REF\n外环截断日照，明暗交界扫过舷梯，末端白灯仍然清晰。",
+      "sound_intent": {
+        "ambience": "内景仅建议设备低频与衣料细响；外部真空不设计可传播的空气声。",
+        "music": "可选合法用户配乐，克制低频60–90 BPM只是剪辑建议，不要求生成音乐。",
+        "narration_text": "",
+        "tts_voice_id": null,
+        "provided_audio_ids": [],
+        "handling": "undecided"
+      },
+      "human_qc_items": [
+        "同画幅人或车辆目标0.5%–2%是否可辨",
+        "巨物轮廓与结构锚点是否跨镜稳定",
+        "城市层级与起止状态是否连续",
+        "光源方向、阴影和散射是否相符",
+        "特写后是否回归宏观空间",
+        "情感与运镜是否匹配，声音是否真实复核"
+      ],
+      "media": {
+        "path": null,
+        "sha256": null,
+        "task_id": null
+      },
+      "qc": {
+        "status": "not_run",
+        "evidence_path": null,
+        "evidence_sha256": null
+      }
+    },
+    {
+      "id": "S04",
+      "title": "共同视线",
+      "version": 1,
+      "start_s": 30,
+      "duration_s": 10,
+      "end_s": 40,
+      "scene": "有空气的开放检修街，舷窗保留巨构背景",
+      "story_beat": "两类人员沿检修街同时停步",
+      "start_state": "舷梯落入阴影",
+      "end_state": "检修街上两人停步",
+      "main_action": "两类人员沿检修街同时停步",
+      "continuity_note": null,
+      "world_fact_ids": [
+        "F_DIM",
+        "F_SHADOW",
+        "F_WORLD"
+      ],
+      "group_ids": [
+        "G01",
+        "G02"
+      ],
+      "city_layer_ids": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "city_state": {
+        "L01": {
+          "label": "内部维修街与交通层",
+          "min_z_m": 0,
+          "max_z_m": 15
+        },
+        "L02": {
+          "label": "检修栖居平台",
+          "min_z_m": 15,
+          "max_z_m": 80
+        },
+        "L03": {
+          "label": "外侧观测桁架",
+          "min_z_m": 80,
+          "max_z_m": 280
+        }
+      },
+      "colossus_ids": [
+        "K01"
+      ],
+      "colossus_state": {
+        "K01": {
+          "silhouette": "带单一缺口的环形船坞，不出现鸟翼",
+          "ribs": "六条径向桁架连接两圈外环",
+          "dock": "缺口顺时针侧一座橙色检修坞，另一侧为双白灯"
+        }
+      },
+      "declared_changes": [],
+      "photography": {
+        "shot_size": "wide",
+        "angle": "低侧位弧线观察",
+        "movement": "围绕群体小幅弧线移动",
+        "optical_intent": "大景深与自然透视；f/11、35–50毫米只是风格意图，不是API精确参数；不过度虚化，不用纯黑纯白吞没结构。"
+      },
+      "emotion": {
+        "from": "疏离",
+        "to": "短暂共感",
+        "mapping": "空间层级和小幅手持呼吸感服务情绪，不为炫技连续晃动；尺度始终由同画幅参照支撑。"
+      },
+      "lighting": {
+        "light_ids": [
+          "SUN"
+        ],
+        "shadow_direction": "太阳自左上方直射，遮挡边界向右下移动",
+        "edge": "硬边保留局部半影，亮暗均保留纹理",
+        "scatter": "none",
+        "scatter_cause": null
+      },
+      "vertical_span": false,
+      "scale_references": [
+        {
+          "colossus_id": "K01",
+          "anchor_id": "HUMAN",
+          "target_area_pct": 1,
+          "in_same_frame": true,
+          "intermediate_anchor_id": null,
+          "vertical_gap_m": 0
+        }
+      ],
+      "cameras": [
+        {
+          "id": "A",
+          "shot_size": "wide",
+          "angle": "低侧位弧线观察",
+          "movement": "围绕群体小幅弧线移动",
+          "switch_trigger": null
+        }
+      ],
+      "multi_camera_note": null,
+      "route": "multi_reference",
+      "frame_inputs": {
+        "first_id": null,
+        "last_id": null
+      },
+      "reference_bindings": [
+        {
+          "id": "K_REF",
+          "role": "只参考巨物轮廓、结构和材质，不继承背景",
+          "use": "structure"
+        },
+        {
+          "id": "C_REF",
+          "role": "只参考场景层级、地标与光向，不固定机位",
+          "use": "scene"
+        }
+      ],
+      "prompt": "@K_REF @C_REF\n两人隔着栏杆停下，透过同一扇舷窗望向外环的缺口。",
+      "sound_intent": {
+        "ambience": "内景仅建议设备低频与衣料细响；外部真空不设计可传播的空气声。",
+        "music": "可选合法用户配乐，克制低频60–90 BPM只是剪辑建议，不要求生成音乐。",
+        "narration_text": "",
+        "tts_voice_id": null,
+        "provided_audio_ids": [],
+        "handling": "undecided"
+      },
+      "human_qc_items": [
+        "同画幅人或车辆目标0.5%–2%是否可辨",
+        "巨物轮廓与结构锚点是否跨镜稳定",
+        "城市层级与起止状态是否连续",
+        "光源方向、阴影和散射是否相符",
+        "特写后是否回归宏观空间",
+        "情感与运镜是否匹配，声音是否真实复核"
+      ],
+      "media": {
+        "path": null,
+        "sha256": null,
+        "task_id": null
+      },
+      "qc": {
+        "status": "not_run",
+        "evidence_path": null,
+        "evidence_sha256": null
+      }
+    },
+    {
+      "id": "S05",
+      "title": "宏观收束",
+      "version": 1,
+      "start_s": 40,
+      "duration_s": 10,
+      "end_s": 50,
+      "scene": "外侧观测桁架，船坞与地球弧线的宏观关系",
+      "story_beat": "船坞缺口露出远处地球弧线",
+      "start_state": "检修街上两人停步",
+      "end_state": "缺口中露出地球弧线",
+      "main_action": "船坞缺口露出远处地球弧线",
+      "continuity_note": null,
+      "world_fact_ids": [
+        "F_DIM",
+        "F_SHADOW",
+        "F_WORLD"
+      ],
+      "group_ids": [
+        "G01"
+      ],
+      "city_layer_ids": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "city_state": {
+        "L01": {
+          "label": "内部维修街与交通层",
+          "min_z_m": 0,
+          "max_z_m": 15
+        },
+        "L02": {
+          "label": "检修栖居平台",
+          "min_z_m": 15,
+          "max_z_m": 80
+        },
+        "L03": {
+          "label": "外侧观测桁架",
+          "min_z_m": 80,
+          "max_z_m": 280
+        }
+      },
+      "colossus_ids": [
+        "K01"
+      ],
+      "colossus_state": {
+        "K01": {
+          "silhouette": "带单一缺口的环形船坞，不出现鸟翼",
+          "ribs": "六条径向桁架连接两圈外环",
+          "dock": "缺口顺时针侧一座橙色检修坞，另一侧为双白灯"
+        }
+      },
+      "declared_changes": [],
+      "photography": {
+        "shot_size": "macro_wide",
+        "angle": "低位仰角向城市高层回望",
+        "movement": "低位弧线上升，保持巨物与城市共同入画",
+        "optical_intent": "大景深与自然透视；f/11、35–50毫米只是风格意图，不是API精确参数；不过度虚化，不用纯黑纯白吞没结构。"
+      },
+      "emotion": {
+        "from": "沉思",
+        "to": "开放余韵",
+        "mapping": "空间层级和小幅手持呼吸感服务情绪，不为炫技连续晃动；尺度始终由同画幅参照支撑。"
+      },
+      "lighting": {
+        "light_ids": [
+          "SUN"
+        ],
+        "shadow_direction": "太阳自左上方直射，遮挡边界向右下移动",
+        "edge": "硬边保留局部半影，亮暗均保留纹理",
+        "scatter": "none",
+        "scatter_cause": null
+      },
+      "vertical_span": true,
+      "scale_references": [
+        {
+          "colossus_id": "K01",
+          "anchor_id": "VEHICLE",
+          "target_area_pct": 1,
+          "in_same_frame": true,
+          "intermediate_anchor_id": "MID_BUILDING",
+          "vertical_gap_m": 280
+        }
+      ],
+      "cameras": [
+        {
+          "id": "A",
+          "shot_size": "macro_wide",
+          "angle": "低位仰角向城市高层回望",
+          "movement": "低位弧线上升，保持巨物与城市共同入画",
+          "switch_trigger": null
+        }
+      ],
+      "multi_camera_note": null,
+      "route": "multi_reference",
+      "frame_inputs": {
+        "first_id": null,
+        "last_id": null
+      },
+      "reference_bindings": [
+        {
+          "id": "K_REF",
+          "role": "只参考巨物轮廓、结构和材质，不继承背景",
+          "use": "structure"
+        },
+        {
+          "id": "C_REF",
+          "role": "只参考场景层级、地标与光向，不固定机位",
+          "use": "scene"
+        }
+      ],
+      "prompt": "@K_REF @C_REF\n前景维修车驶离，缺口内出现蓝色地球弧线，镜头停住。",
+      "sound_intent": {
+        "ambience": "内景仅建议设备低频与衣料细响；外部真空不设计可传播的空气声。",
+        "music": "可选合法用户配乐，克制低频60–90 BPM只是剪辑建议，不要求生成音乐。",
+        "narration_text": "",
+        "tts_voice_id": null,
+        "provided_audio_ids": [],
+        "handling": "undecided"
+      },
+      "human_qc_items": [
+        "同画幅人或车辆目标0.5%–2%是否可辨",
+        "巨物轮廓与结构锚点是否跨镜稳定",
+        "城市层级与起止状态是否连续",
+        "光源方向、阴影和散射是否相符",
+        "特写后是否回归宏观空间",
+        "情感与运镜是否匹配，声音是否真实复核"
+      ],
+      "media": {
+        "path": null,
+        "sha256": null,
+        "task_id": null
+      },
+      "qc": {
+        "status": "not_run",
+        "evidence_path": null,
+        "evidence_sha256": null
+      }
+    }
+  ],
+  "recommendation": {
+    "pilot_shot_id": "S01",
+    "status": "not_offered",
+    "verification_points": [
+      "巨物尺度参照可辨",
+      "三项结构锚点稳定",
+      "物理光源与城市层级明确"
+    ],
+    "next_action": "仅建议一次代表性主镜小样；获明确制作及付费授权后由执行层实施。小样通过再继续同一短片；拒绝/忽略/只查单停止推荐。"
+  },
+  "revision_history": []
+}
