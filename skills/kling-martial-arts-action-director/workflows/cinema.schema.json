@@ -1,0 +1,716 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cinedance:plan:2.0.0",
+  "title": "武打动作短片计划2.0.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_id",
+    "language",
+    "purpose",
+    "facts",
+    "assets",
+    "shots"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "project_id": {
+      "$ref": "#/$defs/id"
+    },
+    "language": {
+      "enum": [
+        "zh",
+        "en"
+      ]
+    },
+    "purpose": {
+      "enum": [
+        "story",
+        "trailer",
+        "advert",
+        "mv",
+        "concept",
+        "offline_test"
+      ]
+    },
+    "facts": {
+      "type": "object",
+      "required": [
+        "sources",
+        "story"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "story": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dialogue": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "director_preferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/shot"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "description"
+          ],
+          "properties": {
+            "kind": {
+              "const": "planned"
+            },
+            "description": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "path"
+          ],
+          "properties": {
+            "kind": {
+              "const": "local"
+            },
+            "path": {
+              "$ref": "#/$defs/text"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "url"
+          ],
+          "properties": {
+            "kind": {
+              "const": "https"
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://"
+            }
+          }
+        }
+      ]
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "status",
+        "identity_lock",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "character",
+            "scene",
+            "prop",
+            "first_frame",
+            "last_frame",
+            "review_board"
+          ]
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "identity_confirmed",
+            "ready"
+          ]
+        },
+        "identity_lock": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "asset_id",
+        "id",
+        "role",
+        "type"
+      ],
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "type": {
+          "enum": [
+            "refer_image",
+            "first_frame",
+            "last_frame"
+          ]
+        }
+      }
+    },
+    "generation": {
+      "type": "object",
+      "required": [
+        "action",
+        "model",
+        "resolution",
+        "prompt_mode",
+        "references"
+      ],
+      "properties": {
+        "action": {
+          "enum": [
+            "text-video",
+            "animate",
+            "reference-video"
+          ]
+        },
+        "model": {
+          "const": "kling-4.5-preview"
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "1080p"
+          ]
+        },
+        "prompt_mode": {
+          "enum": [
+            "director",
+            "precision"
+          ]
+        },
+        "precision_declaration_file": {
+          "$ref": "#/$defs/text"
+        },
+        "aspect_ratio": {
+          "enum": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "adaptive"
+          ]
+        },
+        "references": {
+          "type": "array",
+          "maxItems": 9,
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "text-video"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "aspect_ratio"
+            ],
+            "properties": {
+              "references": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "reference-video"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "aspect_ratio"
+            ],
+            "properties": {
+              "references": {
+                "minItems": 1,
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/reference"
+                    },
+                    {
+                      "properties": {
+                        "type": {
+                          "const": "refer_image"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "animate"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "aspect_ratio"
+              ]
+            },
+            "properties": {
+              "references": {
+                "minItems": 1,
+                "maxItems": 2,
+                "prefixItems": [
+                  {
+                    "properties": {
+                      "type": {
+                        "const": "first_frame"
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "type": {
+                        "const": "last_frame"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "prompt_mode": {
+                "const": "precision"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "precision_declaration_file"
+            ]
+          }
+        }
+      ]
+    },
+    "nine": {
+      "type": "object",
+      "required": [
+        "context",
+        "format",
+        "staging",
+        "optics",
+        "camera",
+        "action",
+        "physics",
+        "lighting",
+        "sound",
+        "beats"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/text"
+        },
+        "format": {
+          "$ref": "#/$defs/text"
+        },
+        "staging": {
+          "$ref": "#/$defs/text"
+        },
+        "optics": {
+          "$ref": "#/$defs/text"
+        },
+        "camera": {
+          "$ref": "#/$defs/text"
+        },
+        "action": {
+          "$ref": "#/$defs/text"
+        },
+        "physics": {
+          "$ref": "#/$defs/text"
+        },
+        "lighting": {
+          "$ref": "#/$defs/text"
+        },
+        "sound": {
+          "$ref": "#/$defs/text"
+        },
+        "beats": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "start",
+              "end",
+              "move",
+              "response",
+              "result",
+              "camera"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0
+              },
+              "move": {
+                "type": "string",
+                "minLength": 1
+              },
+              "response": {
+                "type": "string",
+                "minLength": 1
+              },
+              "result": {
+                "type": "string",
+                "minLength": 1
+              },
+              "camera": {
+                "type": "string",
+                "minLength": 1
+              },
+              "direction": {
+                "type": "object",
+                "required": [
+                  "impact",
+                  "pace",
+                  "mode",
+                  "subject",
+                  "trigger",
+                  "landing",
+                  "protect",
+                  "accent"
+                ],
+                "properties": {
+                  "impact": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "pace": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "mode": {
+                    "enum": [
+                      "track",
+                      "low",
+                      "pov",
+                      "fpv",
+                      "long",
+                      "ramp",
+                      "environment",
+                      "group",
+                      "fixed"
+                    ]
+                  },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "trigger": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "landing": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "protect": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "accent": {
+                    "enum": [
+                      "lead",
+                      "peak",
+                      "release",
+                      "link"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "character_state": {
+      "type": "object",
+      "required": [
+        "visible",
+        "position_m",
+        "body_facing",
+        "gaze",
+        "screen_side",
+        "appearance_state",
+        "action_state",
+        "prop_state",
+        "emotion"
+      ],
+      "properties": {
+        "visible": {
+          "type": "boolean"
+        },
+        "position_m": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "body_facing": {
+          "$ref": "#/$defs/text"
+        },
+        "gaze": {
+          "$ref": "#/$defs/text"
+        },
+        "screen_side": {
+          "enum": [
+            "left",
+            "right",
+            "center",
+            "offscreen"
+          ]
+        },
+        "appearance_state": {
+          "$ref": "#/$defs/text"
+        },
+        "action_state": {
+          "$ref": "#/$defs/text"
+        },
+        "prop_state": {
+          "type": "object"
+        },
+        "emotion": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "required": [
+        "location",
+        "layout",
+        "light_direction",
+        "characters"
+      ],
+      "properties": {
+        "location": {
+          "$ref": "#/$defs/text"
+        },
+        "layout": {
+          "$ref": "#/$defs/text"
+        },
+        "light_direction": {
+          "$ref": "#/$defs/text"
+        },
+        "characters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/character_state"
+          }
+        }
+      }
+    },
+    "continuity": {
+      "type": "object",
+      "required": [
+        "scene_id",
+        "axis_id",
+        "camera_side",
+        "start",
+        "end"
+      ],
+      "properties": {
+        "scene_id": {
+          "$ref": "#/$defs/id"
+        },
+        "axis_id": {
+          "$ref": "#/$defs/text"
+        },
+        "camera_side": {
+          "enum": [
+            "A",
+            "B",
+            "neutral"
+          ]
+        },
+        "transition_in": {
+          "enum": [
+            "continuous",
+            "ellipsis",
+            "new_scene"
+          ]
+        },
+        "transition_reason": {
+          "$ref": "#/$defs/text"
+        },
+        "axis_strategy": {
+          "enum": [
+            "neutral_reestablish",
+            "motivated_crossing"
+          ]
+        },
+        "axis_evidence": {
+          "$ref": "#/$defs/text"
+        },
+        "intentional_changes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "start": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "end": {
+          "$ref": "#/$defs/endpoint"
+        }
+      }
+    },
+    "shot": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "duration",
+        "generation",
+        "nine",
+        "prompt",
+        "continuity"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 45
+        },
+        "intent": {
+          "$ref": "#/$defs/text"
+        },
+        "generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "nine": {
+          "$ref": "#/$defs/nine"
+        },
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "dialogue": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requires_accepted_shots": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "continuity": {
+          "$ref": "#/$defs/continuity"
+        }
+      }
+    }
+  }
+}

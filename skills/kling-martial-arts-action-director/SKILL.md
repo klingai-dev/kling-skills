@@ -1,30 +1,13 @@
 ---
 name: kling-martial-arts-action-director
 slug: kling-martial-arts-action-director
-displayName: 可灵AI打斗视频生成｜武打动作设计、打击感强化与电影运镜
+displayName: "可灵AI打斗视频生成｜武打动作设计、打击感强化与电影运镜"
 version: 2.1.0
-description: 想拍一场好看的打戏，或已有视频看起来像排舞、节奏太慢、打击感弱、人物穿模、镜头一转就分不清谁占上风？给一句构想、角色图、分镜或已有动作片段，可灵AI帮你设计武侠短片、功夫视频、双人对决和多人追逐。逐拍写清动作与回应、速度变化、摄影机跟谁、在哪里停，交付动作节拍表、运镜方案和可复制的打斗提示词。已有视频可在本地抽帧，定位值得复看的时间段，结合看片给出原因、改前改后对照与复验要点。需要出片时可用文生视频、图生视频或多图参考先试拍一镜，确认后逐镜制作，只重做不满意的独立片段，复核前后衔接后按条件拼接成片。
-summary: 从一句话设计有力度、看得清的打戏，也能复盘已有视频，找出问题并只改不满意的镜头。
-tags:
-- 可灵AI
-- 打斗视频生成
-- 武打动作设计
-- 打击感
-- 速度感
-- 电影运镜
-- 打斗提示词
-- 动作片诊断
-permissions:
-- env
-- network
-- shell
-metadata:
-  openclaw:
-    requires:
-      bins:
-      - python3
-    primaryEnv: KLING_API_KEY
-    homepage: https://klingai.com/document-api/
+description: "想拍一场好看的打戏，或已有视频看起来像排舞、节奏太慢、打击感弱、人物穿模、镜头一转就分不清谁占上风？给一句构想、角色图、分镜或已有动作片段，可灵AI帮你设计武侠短片、功夫视频、双人对决和多人追逐。逐拍写清动作与回应、速度变化、摄影机跟谁、在哪里停，交付动作节拍表、运镜方案和可复制的打斗提示词。已有视频可在本地抽帧，定位值得复看的时间段，结合看片给出原因、改前改后对照与复验要点。需要出片时可用文生视频、图生视频或多图参考先试拍一镜，确认后逐镜制作，只重做不满意的独立片段，复核前后衔接后按条件拼接成片。"
+summary: "从一句话设计有力度、看得清的打戏，也能复盘已有视频，找出问题并只改不满意的镜头。"
+tags: ["可灵AI", "打斗视频生成", "武打动作设计", "打击感", "速度感", "电影运镜", "打斗提示词", "动作片诊断"]
+permissions: ["env", "network", "shell"]
+metadata: {"openclaw": {"requires": {"bins": ["python3"]}, "primaryEnv": "KLING_API_KEY", "homepage": "https://klingai.com/document-api/"}, "distribution_channel": "github", "version": "2.1.0", "tags": "github"}
 ---
 
 # 可灵AI打斗视频生成｜武打动作设计、打击感强化与电影运镜
