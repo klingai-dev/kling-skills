@@ -2,7 +2,7 @@
 
 **可灵4.5 / Kling4.5 抢先体验！！！** Turn a prompt or a pair of keyframes into a video with [Kling 4.5 AI Video Generator](skills/kling-4-5-video/SKILL.md). 用文字、图片或首尾帧生成视频，先看 480p 样片，满意后再转 1080p 正片。
 
-[Symmetrical short films 2.0.0 · 韦斯安德森风对称短片](https://github.com/klingai-dev/kling-skills/releases/tag/kling-wes-anderson-film-v2.0.0) · [Manga 1.4.0 · 八种日漫画风与图生视频](https://github.com/klingai-dev/kling-skills/releases/tag/kling-clamp-manga-v1.4.0) · [Music Video 2.2.0 · 多类型 MV 与歌词视频](https://github.com/klingai-dev/kling-skills/releases/tag/kling-music-video-v2.2.0) · [78 individual ZIPs · 78 款独立安装包](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Download index · 按名称下载](DOWNLOADS.md)
+[Creative Asset Studio 2.0.1 · 创作资产工作室](https://github.com/klingai-dev/kling-skills/releases/tag/kling-asset-production-master-v2.0.1) · [Symmetrical short films 2.0.0 · 韦斯安德森风对称短片](https://github.com/klingai-dev/kling-skills/releases/tag/kling-wes-anderson-film-v2.0.0) · [Manga 1.4.0 · 八种日漫画风与图生视频](https://github.com/klingai-dev/kling-skills/releases/tag/kling-clamp-manga-v1.4.0) · [Music Video 2.2.0 · 多类型 MV 与歌词视频](https://github.com/klingai-dev/kling-skills/releases/tag/kling-music-video-v2.2.0) · [78 individual ZIPs · 78 款独立安装包](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Download index · 按名称下载](DOWNLOADS.md)
 
 ## Quick start · 安装可灵4.5 AI视频生成工作室
 
@@ -72,9 +72,9 @@ Planning and local request previews create no paid tasks. A 480p video draft and
 </details>
 
 <details>
-<summary>Images & characters · 图像与角色 (9)</summary>
+<summary>Images & characters · 图像与角色 (10)</summary>
 
-[kling-clamp-manga](skills/kling-clamp-manga/SKILL.md) · [kling-character-refs](skills/kling-character-refs/SKILL.md) · [kling-character-builder](skills/kling-character-builder/SKILL.md) · [kling-character-card-gen](skills/kling-character-card-gen/SKILL.md) · [kling-image-generation](skills/kling-image-generation/SKILL.md) · [kling-mirror-selfie](skills/kling-mirror-selfie/SKILL.md) · [kling-visual-design](skills/kling-visual-design/SKILL.md) · [kling-video-cover-maker](skills/kling-video-cover-maker/SKILL.md) · [kling-video-drama-assets](skills/kling-video-drama-assets/SKILL.md)
+[kling-asset-production-master](skills/kling-asset-production-master/SKILL.md) · [kling-clamp-manga](skills/kling-clamp-manga/SKILL.md) · [kling-character-refs](skills/kling-character-refs/SKILL.md) · [kling-character-builder](skills/kling-character-builder/SKILL.md) · [kling-character-card-gen](skills/kling-character-card-gen/SKILL.md) · [kling-image-generation](skills/kling-image-generation/SKILL.md) · [kling-mirror-selfie](skills/kling-mirror-selfie/SKILL.md) · [kling-visual-design](skills/kling-visual-design/SKILL.md) · [kling-video-cover-maker](skills/kling-video-cover-maker/SKILL.md) · [kling-video-drama-assets](skills/kling-video-drama-assets/SKILL.md)
 
 </details>
 

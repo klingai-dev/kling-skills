@@ -1,0 +1,4 @@
+# Local image decoding and final image QC; generation itself uses the Python standard library.
+Pillow>=10.0
+# Optional audio/video QC requires FFmpeg on PATH.
+# First browser account binding requires Node.js 18+.

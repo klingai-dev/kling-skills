@@ -1,0 +1,29 @@
+可灵AI创作资产工作室 · 2.0.1
+
+保留第三方程序的版权、署名及许可要求；创作文本的权利与再分发授权须单独核实。
+本次改造不代表取得新的授权或改变任何第三方权利。发布到公开平台前应确认原创作文本的再分发授权。
+
+程序来源声明：
+Kling Creative Studio
+
+The device authorization flow and shared account format are adapted from
+kling-effects-video 2.0.1. The generation client and task collection helpers
+are adapted from the Kling open-platform project.
+
+2026-12-07: Updated package identification, image and video request routing,
+task receipts and recovery, and creative workflows for the original release.
+
+2026-12-29: Adapted the existing asset-production workflow and the local
+Kling 4.5 Preview B-end client from the project release dated 2026-12-28.
+Added asset handoff validation and single-subject animation safeguards;
+updated package identity, workflow references and distribution descriptions.
+No third-party generation provider, credential, paid job or online canvas
+is included in this release. Public competitor descriptions were used only
+for product comparison and were not copied as executable instructions.
+
+2026-12-29 (2.0.1): Clarified the asset-production boundary with the
+separate kling-film-casting-director skill and added selected-character
+handoff guidance. This release does not bundle, modify, install or execute
+the casting skill. Generation client code and licensing remain unchanged.
+
+See LICENSE.txt for the Apache License, Version 2.0.
