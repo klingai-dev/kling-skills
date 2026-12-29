@@ -1,0 +1,28 @@
+可灵创作技能包
+
+保留第三方程序的版权、署名及许可要求；创作文本的权利与再分发授权须单独核实。
+本次仅统一包标识和说明展示，不代表取得新的授权或改变任何第三方权利。
+
+程序来源声明：
+Kling Creative Studio
+
+The device authorization flow and shared account format are adapted from
+kling-effects-video 2.0.1. The generation client and task collection helpers
+are adapted from the Kling open-platform project.
+
+2026-12-07: Updated package identification, image and video request routing,
+task receipts and recovery, and creative workflows for this release.
+
+2026-12-28 (2.0.0): rebuilt for Kling's B-side open-platform API from
+kling-wes-anderson-style-short (creative references and style method) and the
+kling-y2k-3d-cartoon-mv 2.1.0 tooling (account bind with real skill name
+reporting, Kling 4.5 Preview selection by permission evidence, input preflight,
+preview-then-confirm submission, task collection, manual acceptance, delivery
+ledger, official lip-sync as separately confirmed and billed steps). Added Wes
+specific tools: local chapter title card generator (titlecard.py, Pillow) and
+local symmetry / palette acceptance check (shotcheck.py, Pillow + FFmpeg);
+character setting-sheet prompt suffix (--setting); assembly now accepts PNG
+title cards. Music and lyric features are not included. No live account
+binding, lip-sync or paid generation was used during this revision.
+
+See LICENSE.txt for the Apache License, Version 2.0.

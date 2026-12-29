@@ -1,6 +1,6 @@
 # GitHub downloads · 独立安装包
 
-[kling-clamp-manga-v1.4.0](https://github.com/klingai-dev/kling-skills/releases/tag/kling-clamp-manga-v1.4.0) · [kling-music-video-v2.2.0](https://github.com/klingai-dev/kling-skills/releases/tag/kling-music-video-v2.2.0) · [skills-2026-12-24](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Installation · 安装说明](README.md)
+[kling-wes-anderson-film-v2.0.0](https://github.com/klingai-dev/kling-skills/releases/tag/kling-wes-anderson-film-v2.0.0) · [kling-clamp-manga-v1.4.0](https://github.com/klingai-dev/kling-skills/releases/tag/kling-clamp-manga-v1.4.0) · [kling-music-video-v2.2.0](https://github.com/klingai-dev/kling-skills/releases/tag/kling-music-video-v2.2.0) · [skills-2026-12-24](https://github.com/klingai-dev/kling-skills/releases/tag/skills-2026-12-24) · [Installation · 安装说明](README.md)
 
 One ZIP per skill. Check the ZIP against the digest below before extracting. Keep the folder intact. 每个压缩包保留一个同名目录，包内 SHA256SUMS.txt 用于解压后逐文件校验。
 
@@ -82,6 +82,7 @@ One ZIP per skill. Check the ZIP against the digest below before extracting. Kee
 | [kling-video-studio](skills/kling-video-studio/SKILL.md) | [2.2.0](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-video-studio-2.2.0-github.zip) | `1edb4f540a244a6ccc77b5746acbd035e370db7c4e68bed3952e10675d4b1fb9` |
 | [kling-visual-design](skills/kling-visual-design/SKILL.md) | [2.0.1](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-visual-design-2.0.1-github.zip) | `6d09f88ba27af25e90d2c469c0e6247523ca389f3053de598b499afa12e0387b` |
 | [kling-web-research](skills/kling-web-research/SKILL.md) | [2.0.1](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-web-research-2.0.1-github.zip) | `a624893fe79a49bd60b29817f5d459a6168b63bc25c1f75795adf2fc57c8b115` |
+| [kling-wes-anderson-film](skills/kling-wes-anderson-film/SKILL.md) | [2.0.0](https://github.com/klingai-dev/kling-skills/releases/download/kling-wes-anderson-film-v2.0.0/kling-wes-anderson-film-2.0.0-github.zip) | `ca6d0719cc27aa9d14d94c61a6d978672a1f16a106ea6658642d57db2fbeb393` |
 | [kling-writer](skills/kling-writer/SKILL.md) | [2.0.1](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-writer-2.0.1-github.zip) | `2f83fa6f361dbf17b7b734dd2154f5740f823038445c385e2a1427c198b4ad5d` |
 | [kling-wx-video-decomposer](skills/kling-wx-video-decomposer/SKILL.md) | [2.0.1](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/kling-wx-video-decomposer-2.0.1-github.zip) | `339d2543e9c23d69ad6a0a80e731ca8a5aa092c81cd7f4db536d3033416ce2fb` |
 | [product-photoshoot](skills/product-photoshoot/SKILL.md) | [2.3.0](https://github.com/klingai-dev/kling-skills/releases/download/skills-2026-12-24/product-photoshoot-2.3.0-github.zip) | `bef5c8eb8beb0a824e718b98539dc29c2b8ac648a86a853878972ae9ae8fde61` |
