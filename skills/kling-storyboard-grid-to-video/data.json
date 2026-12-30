@@ -1,0 +1,11 @@
+{
+  "name": "kling-storyboard-grid-to-video",
+  "slug": "kling-storyboard-grid-to-video",
+  "user_agent_name": "kling-storyboard-grid-to-video",
+  "skillId": "kling-storyboard-grid-to-video",
+  "displayName": "可灵AI多宫格转视频｜四格、六格与九宫格分镜",
+  "version": "2.1.0",
+  "skillVersion": "2.1.0",
+  "channel": "github",
+  "displayNameEn": "Kling Storyboard Grid to Video"
+}

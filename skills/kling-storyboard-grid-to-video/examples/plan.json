@@ -1,0 +1,48 @@
+{
+  "project": "LastTrain",
+  "skill": "kling-storyboard-grid-to-video",
+  "ratio": "16:9",
+  "look": "雨后蓝调站台，黄围巾旅客，深绿手箱，车门在画面右边",
+  "total": 8,
+  "shots": [
+    {
+      "id": "G01",
+      "revision": 1,
+      "seconds": 8,
+      "body": "末班车关门前，旅客赶上列车，回望站台。",
+      "in": "旅客立在钟下，手箱在右手",
+      "out": "旅客在车内回头，黄围巾垂下",
+      "source": "design",
+      "cols": 2,
+      "rows": 2,
+      "cut": "cuts",
+      "route": "first_frame",
+      "beats": [
+        {
+          "n": 1,
+          "end": 1.5,
+          "action": "黄围巾旅客从钟下起跑",
+          "camera": "远景固定"
+        },
+        {
+          "n": 2,
+          "end": 4,
+          "action": "跑至黄线前",
+          "camera": "侧跟中景"
+        },
+        {
+          "n": 3,
+          "end": 6,
+          "action": "迈进右侧车门，手箱随后",
+          "camera": "低机位近景"
+        },
+        {
+          "n": 4,
+          "end": 8,
+          "action": "车内回望，围巾垂落",
+          "camera": "中景固定"
+        }
+      ]
+    }
+  ]
+}
