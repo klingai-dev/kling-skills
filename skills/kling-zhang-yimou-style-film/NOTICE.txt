@@ -1,0 +1,35 @@
+可灵创作技能包
+
+保留第三方程序的版权、署名及许可要求；创作文本的权利与再分发授权须单独核实。
+本次仅统一包标识和说明展示，不代表取得新的授权或改变任何第三方权利。
+"张艺谋电影美学"仅为色彩与镜头语言的风格描述，不代表获得导演本人或任何影片
+权利方的授权、合作或背书。
+
+程序来源声明：
+Kling Creative Studio
+
+The device authorization flow and shared account format are adapted from
+kling-effects-video 2.0.1. The generation client and task collection helpers
+are adapted from the Kling open-platform project.
+
+2026-12-07: Updated package identification, image and video request routing,
+task receipts and recovery, and creative workflows for this release.
+
+2026-12-28 (2.0.0): bind request now reports this package's real skill name from
+data.json / SKILL.md instead of the shared placeholder; added Kling 4.5 Preview
+selection for text-to-video and first/last-frame video with scoped permission
+evidence; added input preflight, structured error handling, success/usage
+persistence and a local film assembly script (FFmpeg, hard cuts with optional
+black fade-in/out). Public descriptions are rewritten around user tasks. No live
+account binding or paid generation was used during this revision; results depend
+on the official service after the user authorizes. See CHANGELOG.md.
+
+2026-12-28 (2.1.0): English package name changed to kling-zhang-yimou-style-film
+(name, slug and bind skillId); display name and public descriptions rewritten
+around user task words. Added manual acceptance records, a delivery ledger,
+output presets, cover frame export, LRC subtitle timing, three-view character
+sheets and the official identify-face / advanced-lip-sync steps (each previewed
+and confirmed separately, billed separately). Offline checks only; no live
+account binding, lip-sync or paid generation was used. See CHANGELOG.md.
+
+See LICENSE.txt for the Apache License, Version 2.0.
