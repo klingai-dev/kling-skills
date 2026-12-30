@@ -1,4 +1,8 @@
-# 新版先试这两项
+# 2.2.0 从这里开始
+
+只写词或分镜可直接看[五个实例](field-guide.md)。需要把既定分拍变成工单，用[镜头写作](../references/compose.md)的完整命令。想做一图多参，先看[如何选择素材路径](../references/sheet.md)。
+
+## 先试这两项
 
 “这场打戏看着像排舞，帮我加强打击感。不要加特效，也不要换角色。” 先看 `action-plan.json` 的 S02 第2拍及 `fix-impact.json`，按[专项流程](../references/direction.md)导出导演表和单变量改稿。它们都是虚构方案，不是已经生成的片段。
 

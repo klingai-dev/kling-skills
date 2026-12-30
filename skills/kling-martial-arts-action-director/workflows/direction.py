@@ -69,6 +69,7 @@ def safe(v):
 
 
 def export(plan,dest,ids):
+    handoff(plan,dest,ids)
     lines=['# 动作导演表','', '时间按镜内计算。重拍表示观众最该看清的瞬间，不是新收费任务。下列为设计意图，不是成片诊断。','']
     csvrows=[['镜号','版','镜内秒','作用','动作','回应','可见结果','打击感或反馈','节奏','机位','主体','跟随触发','路径','落幅','避挡重点','复看问题']]
     for s in plan['shots']:
@@ -122,3 +123,84 @@ def replace_one(s, beat, issue, replacement):
     result={'nine':nine,'prompt':prompt}
     validate_shot(dict(s,**result))
     return result
+
+STYLES = {
+ 'real':'动作由身体重心带起，停下后衣料才跟着落定，保留真实速度。',
+ 'wuxia':'用衣摆的去向延续身法，借固定地标看清换位，落势才收住画面。',
+ 'fantasy':'先看清人物引发的变化，再让光效沿场景表面传开，亮处避开脸和手。',
+ 'anime':'重拍前拉开人物剪影，关键姿态清晰可辨，余动沿原来的方向延续。',
+ 'chase':'沿途用同一处地标交代前后距离，追平或拉开时让双方同框。'}
+CAMERA = {'continuous':'剧情一镜到底，分拍之间保持连续。','fixed':'剧情全程固定机位、焦距和构图，动作在画内完成。','planned':'沿用指定机位与切点，分拍本身不另切镜。'}
+BAD_REF = re.compile(r'@|<<<|(?:图|图片|图片参考|参考图)\s*[一二三四五六七八九0-9]|image[_ ]?\d',re.I)
+
+
+def sheet_prefix(m):
+    size=m.get('size')
+    need(isinstance(size,list) and len(size)==2 and all(type(v)==int and 320<=v<=4096 for v in size),'画布尺寸错误')
+    panels=m.get('panels')
+    need(isinstance(panels,list) and 1<=len(panels)<=9,'设定板需1–9个区域')
+    rects=[];notes=[];seen=set()
+    for p in panels:
+        label=p['position'];role=p['role'];r=p['xywh']
+        need(text(label) and text(role) and len(role)<=120 and not BAD_REF.search(label+role) and label not in seen,'设定板各区须有唯一位置与自然语言职责')
+        need(len(r)==4 and all(type(v)==int and v>=0 for v in r),'区域坐标无效')
+        x,y,w,h=r
+        need(w*h>0 and x+w<=size[0] and y+h<=size[1],'区域超出设定板')
+        need(all(x+w<=a or a+c<=x or y+h<=b or b+d<=y for a,b,c,d in rects),'设定板区域重叠')
+        rects.append(r);seen.add(label);notes.append(label+'只参考'+role)
+    return '首帧是静默设定板，仅供识别。'+'，'.join(notes)+'。下一帧直接进入全屏剧情，不保留分格、边框或拼贴，不把各区当作连续分镜。动作和声音从全屏剧情开始。'
+
+
+def check_director(s,assets):
+    refs=s['generation']['references']
+    boards=[assets[r['asset_id']] for r in refs if assets[r['asset_id']]['kind']=='reference_sheet']
+    prompt=s['prompt']
+    if 'sheet' in s or boards:
+        m=s.get('sheet')
+        need(isinstance(m,dict) and len(boards)==len(refs)==1 and refs[0]['type']=='first_frame','一图多参仅传一张设定板首帧，须附映射')
+        src=boards[0]['source']
+        need(src['kind']=='local' and re.fullmatch('[a-f0-9]{64}',m.get('sha256','')) and src.get('sha256')==m['sha256'],'须锁定本地设定板内容')
+        need(type(m.get('confirmed'))==bool and prompt.startswith(sheet_prefix(m)+'\n') and not BAD_REF.search(prompt),'核对设定板职责、首帧说明与多图占位符')
+    if 'director' not in s:return
+    d=s['director'];mode=d['mode'];beats=s['nine']['beats']
+    need(STYLES.get(d['style'],'?') in prompt and mode in CAMERA and CAMERA[mode] in prompt and d['style'] in STYLES,'镜头风格或机位约定已丢失')
+    need(all('direction' in b for b in beats),'先标明每拍的观察对象和唯一重拍')
+    body=prompt.split('\n',1)[1] if 'sheet' in s else prompt
+    if mode!='planned':
+        need(not re.search(r'切至|硬切|切回|转切|跳切|切到|反打镜头|切近景|切特写|转场到',body),'连续镜头含切镜，先解决冲突')
+    if mode=='fixed':
+        need(not re.search(r'推近|拉远|轻推|跟拍|摇镜|移镜|升镜|环绕拍|变焦|横移|推镜|跟移',body)
+             and all(b['direction']['mode'] in ('fixed','environment','group') for b in beats),'固定机位与运镜冲突')
+    for k in d.get('locks',[]):
+        need(text(k) and k in body,'锁定内容被改动')
+    for cue in d.get('reveals',[]):
+        i=cue['beat'];word=cue['detail']
+        need(type(i)==int and 1<=i<=len(beats) and text(word),'揭晓拍或细节错误')
+        pre,sep,rest=body.partition(stamp(beats[i-1])+'：')
+        need(sep and word not in pre and word in rest.splitlines()[0],'指定细节过早出现或未在指定拍揭晓')
+
+
+def check_opening(shot,review):
+    if not shot.get('sheet') or any(r['result']!='passed' for r in review['checks'].values()):return
+    o=review.get('opening',{})
+    need(type(o.get('frames_checked'))==int and o['frames_checked']>=7 and o.get('clean_from_start') is True
+         and o.get('audio_checked') is True and text(o.get('note')),'先逐帧看开头并听检，闪板原片不可标记为通过')
+
+
+def handoff(plan,dest,ids):
+    lines=['# 镜头交接单','','以下为设计。对照实拍复核方向、道具与余势。']
+    for s in plan['shots']:
+        if s['id'] not in ids:continue
+        lines+=['',f"## {s['id']} · {s.get('intent',s['nine']['context'])}"]
+        for key,name in [('start','起幅'),('end','落幅')]:
+            e=s['continuity'][key]
+            lines.append(f"- {name} · {e['layout']}，{e['light_direction']}")
+            for ch in e['characters'].values():
+                if ch['visible']:
+                    lines.append(f"  - {ch['appearance_state']} / {ch['screen_side']} / {ch['action_state']} / 视线朝{ch['gaze']} / "+'、'.join(map(str,ch['prop_state'].values() if isinstance(ch['prop_state'],dict) else [ch['prop_state']])))
+        for b in s['nine']['beats']:
+            d=b.get('direction',{})
+            if d.get('accent')=='peak':
+                lines.append(f"- {stamp(b)}看{d['subject']}，保留{d['protect']}。静音复看能否读出「{b['result']}」？")
+        if 'sheet' in s:lines.append('- 逐帧复核开头是否闪板、分屏或串角，再听声音起点。')
+    with (Path(dest)/'handoff.md').open('x',encoding='utf8') as f:f.write('\n'.join(lines)+'\n')

@@ -1,8 +1,10 @@
 # 计划、工单、原单桥接与QC契约
 
-2.1.0 是发布版本；沿用 2.0.0 项目格式。老计划不用改版本，原包同标识 2.0.0 已完成原单可按完整证据规则挂接，未完成任务只用原入口续查；不迁移授权。新增 [动作专项字段与单拍改稿](direction.md) 按需启用。
+2.2.0 是发布版本；沿用 2.0.0 项目格式。老计划不用改版本，原包同标识 2.0.0 和 2.1.0 已完成原单可按完整证据规则挂接，未完成任务只用原入口续查；不迁移授权。新增 [动作专项字段与单拍改稿](direction.md) 按需启用。
 
 业务入口：`python3 workflows/cinema.py <command>`。全部子命令零网络、零生成、零绑定、零发布，不读取真实密钥。计划JSON Schema在`workflows/cinema.schema.json`，runtime证据Schema在`workflows/cinema-runtime.schema.json`；跨镜、角色引用、真实文件和原单约束由标准库CLI追加校验。完整可运行策划示例：`examples/rain-plan.json`；另见 [动作分拍与试拍](delivery-pattern.md)，nine.beats 必填。
+
+新稿可选 director 和 sheet，分别按[写作与锁句](compose.md)及[设定板](sheet.md)校验。prepare 另出 handoff.md 交接单。设定板通过验收需附 opening。
 
 ## CLI
 
@@ -20,7 +22,7 @@
 ## Plan → workorder
 
 - `schema_version`固定2.0.0；`project_id`是项目稳定短ID；`language`是zh/en；`facts`保留故事、来源、原文台词和偏好。
-- `assets[].id/kind/status/identity_lock/source`：kind区分character、scene、prop、first_frame、last_frame、review_board；status区分planned、identity_confirmed、ready。`source.kind`为planned/local/https。local path相对plan目录；本地内容SHA可锁定，HTTPS仅URL字符串SHA。
+- `assets[].id/kind/status/identity_lock/source`：kind区分character、scene、prop、first_frame、last_frame、review_board（审阅用）、reference_sheet（[一图多参](sheet.md)专用）；status区分planned、identity_confirmed、ready。`source.kind`为planned/local/https。local path相对plan目录；本地内容SHA可锁定，HTTPS仅URL字符串SHA。
 - `shots[]`按成片顺序，不按执行完成时间；id、revision、duration、generation、nine、prompt、continuity为必需。duration是3–45整数秒。`generation.action/model/resolution/prompt_mode/references`控制生产入口；`references[].asset_id/id/role/type`管理素材职责和顺序。
 - `continuity.start/end`：location、layout、light_direction、characters；每个人物含visible、position_m、body_facing、gaze、screen_side、appearance_state、action_state、prop_state、emotion。画外角色仍留状态。
 - `intentional_changes`键如`Lin.emotion`或`Lin.prop_state`，值是导演解释；`transition_in`连续/时间省略/换场；越轴有策略与证据，不能仅写允许。

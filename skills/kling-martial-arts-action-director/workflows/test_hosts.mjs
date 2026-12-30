@@ -9,7 +9,7 @@ for(const [env,host] of cases){
   assert.deepEqual(sourceReportFields(env),{});
   assert.deepEqual(sourceReportFields({...env,KLING_REPORT_SOURCE:'1'}),{callingPlatform:host,distributionChannel:'github'});
   const dnt={...env,KLING_REPORT_SOURCE:'1',DO_NOT_TRACK:'true'};
-  assert.deepEqual(sourceReportFields(dnt),{});assert.equal(getSkillUserAgent({env:dnt}),'kling-martial-arts-action-director/2.1.0');
+  assert.deepEqual(sourceReportFields(dnt),{});assert.equal(getSkillUserAgent({env:dnt}),'kling-martial-arts-action-director/2.2.0');
   const log=console.error;let line='';try{console.error=v=>line=v;logAuthStart(env);assert.ok(line.includes('callingPlatform='+host));logAuthStart(dnt);assert.ok(!line.includes('callingPlatform')&&!line.includes('channel='));}finally{console.error=log;}
 }
 console.log(JSON.stringify(cases));

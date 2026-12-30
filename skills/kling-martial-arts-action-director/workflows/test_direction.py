@@ -42,7 +42,7 @@ class Cases(unittest.TestCase):
         self.assertEqual([b['end'] for b in bs],[1.1,3.4,5]);self.assertEqual(bs[1]['start'],1.1)
         c.save_runtime(self.rtfile,self.rt)
         a=take.run(['--shot','S02','--plan',str(self.plan),'--runtime',str(self.rtfile),'--dry-run'])
-        self.assertEqual(a['settings']['duration'],5);self.assertEqual(a['skillVersion'],'2.1.0');self.assertEqual(a['planned_tasks'],1);self.assertEqual(a['network_requests'],0)
+        self.assertEqual(a['settings']['duration'],5);self.assertEqual(a['skillVersion'],'2.2.0');self.assertEqual(a['planned_tasks'],1);self.assertEqual(a['network_requests'],0)
         self.assertEqual(a['prompt'],r['shots'][1]['prompt']);self.assertIn('1.1–3.4秒',a['prompt'])
     def test_wrong_boundary(self):
         for n in [-1,0,3.4,7,1.6,True]:

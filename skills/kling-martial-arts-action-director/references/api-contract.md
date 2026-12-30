@@ -1,6 +1,6 @@
 # B端API契约 · 2026-12-29
 
-`kling-martial-arts-action-director` 2.1.0明确请求Kling4.5 Preview视频、Kling4.0图片。当前flat路由与settings/contents结构不是旧模型字符串替换；不发送旧视频/v1、model_name、mode、sound、audio。无旧remix/omni-video、视频/音频reference、自动延长或自动升级草稿入口。
+`kling-martial-arts-action-director` 2.2.0明确请求Kling4.5 Preview视频、Kling4.0图片。当前flat路由与settings/contents结构不是旧模型字符串替换；不发送旧视频/v1、model_name、mode、sound、audio。无旧remix/omni-video、视频/音频reference、自动延长或自动升级草稿入口。
 
 ## 1. 证据边界
 
@@ -27,7 +27,7 @@ precision不自动探测。有效企业白名单声明须enabled=true、model=kl
 
 图片输入PNG/JPEG≤30MB、宽高各≥300px、宽高比0.4–2.5；本地额外安全上限5000万像素。接受本地非链接文件、base64:或公网HTTPS。本地/内嵌图片完整解码并绑定字节SHA256；HTTPS纯预览只做地址语法与URL字符串哈希，远端内容/尺寸/可读性未核实。同URL内容变化无法由URL哈希发现，严格素材绑定须独立取得本地文件后重新预览。
 
-多参考首秒可能闪现参考板，必须人工逐帧检查；人物身份、轴线、视线、服化道、道具与场景接续由人工连戏QC核实。不自动拼板、乱裁或将技术解码当作视觉通过。
+多参考首秒可能闪现参考板，必须人工逐帧检查；人物身份、轴线、视线、服化道、道具与场景接续由人工连戏QC核实。不擅自合图、裁切或以解码通过代替视觉验收。用户明确选择[一图多参](sheet.md)时走已有 animate，唯一首帧为已核准设定板，禁止混传原图。
 
 ## 3. 图片4.0独立预算
 

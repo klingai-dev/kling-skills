@@ -17,7 +17,7 @@ import tempfile
 from datetime import datetime, timezone
 
 import direction
-PACKAGE_VERSION = "2.1.0"
+PACKAGE_VERSION = "2.2.0"
 VERSION = "2.0.0"  # project schema, not the package version
 MODEL = "kling-4.5-preview"
 ROUTES = {"text-video": "/text-to-video/" + MODEL,
@@ -145,7 +145,7 @@ def validate(plan):
     require(all(isinstance(i, str) and ID.fullmatch(i) for i in ids) and len(set(ids)) == len(ids), "资产ID重复或错误")
     amap = {a["id"]: a for a in assets}
     for a in assets:
-        require(a.get("kind") in ("character", "scene", "prop", "first_frame", "last_frame", "review_board"), "资产kind错误")
+        require(a.get("kind") in ("character", "scene", "prop", "first_frame", "last_frame", "review_board", "reference_sheet"), "资产kind错误")
         require(a.get("status") in ("planned", "identity_confirmed", "ready"), "资产status错误")
         require(a.get("source", {}).get("kind") in ("planned", "local", "https"), "素材来源错误")
         require(isinstance(a.get("identity_lock"), list) and a["identity_lock"] and all(isinstance(x, str) and x.strip() for x in a["identity_lock"]), "资产必须有身份/场地/道具保持项数组")
@@ -213,6 +213,7 @@ def validate(plan):
             tokens = list(dict.fromkeys(re.findall(r"@([A-Za-z][A-Za-z0-9_-]{0,63})", s["prompt"])))
             require(tokens == rids, sid + " prompt的@id须与传图顺序一致")
             require(all(any("@" + r["id"] in line and r["role"] in line for line in s["prompt"].splitlines()) for r in refs), sid + " @id所在行须写独立职责")
+        direction.check_director(s, amap)
         c = s.get("continuity", {})
         require(c.get("scene_id") in amap and amap[c["scene_id"]]["kind"] == "scene", sid + " 场地ID错误")
         require(c.get("axis_id") and c.get("camera_side") in ("A", "B", "neutral"), sid + " 缺轴线/机位侧")
@@ -353,6 +354,8 @@ def prepare(plan, rt, base, out, shot_ids=None):
         for r, mat in zip(shot["generation"]["references"], spec["materials"]):
             if mat["sha256"] is None or amap[r["asset_id"]]["status"] != "ready":
                 reasons.append("资产待确认/交付: " + r["asset_id"])
+        if shot.get("sheet") and not shot["sheet"].get("confirmed"):
+            reasons.append("设定板待确认位置、职责和首帧闪板风险")
         for dep in shot.get("requires_accepted_shots", []):
             entry = rt["shots"].get(dep, {})
             if not entry.get("qc") or entry["qc"].get("result") != "passed":
@@ -403,7 +406,7 @@ def verify_bridge(plan, shot, base, state_path, media_path, evidence):
     state_file = local_file(state_path, base)
     state = read_json(state_file)
     require(state.get("status") == "succeeded", "原state未成功；unknown/rejected/failed不能挂接")
-    require(state.get("skill_name") == "kling-martial-arts-action-director" and state.get("skill_version") in (VERSION, PACKAGE_VERSION), "任务包身份或版本不符")
+    require(state.get("skill_name") == "kling-martial-arts-action-director" and state.get("skill_version") in (VERSION, "2.1.0", PACKAGE_VERSION), "任务包身份或版本不符")
     if 'shot_context' in state:
         ctx = state['shot_context']
         require(ctx.get('project_id') == plan['project_id'] and ctx.get('shot_id') == shot['id'] and ctx.get('revision') == shot['revision'] and ctx.get('spec_sha256') == digest(spec), '镜号、版本或工单已变化')
@@ -528,6 +531,7 @@ def record_qc(plan, rt, sid, base, review):
             and review.get("spec_sha256") == a["spec_sha256"], "QC对应旧revision/spec/media")
     result = review_checks(review.get("checks"), QC_DIMENSIONS, a["measured"]["duration"])
     direction.peak_evidence(shot, review)
+    direction.check_opening(shot, review)
     qc = dict(review, result=result, recorded_at=now(), automated_visual_recognition=False)
     idx = [s["id"] for s in current["shots"]].index(sid)
     edge_review = review.get("junction_before")
@@ -557,6 +561,7 @@ def require_qc(plan, rt, sid, base):
             and q.get("spec_sha256") == a["spec_sha256"], sid + " 人工QC未通过/哈希失效")
     require(review_checks(q.get("checks"), QC_DIMENSIONS, a["measured"]["duration"]) == "passed", sid + " 人工QC维度未通过")
     direction.peak_evidence(selected(plan, sid), q)
+    direction.check_opening(selected(plan, sid), q)
     return a
 
 

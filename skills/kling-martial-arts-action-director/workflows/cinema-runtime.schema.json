@@ -265,11 +265,23 @@
                 "physics",
                 "lighting",
                 "sound",
-                "source_identity", "tempo", "readability", "outcome"
+                "source_identity",
+                "tempo",
+                "readability",
+                "outcome"
               ],
               "minProperties": 13,
               "maxProperties": 13
             }
+          ]
+        },
+        "opening": {
+          "type": "object",
+          "required": [
+            "frames_checked",
+            "clean_from_start",
+            "audio_checked",
+            "note"
           ]
         }
       }

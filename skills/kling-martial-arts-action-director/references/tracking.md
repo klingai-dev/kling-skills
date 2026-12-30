@@ -1,10 +1,10 @@
-# 绑定与对应归因说明 · 2.1.0
+# 绑定与对应归因说明 · 2.2.0
 
 ## 身份构造
 
-SKILL.md name/version与data.json name/slug/user_agent_name/skillId、version/skillVersion统一为 `kling-martial-arts-action-director` / `2.1.0`；中文displayName为“可灵AI打斗视频生成｜武打动作设计、打击感强化与电影运镜”，分发渠道github。Python和Node验证SKILL/data身份一致；冲突停止，不把旧包名或占位身份发往B端。
+SKILL.md name/version与data.json name/slug/user_agent_name/skillId、version/skillVersion统一为 `kling-martial-arts-action-director` / `2.2.0`；中文displayName为“打斗视频生成｜武打动作设计、打击感强化与电影运镜｜可灵AI”，分发渠道github。Python和Node验证SKILL/data身份一致；冲突停止，不把旧包名或占位身份发往B端。
 
-基础User-Agent为 `kling-martial-arts-action-director/2.1.0`，默认可选后缀为固定枚举host=...; channel=github。未知宿主明确unknown，不将环境变量原值或本地路径作为宿主名发送。环境信号同时出现时，绑定、请求与本地事件统一按 cursor、claude、codex、workbuddy、openclaw 的顺序识别。单镜入口只在本地关联计划、镜号、版本和工单指纹，不上报分拍或返修原因。
+基础User-Agent为 `kling-martial-arts-action-director/2.2.0`，默认可选后缀为固定枚举host=...; channel=github。未知宿主明确unknown，不将环境变量原值或本地路径作为宿主名发送。环境信号同时出现时，绑定、请求与本地事件统一按 cursor、claude、codex、workbuddy、openclaw 的顺序识别。单镜入口只在本地关联计划、镜号、版本和工单指纹，不上报分拍或返修原因。
 
 ## 官方PKCE与已有机制
 
@@ -38,4 +38,4 @@ DO_NOT_TRACK=1/true/yes时：User-Agent仅保留必要包名/版本，不带host
 
 正式联调须用户分别授权并取得原账号/区域权限、后台归因回执和当日价格。公开官方契约、离线请求构造、真实账号权限、价格及服务端入库分别验证。本轮只证明本地构造/保护，不宣称真实上报、注册或支付转化。
 
-新客户端的请求身份为 2.1.0。项目格式号与请求版本分开；历史记录保留原版本。动作表、看片结果、帧差、改稿和接点均为本地资料，不作为新埋点发送。
+新客户端的请求身份为 2.2.0。项目格式号与请求版本分开；历史记录保留原版本。动作表、看片结果、帧差、改稿和接点均为本地资料，不作为新埋点发送。
