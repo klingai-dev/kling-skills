@@ -1,0 +1,21 @@
+{
+  "action": "reference-video",
+  "global": {"genre": "雨夜悬疑短片", "style": "好莱坞写实，35mm 胶片颗粒，低调高反差"},
+  "references": [
+    {"id": "detective", "role": "侦探的面容、发型与深色风衣"},
+    {"id": "office", "role": "老式侦探事务所的布局、百叶窗与台灯位置"}
+  ],
+  "lighting": {
+    "key": {"type": "侧光", "direction": "从画面左侧百叶窗斜射", "quality": "硬光", "cct": 4300, "color": "冷白月光", "ratio": "4:1"},
+    "rim": {"type": "逆光", "direction": "身后台灯", "cct": 3000, "color": "暖琥珀"},
+    "motivation": "窗外路灯与桌上的台灯",
+    "atmosphere": "空气里有细微烟尘，百叶窗在墙上投出条纹阴影",
+    "forbid": ["顶光", "均匀平光"]
+  },
+  "shots": [
+    {"framing": "中景", "camera": "固定机位", "action": "@detective 坐在桌后翻看照片，雨水顺着百叶窗外的玻璃流下", "sound": "雨声与翻纸声，无配乐"},
+    {"framing": "近景", "camera": "缓慢推近", "action": "他停在一张照片上，抬眼看向门口", "light_change": "门外车灯扫过，一道暖光从右向左划过他的脸后消失", "sound": "远处车声"}
+  ],
+  "end_state": "近景定格在侦探半明半暗的脸上，左脸冷白、右侧轮廓暖琥珀",
+  "keep": ["人物面容与风衣不变", "@office 的布局不变"]
+}
