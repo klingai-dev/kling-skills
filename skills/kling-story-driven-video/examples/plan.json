@@ -1,0 +1,40 @@
+{
+  "project": "LastTrain",
+  "skill": "kling-story-driven-video",
+  "ratio": "16:9",
+  "look": "雨后蓝调站台，黄围巾旅客，深绿手箱，车门在画面右边",
+  "total": 15,
+  "shots": [
+    {
+      "id": "S01",
+      "revision": 1,
+      "seconds": 4,
+      "body": "低机位跟随黄围巾旅客提起绿手箱向右跑，鞋底压开水光，停在黄线前。",
+      "in": "旅客立在钟下，手箱在右手",
+      "out": "旅客到达黄线前，右脚支撑",
+      "mode": "direct",
+      "verbatim": false
+    },
+    {
+      "id": "S02",
+      "revision": 1,
+      "seconds": 6,
+      "body": "平视侧跟，旅客右脚发力跨入车门，箱子随后越过门槛。",
+      "in": "旅客到达黄线前，右脚支撑",
+      "out": "跨入右侧车门，箱子在身后",
+      "mode": "keyframe",
+      "verbatim": false,
+      "frame": "平视侧面中景，右脚在黄线前，右手提深绿手箱，车门在右，左侧冷光勾边。"
+    },
+    {
+      "id": "S03",
+      "revision": 1,
+      "seconds": 5,
+      "body": "车内固定中景。黄围巾旅客把绿手箱放下，回头看向空站台，围巾缓缓垂落。",
+      "in": "跨入右侧车门，箱子在身后",
+      "out": "旅客在车内回头，黄围巾垂下",
+      "mode": "direct",
+      "verbatim": true
+    }
+  ]
+}
