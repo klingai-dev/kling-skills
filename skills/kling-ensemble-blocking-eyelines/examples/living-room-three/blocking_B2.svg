@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="820" viewBox="0 0 800 820" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="800" height="820" fill="#FFFFFF"/>
+<text x="400.0" y="28" font-size="18" fill="#111111" text-anchor="middle" dominant-baseline="middle" font-weight="bold">S03「客厅摊牌」 B2：母亲端汤进来坐到沙发另一端，林夏转向母亲</text>
+<text x="400.0" y="54" font-size="12" fill="#666666" text-anchor="middle" dominant-baseline="middle">俯视站位图（上方为远墙，单位米）</text>
+<rect x="100.0" y="150.0" width="600.0" height="450.0" fill="#FAF7F2" stroke="#333333" stroke-width="2.5" fill-opacity="1.0"/>
+<rect x="260.0" y="160.0" width="240.0" height="90.0" fill="#D5D5D5" stroke="#9A9A9A" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="380.0" y="205.0" font-size="12" fill="#555555" text-anchor="middle" dominant-baseline="middle">沙发</text>
+<rect x="340.0" y="290.0" width="120.0" height="60.0" fill="#D5D5D5" stroke="#9A9A9A" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="400.0" y="320.0" font-size="12" fill="#555555" text-anchor="middle" dominant-baseline="middle">茶几</text>
+<rect x="100.0" y="250.0" width="12.0" height="90.0" fill="#D5D5D5" stroke="#9A9A9A" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="100.0" y="235.0" font-size="12" fill="#555555" text-anchor="start" dominant-baseline="middle">厨房门</text>
+<rect x="620.0" y="150.0" width="80.0" height="10.0" fill="#D5D5D5" stroke="#9A9A9A" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="660.0" y="177.0" font-size="12" fill="#555555" text-anchor="middle" dominant-baseline="middle">入户门</text>
+<line x1="434.1" y1="600.0" x2="275.3" y2="150.0" stroke="#D62828" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="10 6"/>
+<text x="299.8" y="315.7" font-size="13" fill="#D62828" text-anchor="middle" dominant-baseline="middle" font-weight="bold">轴线 林夏—母亲</text>
+<polygon points="200.0,360.0 330.6,286.2 326.4,279.2 321.8,272.4 316.8,265.9 311.5,259.7 305.9,253.8 300.0,248.2 293.7,242.9 287.2,237.9 280.4,233.4 273.4,229.2 266.1,225.4 258.7,222.0 251.1,219.0 243.3,216.4 235.4,214.2 227.4,212.5" fill="#F28C28" fill-opacity="0.16" stroke="none" stroke-width="1.0"/>
+<polygon points="212.8,342.1 204.0,375.1 184.4,361.2" fill="#F28C28" fill-opacity="1.0" stroke="#222222" stroke-width="1.0"/>
+<text x="177.9" y="390.9" font-size="12" fill="#F28C28" text-anchor="middle" dominant-baseline="middle" font-weight="bold">SH05</text>
+<polygon points="520.0,560.0 542.0,411.6 530.6,410.4 519.2,410.0 507.7,410.5 496.4,411.9 485.1,414.1 474.1,417.2 463.3,421.1 452.9,425.8 442.9,431.3 433.3,437.6 424.2,444.6 415.7,452.2 407.8,460.5 400.5,469.3 393.9,478.7 388.1,488.6" fill="#2E9E4F" fill-opacity="0.16" stroke="none" stroke-width="1.0"/>
+<polygon points="510.2,540.3 535.2,563.6 513.7,574.3" fill="#2E9E4F" fill-opacity="1.0" stroke="#222222" stroke-width="1.0"/>
+<text x="537.0" y="594.0" font-size="12" fill="#2E9E4F" text-anchor="middle" dominant-baseline="middle" font-weight="bold">SH06</text>
+<polygon points="420.0,360.0 367.2,219.6 361.1,222.0 355.2,224.7 349.3,227.7 343.6,230.9 338.1,234.3 332.7,238.0 327.4,242.0 322.4,246.1 317.5,250.5 312.8,255.1 308.4,259.8 304.1,264.8 300.0,269.9 296.2,275.3 292.7,280.7 289.3,286.4" fill="#2E9E4F" fill-opacity="0.16" stroke="none" stroke-width="1.0"/>
+<polygon points="405.7,343.3 435.6,359.8 417.4,375.4" fill="#2E9E4F" fill-opacity="1.0" stroke="#222222" stroke-width="1.0"/>
+<text x="444.7" y="388.9" font-size="12" fill="#2E9E4F" text-anchor="middle" dominant-baseline="middle" font-weight="bold">SH07</text>
+<line x1="351.3" y1="365.5" x2="311.69451545622474" y2="253.19016168658015" stroke="#E4572E" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polygon points="309.3,246.4 316.5,253.4 308.0,256.4" fill="#E4572E" fill-opacity="1.0" stroke="none" stroke-width="1.0"/>
+<line x1="352.7" y1="369.3" x2="344.36003097250375" y2="345.6448151220107" stroke="#333333" stroke-width="3.0" stroke-linecap="round"/>
+<polygon points="341.7,338.1 349.7,345.9 340.3,349.2" fill="#333333" fill-opacity="1.0" stroke="none" stroke-width="1.0"/>
+<line x1="529.1" y1="281.0" x2="550.676589716151" y2="293.49170983566637" stroke="#333333" stroke-width="3.0" stroke-linecap="round"/>
+<polygon points="557.6,297.5 546.4,296.8 551.5,288.2" fill="#333333" fill-opacity="1.0" stroke="none" stroke-width="1.0"/>
+<line x1="308.7" y1="244.5" x2="348.30548454377526" y2="356.8098383134199" stroke="#6A994E" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polygon points="350.7,363.6 343.5,356.6 352.0,353.6" fill="#6A994E" fill-opacity="1.0" stroke="none" stroke-width="1.0"/>
+<line x1="307.3" y1="240.7" x2="315.63996902749625" y2="264.3551848779893" stroke="#333333" stroke-width="3.0" stroke-linecap="round"/>
+<polygon points="318.3,271.9 310.3,264.1 319.7,260.8" fill="#333333" fill-opacity="1.0" stroke="none" stroke-width="1.0"/>
+<circle cx="360.0" cy="390.0" r="22.0" fill="#E4572E" stroke="#FFFFFF" stroke-width="2.0"/>
+<text x="360.0" y="390.0" font-size="13" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">林夏</text>
+<text x="360.0" y="426.0" font-size="11" fill="#444444" text-anchor="middle" dominant-baseline="middle">站</text>
+<circle cx="510.0" cy="270.0" r="22.0" fill="#2E86AB" stroke="#FFFFFF" stroke-width="2.0"/>
+<text x="510.0" y="270.0" font-size="13" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">周屿</text>
+<text x="510.0" y="306.0" font-size="11" fill="#444444" text-anchor="middle" dominant-baseline="middle">仍坐在沙发扶手上</text>
+<text x="510.0" y="323.0" font-size="11" fill="#444444" text-anchor="middle" dominant-baseline="middle">视线：低头看着地面</text>
+<circle cx="300.0" cy="220.0" r="29.000000000000004" fill="none" stroke="#111111" stroke-width="3.0"/>
+<circle cx="300.0" cy="220.0" r="22.0" fill="#6A994E" stroke="#FFFFFF" stroke-width="2.0"/>
+<text x="300.0" y="220.0" font-size="13" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">母亲</text>
+<text x="300.0" y="256.0" font-size="11" fill="#444444" text-anchor="middle" dominant-baseline="middle">端着汤坐在沙发左端</text>
+<line x1="100.0" y1="622.0" x2="200.0" y2="622.0" stroke="#333333" stroke-width="2.0" stroke-linecap="round"/>
+<text x="150.0" y="634.0" font-size="11" fill="#333333" text-anchor="middle" dominant-baseline="middle">1 米</text>
+<text x="30.0" y="710.0" font-size="12" fill="#111111" text-anchor="start" dominant-baseline="middle" font-weight="bold">图例：</text>
+<circle cx="84.0" cy="710.0" r="8" fill="#888888" stroke="#111111" stroke-width="3.0"/>
+<text x="98.0" y="710.0" font-size="11" fill="#333333" text-anchor="start" dominant-baseline="middle">角色（黑圈=说话人）</text>
+<line x1="226.0" y1="710.0" x2="248.8" y2="710.0" stroke="#555555" stroke-width="3.0" stroke-linecap="round"/>
+<polygon points="256.0,710.0 247.0,714.5 247.0,705.5" fill="#555555" fill-opacity="1.0" stroke="none" stroke-width="1.0"/>
+<text x="262.0" y="710.0" font-size="11" fill="#333333" text-anchor="start" dominant-baseline="middle">身体朝向</text>
+<line x1="326.0" y1="710.0" x2="348.8" y2="710.0" stroke="#555555" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polygon points="356.0,710.0 347.0,714.5 347.0,705.5" fill="#555555" fill-opacity="1.0" stroke="none" stroke-width="1.0"/>
+<text x="362.0" y="710.0" font-size="11" fill="#333333" text-anchor="start" dominant-baseline="middle">视线</text>
+<line x1="402.0" y1="710.0" x2="432.0" y2="710.0" stroke="#D62828" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="10 6"/>
+<text x="438.0" y="710.0" font-size="11" fill="#333333" text-anchor="start" dominant-baseline="middle">180° 轴线</text>
+<polygon points="76.0,731.0 76.0,745.0 90.0,738.0" fill="#2E9E4F" fill-opacity="1.0" stroke="#222222" stroke-width="1.0"/>
+<text x="96.0" y="738.0" font-size="11" fill="#333333" text-anchor="start" dominant-baseline="middle">合规机位</text>
+<polygon points="158.0,731.0 158.0,745.0 172.0,738.0" fill="#D62828" fill-opacity="1.0" stroke="#222222" stroke-width="1.0"/>
+<text x="178.0" y="738.0" font-size="11" fill="#333333" text-anchor="start" dominant-baseline="middle">越轴未说明</text>
+<polygon points="252.0,731.0 252.0,745.0 266.0,738.0" fill="#F28C28" fill-opacity="1.0" stroke="#222222" stroke-width="1.0"/>
+<text x="272.0" y="738.0" font-size="11" fill="#333333" text-anchor="start" dominant-baseline="middle">已说明越轴</text>
+<polygon points="346.0,731.0 346.0,745.0 360.0,738.0" fill="#8D8D8D" fill-opacity="1.0" stroke="#222222" stroke-width="1.0"/>
+<text x="366.0" y="738.0" font-size="11" fill="#333333" text-anchor="start" dominant-baseline="middle">轴上中性机位</text>
+<polygon points="452.0,731.0 452.0,745.0 466.0,738.0" fill="#5C7AEA" fill-opacity="1.0" stroke="#222222" stroke-width="1.0"/>
+<text x="472.0" y="738.0" font-size="11" fill="#333333" text-anchor="start" dominant-baseline="middle">插入镜头/未检查</text>
+<text x="30" y="766.0" font-size="11" fill="#666666" text-anchor="start" dominant-baseline="middle">扇形为机位视野（FOV）；字母编号为镜号。本图只是规划，生成画面须人工逐镜核对。</text>
+</svg>

@@ -1,0 +1,17 @@
+可灵创作技能包 · 多人对话戏站位与视线 2.0.1
+
+保留第三方程序的版权、署名及许可要求；创作文本的权利与再分发授权须单独核实。
+
+程序来源声明：
+
+The device authorization flow and shared account format are adapted from
+kling-effects-video 2.0.1. The generation client and task collection helpers
+are adapted from the Kling open-platform project.
+
+2026-12-30: Rebuilt creative method, added local blocking diagram and
+axis/eyeline checks (workflows/blocking.py), and moved video execution to
+Kling 4.5 Preview with Image 4.0 keyframes.
+
+See LICENSE.txt for the Apache License, Version 2.0.
+
+2.0.1: Adapted dialogue, shot continuity and targeted revision guidance from Kling 4.5 Video Prompter 2.2.5. Updated local prompt rendering and the seven-shot example.

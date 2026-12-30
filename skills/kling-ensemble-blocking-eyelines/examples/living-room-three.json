@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "scene_id": "S03",
+  "title": "客厅摊牌",
+  "style": "写实电影感，冬夜室内暖色台灯，35mm 胶片质感",
+  "room": {
+    "width": 6.0,
+    "depth": 4.5,
+    "unit": "m",
+    "features": [
+      {
+        "name": "沙发",
+        "x": 1.6,
+        "y": 3.5,
+        "w": 2.4,
+        "d": 0.9
+      },
+      {
+        "name": "茶几",
+        "x": 2.4,
+        "y": 2.5,
+        "w": 1.2,
+        "d": 0.6
+      },
+      {
+        "name": "厨房门",
+        "x": 0.0,
+        "y": 2.6,
+        "w": 0.12,
+        "d": 0.9
+      },
+      {
+        "name": "入户门",
+        "x": 5.2,
+        "y": 4.4,
+        "w": 0.8,
+        "d": 0.1
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "lin",
+      "name": "林夏",
+      "color": "#E4572E",
+      "pronoun": "她",
+      "look": "米色高领毛衣，齐肩黑发"
+    },
+    {
+      "id": "zhou",
+      "name": "周屿",
+      "color": "#2E86AB",
+      "pronoun": "他",
+      "look": "深灰连帽卫衣，短发，戴细框眼镜"
+    },
+    {
+      "id": "mother",
+      "name": "母亲",
+      "color": "#6A994E",
+      "pronoun": "她",
+      "look": "五十多岁，酒红色开衫，系着格子围裙，花白短发"
+    }
+  ],
+  "beats": [
+    {
+      "id": "B1",
+      "summary": "林夏逼问周屿",
+      "positions": {
+        "lin": {
+          "x": 2.0,
+          "y": 2.3,
+          "pose": "站"
+        },
+        "zhou": {
+          "x": 4.1,
+          "y": 3.3,
+          "pose": "坐在沙发扶手上"
+        },
+        "mother": {
+          "x": 0.4,
+          "y": 3.0,
+          "pose": "倚在厨房门口"
+        }
+      },
+      "looks": {
+        "lin": "zhou",
+        "zhou": "lin",
+        "mother": "lin"
+      },
+      "speaking": "lin",
+      "axis": [
+        "lin",
+        "zhou"
+      ],
+      "props": "茶几上倒扣的手机"
+    },
+    {
+      "id": "B2",
+      "summary": "母亲端汤进来坐到沙发另一端，林夏转向母亲",
+      "positions": {
+        "lin": {
+          "x": 2.6,
+          "y": 2.1,
+          "pose": "站"
+        },
+        "zhou": {
+          "x": 4.1,
+          "y": 3.3,
+          "pose": "仍坐在沙发扶手上"
+        },
+        "mother": {
+          "x": 2.0,
+          "y": 3.8,
+          "pose": "端着汤坐在沙发左端"
+        }
+      },
+      "looks": {
+        "lin": "mother",
+        "mother": "lin",
+        "zhou": "floor"
+      },
+      "facing": {
+        "zhou": 330
+      },
+      "speaking": "mother",
+      "axis": [
+        "lin",
+        "mother"
+      ],
+      "props": "母亲手里冒着热气的一碗汤"
+    }
+  ],
+  "shots": [
+    {
+      "id": "SH01",
+      "beat": "B1",
+      "type": "双人全景",
+      "duration": 5,
+      "move": "缓慢推近",
+      "camera": {
+        "x": 3.0,
+        "y": 0.3,
+        "aim": "point:3.05,2.8",
+        "fov": 70
+      },
+      "acting": {
+        "who": "lin",
+        "want": "让周屿承认那条消息",
+        "obstacle": "周屿装作没听见",
+        "tactic": "把手机推到他面前，手指离开手机壳",
+        "watch": "盯着他的手是否发抖"
+      },
+      "references": [
+        {
+          "id": "lin",
+          "role": "林夏的面容与服装"
+        },
+        {
+          "id": "zhou",
+          "role": "周屿的面容与服装"
+        }
+      ]
+    },
+    {
+      "id": "SH02",
+      "beat": "B1",
+      "type": "过肩近景（从林夏肩后拍周屿）",
+      "duration": 5,
+      "camera": {
+        "x": 1.5,
+        "y": 1.6,
+        "aim": "zhou",
+        "fov": 45
+      },
+      "acting": {
+        "who": "zhou",
+        "want": "把这件事糊弄过去",
+        "obstacle": "林夏一直盯着他",
+        "tactic": "抬眼勉强笑了一下",
+        "watch": "随即低头瞥了一眼茶几上倒扣的手机"
+      },
+      "references": [
+        {
+          "id": "zhou",
+          "role": "周屿的面容与服装"
+        },
+        {
+          "id": "lin",
+          "role": "林夏的发型与毛衣肩部"
+        }
+      ]
+    },
+    {
+      "id": "SH03",
+      "beat": "B1",
+      "type": "过肩近景（从周屿肩后拍林夏）",
+      "duration": 5,
+      "move": "轻微手持晃动",
+      "camera": {
+        "x": 4.79,
+        "y": 3.24,
+        "aim": "lin",
+        "fov": 50
+      },
+      "acting": {
+        "who": "lin",
+        "want": "逼周屿亲口说出来",
+        "obstacle": "他只是笑",
+        "tactic": "把声音压低",
+        "watch": "盯着他的眼睛不眨"
+      },
+      "references": [
+        {
+          "id": "lin",
+          "role": "林夏的面容与服装"
+        },
+        {
+          "id": "zhou",
+          "role": "周屿的发型与卫衣肩部"
+        },
+        {
+          "id": "mother",
+          "role": "母亲的面容与服装"
+        }
+      ],
+      "dialogue": [
+        {
+          "who": "lin",
+          "to": "zhou",
+          "language": "普通话",
+          "text": "你看过了？",
+          "reaction": "周屿听完，肩膀微微一沉"
+        }
+      ],
+      "props": ""
+    },
+    {
+      "id": "SH04",
+      "beat": "B1",
+      "type": "母亲反应近景",
+      "duration": 4,
+      "camera": {
+        "x": 1.2,
+        "y": 1.4,
+        "aim": "mother",
+        "fov": 40
+      },
+      "acting": {
+        "who": "mother",
+        "want": "把这场争吵压下去",
+        "tactic": "双手端稳汤碗，勺柄轻碰碗沿，她没有出声",
+        "watch": "看着林夏的背影"
+      },
+      "references": [
+        {
+          "id": "mother",
+          "role": "母亲的面容与服装"
+        }
+      ],
+      "props": ""
+    },
+    {
+      "id": "SH05",
+      "beat": "B2",
+      "type": "跟拍中景（母亲端汤落座）",
+      "duration": 6,
+      "move": "从厨房门口跟随母亲横移到沙发前",
+      "camera": {
+        "x": 1.0,
+        "y": 2.4,
+        "aim": "mother",
+        "fov": 50
+      },
+      "acting": {
+        "who": "mother",
+        "want": "用一碗汤把气氛缓下来",
+        "tactic": "沿茶几左侧走到沙发边，转身慢慢坐下，双手始终托着碗"
+      },
+      "references": [
+        {
+          "id": "mother",
+          "role": "母亲的面容与服装"
+        }
+      ],
+      "cross_axis": {
+        "reason": "跟随母亲走位，摄影机运动越轴"
+      },
+      "opening": "母亲站在厨房门口，双手端着一碗汤，碗里冒着热气",
+      "props": ""
+    },
+    {
+      "id": "SH06",
+      "beat": "B2",
+      "type": "三人全景",
+      "duration": 5,
+      "camera": {
+        "x": 4.2,
+        "y": 0.4,
+        "aim": "point:2.9,3.0",
+        "fov": 70
+      },
+      "acting": {
+        "who": "lin",
+        "want": "让母亲别插手",
+        "obstacle": "母亲已经坐下了",
+        "tactic": "微微侧过脸",
+        "watch": "余光仍留意周屿"
+      },
+      "references": [
+        {
+          "id": "lin",
+          "role": "林夏的面容与服装"
+        },
+        {
+          "id": "zhou",
+          "role": "周屿的面容与服装"
+        },
+        {
+          "id": "mother",
+          "role": "母亲的面容与服装"
+        }
+      ]
+    },
+    {
+      "id": "SH07",
+      "beat": "B2",
+      "type": "母亲近景",
+      "duration": 5,
+      "move": "缓慢推近",
+      "camera": {
+        "x": 3.2,
+        "y": 2.4,
+        "aim": "mother",
+        "fov": 40
+      },
+      "acting": {
+        "who": "mother",
+        "want": "劝林夏先喝口汤",
+        "obstacle": "林夏不肯坐下",
+        "tactic": "把碗朝林夏递近一点，双手仍托着碗底",
+        "watch": "看着女儿的眼睛"
+      },
+      "references": [
+        {
+          "id": "mother",
+          "role": "母亲的面容与服装"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "scene_id": "S03",
+  "beats": [
+    {
+      "id": "B1",
+      "summary": "林夏逼问周屿",
+      "axis": [
+        "lin",
+        "zhou"
+      ],
+      "axis_status": "established",
+      "reference_side": "-",
+      "reference_shot": "SH01"
+    },
+    {
+      "id": "B2",
+      "summary": "母亲端汤进来坐到沙发另一端，林夏转向母亲",
+      "axis": [
+        "lin",
+        "mother"
+      ],
+      "axis_status": "rebuilt",
+      "reference_side": "-",
+      "reference_shot": "SH06"
+    }
+  ],
+  "shots": [
+    {
+      "id": "SH01",
+      "beat": "B1",
+      "type": "双人全景",
+      "duration": 5,
+      "camera": {
+        "x": 3.0,
+        "y": 0.3,
+        "fov": 70,
+        "direction_deg": 88.9
+      },
+      "axis_side": "ok",
+      "axis_side_label": "参考侧",
+      "axis_distance": 2.236,
+      "in_frame": [
+        {
+          "id": "lin",
+          "name": "林夏",
+          "screen": "画左",
+          "layer": "前景",
+          "sx": -0.75,
+          "depth": 1.98,
+          "pose": "站",
+          "facing": "身体朝向画右",
+          "look": "看向画右"
+        },
+        {
+          "id": "zhou",
+          "name": "周屿",
+          "screen": "画右",
+          "layer": "后景",
+          "sx": 0.491,
+          "depth": 3.021,
+          "pose": "坐在沙发扶手上",
+          "facing": "身体朝向画左",
+          "look": "看向画左"
+        }
+      ],
+      "out_of_frame": [
+        "母亲"
+      ],
+      "issues": []
+    },
+    {
+      "id": "SH02",
+      "beat": "B1",
+      "type": "过肩近景（从林夏肩后拍周屿）",
+      "duration": 5,
+      "camera": {
+        "x": 1.5,
+        "y": 1.6,
+        "fov": 45,
+        "direction_deg": 33.2
+      },
+      "axis_side": "ok",
+      "axis_side_label": "参考侧",
+      "axis_distance": 0.417,
+      "in_frame": [
+        {
+          "id": "lin",
+          "name": "林夏",
+          "screen": "画左",
+          "layer": "前景",
+          "sx": -0.94,
+          "depth": 0.802,
+          "pose": "站",
+          "facing": "背对镜头",
+          "look": "背向镜头（偏画右）"
+        },
+        {
+          "id": "zhou",
+          "name": "周屿",
+          "screen": "画中",
+          "layer": "后景",
+          "sx": 0.0,
+          "depth": 3.106,
+          "pose": "坐在沙发扶手上",
+          "facing": "面向镜头",
+          "look": "近乎朝向镜头（偏画左）"
+        }
+      ],
+      "out_of_frame": [
+        "母亲"
+      ],
+      "issues": []
+    },
+    {
+      "id": "SH03",
+      "beat": "B1",
+      "type": "过肩近景（从周屿肩后拍林夏）",
+      "duration": 5,
+      "camera": {
+        "x": 4.79,
+        "y": 3.24,
+        "fov": 50,
+        "direction_deg": -161.4
+      },
+      "axis_side": "ok",
+      "axis_side_label": "参考侧",
+      "axis_distance": 0.351,
+      "in_frame": [
+        {
+          "id": "lin",
+          "name": "林夏",
+          "screen": "画中",
+          "layer": "中景",
+          "sx": 0.0,
+          "depth": 2.944,
+          "pose": "站",
+          "facing": "面向镜头",
+          "look": "近乎朝向镜头（偏画右）"
+        },
+        {
+          "id": "mother",
+          "name": "母亲",
+          "screen": "画右",
+          "layer": "后景",
+          "sx": 0.594,
+          "depth": 4.237,
+          "pose": "倚在厨房门口",
+          "facing": "面向镜头",
+          "look": "近乎朝向镜头（偏画左）"
+        },
+        {
+          "id": "zhou",
+          "name": "周屿",
+          "screen": "画右",
+          "layer": "前景",
+          "sx": 0.936,
+          "depth": 0.635,
+          "pose": "坐在沙发扶手上",
+          "facing": "背对镜头",
+          "look": "背向镜头（偏画左）"
+        }
+      ],
+      "out_of_frame": [],
+      "issues": []
+    },
+    {
+      "id": "SH04",
+      "beat": "B1",
+      "type": "母亲反应近景",
+      "duration": 4,
+      "camera": {
+        "x": 1.2,
+        "y": 1.4,
+        "fov": 40,
+        "direction_deg": 116.6
+      },
+      "axis_side": "ok",
+      "axis_side_label": "参考侧",
+      "axis_distance": 0.469,
+      "in_frame": [
+        {
+          "id": "mother",
+          "name": "母亲",
+          "screen": "画中",
+          "layer": "主体",
+          "sx": 0.0,
+          "depth": 1.789,
+          "pose": "倚在厨房门口",
+          "facing": "面向镜头",
+          "look": "近乎朝向镜头（偏画右）"
+        }
+      ],
+      "out_of_frame": [
+        "林夏",
+        "周屿"
+      ],
+      "issues": []
+    },
+    {
+      "id": "SH05",
+      "beat": "B2",
+      "type": "跟拍中景（母亲端汤落座）",
+      "duration": 6,
+      "camera": {
+        "x": 1.0,
+        "y": 2.4,
+        "fov": 50,
+        "direction_deg": 54.5
+      },
+      "axis_side": "crossed_explained",
+      "axis_side_label": "已说明越轴",
+      "axis_distance": 1.409,
+      "in_frame": [
+        {
+          "id": "mother",
+          "name": "母亲",
+          "screen": "画中",
+          "layer": "主体",
+          "sx": -0.0,
+          "depth": 1.72,
+          "pose": "端着汤坐在沙发左端",
+          "facing": "身体朝向画右",
+          "look": "看向画右"
+        }
+      ],
+      "out_of_frame": [
+        "林夏",
+        "周屿"
+      ],
+      "issues": [
+        {
+          "level": "note",
+          "message": "已说明越轴：跟随母亲走位，摄影机运动越轴。"
+        }
+      ]
+    },
+    {
+      "id": "SH06",
+      "beat": "B2",
+      "type": "三人全景",
+      "duration": 5,
+      "camera": {
+        "x": 4.2,
+        "y": 0.4,
+        "fov": 70,
+        "direction_deg": 116.6
+      },
+      "axis_side": "ok",
+      "axis_side_label": "参考侧",
+      "axis_distance": 0.943,
+      "in_frame": [
+        {
+          "id": "lin",
+          "name": "林夏",
+          "screen": "画左",
+          "layer": "前景",
+          "sx": -0.428,
+          "depth": 2.236,
+          "pose": "站",
+          "facing": "背对镜头",
+          "look": "背向镜头（偏画右）"
+        },
+        {
+          "id": "mother",
+          "name": "母亲",
+          "screen": "画中",
+          "layer": "后景",
+          "sx": -0.159,
+          "depth": 4.025,
+          "pose": "端着汤坐在沙发左端",
+          "facing": "面向镜头",
+          "look": "近乎朝向镜头（偏画左）"
+        },
+        {
+          "id": "zhou",
+          "name": "周屿",
+          "screen": "画右",
+          "layer": "前景",
+          "sx": 0.654,
+          "depth": 2.639,
+          "pose": "仍坐在沙发扶手上",
+          "facing": "面向镜头",
+          "look": "低头看着地面"
+        }
+      ],
+      "out_of_frame": [],
+      "issues": []
+    },
+    {
+      "id": "SH07",
+      "beat": "B2",
+      "type": "母亲近景",
+      "duration": 5,
+      "camera": {
+        "x": 3.2,
+        "y": 2.4,
+        "fov": 40,
+        "direction_deg": 130.6
+      },
+      "axis_side": "ok",
+      "axis_side_label": "参考侧",
+      "axis_distance": 0.666,
+      "in_frame": [
+        {
+          "id": "mother",
+          "name": "母亲",
+          "screen": "画中",
+          "layer": "主体",
+          "sx": -0.0,
+          "depth": 1.844,
+          "pose": "端着汤坐在沙发左端",
+          "facing": "面向镜头",
+          "look": "近乎朝向镜头（偏画左）"
+        }
+      ],
+      "out_of_frame": [
+        "林夏",
+        "周屿"
+      ],
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "notes": [
+    "B1：建立轴线 林夏—周屿。",
+    "B2：轴线在 B2 重建——视线轴由 林夏—周屿 变为 林夏—母亲，建议用一个能同时看到新旧关系的镜头（如全景或跟拍）交代换轴。",
+    "SH05：已说明越轴：跟随母亲走位，摄影机运动越轴。"
+  ]
+}
