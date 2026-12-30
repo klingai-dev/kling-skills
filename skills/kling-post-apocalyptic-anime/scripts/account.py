@@ -1,4 +1,4 @@
-# Modified 2026-12-29: kling-ling-cage-apocalyptic-sci-fi B-end identity; local previews never probe credentials.
+# Modified 2026-12-29: kling-post-apocalyptic-anime B-end identity; local previews never probe credentials.
 """Resolve local shared credentials. credential_status is only for an explicit auth command."""
 import configparser
 import json
@@ -14,8 +14,8 @@ HOSTS = {"cn": "https://api-beijing.klingai.com", "sg": "https://api-singapore.k
 def release_identity():
     text = (Path(__file__).resolve().parents[1] / "SKILL.md").read_text(encoding="utf-8")
     fields = dict(line.split(": ", 1) for line in text.split("---", 2)[1].splitlines() if ": " in line)
-    if fields.get("name") != "kling-ling-cage-apocalyptic-sci-fi" or fields.get("version") != "2.1.0":
-        raise ValueError("发布包身份必须为 kling-ling-cage-apocalyptic-sci-fi/2.1.0。")
+    if fields.get("name") != "kling-post-apocalyptic-anime" or fields.get("version") != "2.1.1":
+        raise ValueError("发布包身份必须为 kling-post-apocalyptic-anime/2.1.1。")
     return fields["name"] + "/" + fields["version"]
 
 

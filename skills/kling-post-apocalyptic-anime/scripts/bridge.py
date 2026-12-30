@@ -28,7 +28,7 @@ def matching_receipt(state):
     Local JSON can be fabricated. Only a separately authorized original /tasks request can
     establish server truth; this offline bridge never sends that request implicitly.
     """
-    if state.get('skill_name') != 'kling-ling-cage-apocalyptic-sci-fi': raise ValueError('非本技能原单。')
+    if state.get('skill_name') != 'kling-post-apocalyptic-anime': raise ValueError('非本技能原单。')
     if state.get('status') != 'succeeded':
         raise ValueError('绑定只接受原成功终态。')
     task_id = preflight.identifier(state.get('task_id'))
@@ -105,7 +105,7 @@ def bind(project_path, handoff_path, shot_id, state_path, output):
     destination = jobs.checked_path(output)
     if destination.exists() or destination.is_symlink() or destination in (Path(project_path).resolve(), Path(handoff_path).resolve(), Path(state_path).resolve(), file.resolve()):
         raise ValueError('绑定sidecar须为新文件，不覆盖项目/交接/state/素材。')
-    binding = {'schema': 'kling-ling-cage-apocalyptic-sci-fi-execution-binding/1', 'project_id': plan['project_id'],
+    binding = {'schema': 'kling-post-apocalyptic-anime-execution-binding/1', 'project_id': plan['project_id'],
                'project_version': plan['version'], 'shot_id': shot_id, 'shot_version': shot['version'],
                'project': str(Path(project_path).resolve()), 'project_sha256': preflight.sha(project_path),
                'handoff': str(Path(handoff_path).resolve()), 'handoff_sha256': preflight.sha(handoff_path),
@@ -123,7 +123,7 @@ def bind(project_path, handoff_path, shot_id, state_path, output):
 
 def verify(filename):
     binding = read(filename)
-    if binding.get('schema') != 'kling-ling-cage-apocalyptic-sci-fi-execution-binding/1':
+    if binding.get('schema') != 'kling-post-apocalyptic-anime-execution-binding/1':
         raise ValueError('不是本包显式绑定记录。')
     for key in ('project', 'handoff', 'state', 'file'):
         path = Path(binding[key])

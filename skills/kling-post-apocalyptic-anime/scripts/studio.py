@@ -1,4 +1,4 @@
-# Modified 2026-12-29: kling-ling-cage-apocalyptic-sci-fi B-end current Kling 4.5 flat API; no legacy video/remix or account auto-probes.
+# Modified 2026-12-29: kling-post-apocalyptic-anime B-end current Kling 4.5 flat API; no legacy video/remix or account auto-probes.
 """Explicit image/text-video/animate/reference-video; previews are offline and submission is once-only."""
 import argparse
 import json

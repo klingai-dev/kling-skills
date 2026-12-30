@@ -1,6 +1,6 @@
-# B端 API 契约 · 2.1.0 · 2026-12-29
+# B端 API 契约 · 2.1.1 · 2026-12-29
 
-本包唯一身份为 `kling-ling-cage-apocalyptic-sci-fi`；视频使用 **Kling 4.5 Preview 当前 flat 端点**，图片独立使用 **Image4.0**。不是替换旧模型名后继续发送旧结构。执行层没有视频remix、omni、自动切模型或跨区重提入口。
+本包唯一身份为 `kling-post-apocalyptic-anime`；视频使用 **Kling 4.5 Preview 当前 flat 端点**，图片独立使用 **Image4.0**。不是替换旧模型名后继续发送旧结构。执行层没有视频remix、omni、自动切模型或跨区重提入口。
 
 ## 核对依据
 

@@ -1,4 +1,4 @@
-# Modified 2026-12-29: kling-ling-cage-apocalyptic-sci-fi independent TTS; raw synchronous receipt, never re-POST.
+# Modified 2026-12-29: kling-post-apocalyptic-anime independent TTS; raw synchronous receipt, never re-POST.
 """可选可灵 TTS：一次单独确认、一次 POST；同步音频回执本地恢复，不自动重提。"""
 import argparse
 import json

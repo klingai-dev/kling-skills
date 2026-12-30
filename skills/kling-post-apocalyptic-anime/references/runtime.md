@@ -1,4 +1,4 @@
-# B 端运行说明 · kling-ling-cage-apocalyptic-sci-fi/2.1.0
+# B 端运行说明 · kling-post-apocalyptic-anime/2.1.1
 
 ## 1. 依赖和程序
 

@@ -1,10 +1,10 @@
-# 绑定与来源归因 · 2.1.0
+# 绑定与来源归因 · 2.1.1
 
 ## 唯一包身份
 
-SKILL.md的name/slug、data.json的name/slug/user_agent_name/skillId全部为`kling-ling-cage-apocalyptic-sci-fi`，version/skillVersion为`2.1.0`，displayName为“可灵AI末日科幻漫剧制作｜小说转3D废土动画与分集续拍”，channel为 **github**。
+SKILL.md的name/slug、data.json的name/slug/user_agent_name/skillId全部为`kling-post-apocalyptic-anime`，version/skillVersion为`2.1.1`，displayName为“可灵AI末日科幻漫剧制作｜小说转3D废土动画与分集续拍”，channel为 **github**。
 
-Python生成与Node绑定基础User-Agent均为`kling-ling-cage-apocalyptic-sci-fi/2.1.0`，必要身份不变；默认可选后缀`host=固定枚举; channel=github`，未知宿主明确unknown，不发送环境变量原值或本地路径。Python/Node从实际发布元数据读取身份；SKILL身份与版本错误会阻断。
+Python生成与Node绑定基础User-Agent均为`kling-post-apocalyptic-anime/2.1.1`，必要身份不变；默认可选后缀`host=固定枚举; channel=github`，未知宿主明确unknown，不发送环境变量原值或本地路径。Python/Node从实际发布元数据读取身份；SKILL身份与版本错误会阻断。
 
 ## 沿用官方PKCE，不自建上报
 
@@ -24,3 +24,7 @@ clientInstanceId/platform/hostname是官方设备授权机制字段；凭据在�
 
 --dry-run无credential snapshot、账号查询、绑定、事件、设备身份或网络请求，也不写review文件。普通本地预览只读取本机已有凭据和区域用于请求级指纹，不联网、不自动绑定。auth/bind只有用户分别明确要求才可执行，绑定成功后旧未绑定review必须重建。绑定不替代生成费用确认。
 
+
+## 版本交接
+
+新订单与本地绑定事件使用本包身份。历史任务保留最初的来源、渠道、账号和任务号，只在原包中查单。统计按版本和渠道区分，禁止把旧记录当成新增绑定或支付。

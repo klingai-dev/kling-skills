@@ -18,3 +18,5 @@ See LICENSE.txt for the Apache License, Version 2.0.
 2026-12-29: v2.0.0 adapts the Kling B-end studio, authorization, source reporting, shot handoff and local assembly components. New original examples and genre-specific workflows. No endorsement or third-party media rights are implied.
 
 2026-12-29: v2.1.0 adds end-user guides, contextual onboarding, follow-up examples and release identity updates.
+
+2026-12-31: v2.1.1 adopts kling-post-apocalyptic-anime for distribution, task records and source attribution.

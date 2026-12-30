@@ -1,4 +1,4 @@
-// Modified 2026-12-29: kling-ling-cage-apocalyptic-sci-fi identity from SKILL/data.json, explicit unknown host.
+// Modified 2026-12-29: kling-post-apocalyptic-anime identity from SKILL/data.json, explicit unknown host.
 // Shared device identity and credential format from kling-effects-video 2.0.1.
 import { randomUUID } from 'node:crypto';
 import {
@@ -140,12 +140,12 @@ function releaseField(name) {
 }
 export function getSkillVersion() {
   const version = releaseField('version');
-  if (version !== '2.1.0') throw new Error('Unexpected kling-ling-cage-apocalyptic-sci-fi release version');
+  if (version !== '2.1.1') throw new Error('Unexpected kling-post-apocalyptic-anime release version');
   return version;
 }
 
 export const SKILL_USER_AGENT_NAME = releaseField('name');
-if (SKILL_USER_AGENT_NAME !== 'kling-ling-cage-apocalyptic-sci-fi') throw new Error('Unexpected kling-ling-cage-apocalyptic-sci-fi identity');
+if (SKILL_USER_AGENT_NAME !== 'kling-post-apocalyptic-anime') throw new Error('Unexpected kling-post-apocalyptic-anime identity');
 
 function detectHostFromPath(rawPath) {
   const normalized = `/${String(rawPath || '').replace(/\\/g, '/').toLowerCase()}/`;
