@@ -1,0 +1,61 @@
+{
+  "project": "LastTrain",
+  "skill": "kling-storyboard-action-previs",
+  "ratio": "16:9",
+  "look": "雨后蓝调站台，黄围巾旅客，深绿手箱，车门在画面右边",
+  "total": 8,
+  "shots": [
+    {
+      "id": "A01",
+      "revision": 1,
+      "seconds": 8,
+      "body": "A从左向右运动，手箱始终在右手。",
+      "in": "旅客立在钟下，手箱在右手",
+      "out": "跨入右侧车门，箱子在身后",
+      "source": "design",
+      "cast": [
+        "A"
+      ],
+      "refs": [
+        {
+          "id": "A",
+          "kind": "three_view",
+          "path": "A.png",
+          "role": "仅固定旅客的脸、身形与黄围巾"
+        }
+      ],
+      "beats": [
+        {
+          "n": 1,
+          "end": 1,
+          "action": "A屈膝，右手提箱",
+          "camera": "WS STATIC"
+        },
+        {
+          "n": 2,
+          "end": 3,
+          "action": "上身前倾向右加速",
+          "camera": "MS TRACK"
+        },
+        {
+          "n": 3,
+          "end": 5,
+          "action": "缩短步幅，右脚落在黄线前",
+          "camera": "MS TRACK"
+        },
+        {
+          "n": 4,
+          "end": 6.5,
+          "action": "左脚迈过门槛，箱子拖后",
+          "camera": "MS PAN-R"
+        },
+        {
+          "n": 5,
+          "end": 8,
+          "action": "后脚离地再落下，箱子入门",
+          "camera": "MS HOLD"
+        }
+      ]
+    }
+  ]
+}

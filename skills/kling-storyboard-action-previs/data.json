@@ -1,0 +1,11 @@
+{
+  "name": "kling-storyboard-action-previs",
+  "slug": "kling-storyboard-action-previs",
+  "user_agent_name": "kling-storyboard-action-previs",
+  "skillId": "kling-storyboard-action-previs",
+  "displayName": "可灵AI动作分镜｜火柴人走位与动态预演",
+  "version": "2.1.0",
+  "skillVersion": "2.1.0",
+  "channel": "github",
+  "displayNameEn": "Kling Action Previs"
+}

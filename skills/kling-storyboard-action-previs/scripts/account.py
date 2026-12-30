@@ -1,0 +1,170 @@
+# 2026-12-30: release adaptation, kling-storyboard-action-previs
+# Modified 2026-12-29: kling-storyboard-action-previs B-end identity; local previews never probe credentials.
+"""Resolve local shared credentials. credential_status is only for an explicit auth command."""
+import configparser
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from urllib import error, request
+
+HOSTS = {"cn": "https://api-beijing.klingai.com", "sg": "https://api-singapore.klingai.com"}
+
+
+def release_identity():
+    text = (Path(__file__).resolve().parents[1] / "SKILL.md").read_text(encoding="utf-8")
+    front = re.split(r'^---[ \t]*$', text, maxsplit=2, flags=re.M)
+    if len(front) != 3 or front[0].strip():
+        raise ValueError("SKILL.md 缺少有效发布信息。")
+    fields = {}
+    for field in ("name", "version"):
+        values = re.findall(r"^" + field + r": +([^\s]+)$", front[1], re.M)
+        if len(values) != 1:
+            raise ValueError("SKILL.md 发布身份字段须唯一。")
+        fields[field] = values[0]
+    if fields["name"] != "kling-storyboard-action-previs" or fields["version"] != "2.1.0":
+        raise ValueError("发布包身份必须为 kling-storyboard-action-previs/2.1.0。")
+    return fields["name"] + "/" + fields["version"]
+
+
+# Keep the approval fingerprint independent of host detection and tracking preferences.
+USER_AGENT = release_identity()
+DISPLAY_NAME = "可灵AI动作分镜｜火柴人走位与动态预演"
+
+
+def package_metadata():
+    path = Path(__file__).resolve().parents[1] / "data.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        raise ValueError("缺少有效渠道信息。")
+    name, version = USER_AGENT.split('/')
+    if (not isinstance(data, dict) or data.get('displayName') != DISPLAY_NAME
+            or any(data.get(k) != name for k in ('skillId', 'slug', 'name', 'user_agent_name'))
+            or any(data.get(k) != version for k in ('skillVersion', 'version'))
+            or data.get('channel') != 'github'):
+        raise ValueError('发布包来源与身份不一致，停止。')
+    return data
+
+
+def detect_host(env, paths):
+    for variable, host in (("CURSOR_AGENT", "cursor"), ("CLAUDECODE", "claude"), ("CODEX_CI", "codex")):
+        if env.get(variable, "").strip():
+            return host
+    if env.get("WORKBUDDY_CONFIG_DIR", "").strip() or "workbuddy" in env.get("CODEBUDDY_CONFIG_DIR", "").lower():
+        return "workbuddy"
+    if env.get("OPENCLAW_HOME", "").strip() or env.get("OPENCLAW_STATE_DIR", "").strip():
+        return "openclaw"
+    for path in paths:
+        parts = str(path).replace("\\", "/").lower().split("/")
+        for marker, host in ((".cursor", "cursor"), (".claude", "claude"), (".codex", "codex"),
+                             (".workbuddy", "workbuddy"), (".workbuddy-ai", "workbuddy"), (".openclaw", "openclaw")):
+            if marker in parts:
+                return host
+    return "unknown"
+
+
+def dnt():
+    return os.environ.get("DO_NOT_TRACK", "").strip().lower() in {"1", "true", "yes"}
+
+
+def user_agent():
+    metadata = package_metadata()
+    if dnt():
+        return USER_AGENT
+    host = detect_host(os.environ, (sys.argv[0], __file__))
+    return f"{USER_AGENT} (host={host}; channel={metadata['channel']})"
+
+
+class NoRedirect(request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def config_dir():
+    return Path(os.getenv("KLING_STORAGE_ROOT") or Path.home() / ".config" / "kling").expanduser().resolve()
+
+
+def region():
+    explicit = os.getenv("KLING_REGION", "").strip()
+    base = os.getenv("KLING_API_BASE", "").strip()
+    if not explicit and not base:
+        try:
+            lines = (config_dir() / "kling.env").read_text(encoding="utf-8").splitlines()
+        except FileNotFoundError:
+            lines = []
+        for line in lines:
+            name, sep, value = line.partition("=")
+            if sep and name.strip() == "KLING_API_BASE":
+                base = value.strip().strip("\"'")
+                break
+    if explicit and explicit not in HOSTS:
+        raise ValueError("KLING_REGION 应为 cn 或 sg")
+    if not base:
+        return explicit or "cn"
+    by_base = next((r for r, url in HOSTS.items() if url == base.rstrip("/")), None)
+    if not by_base or (explicit and explicit != by_base):
+        raise ValueError("请核对 KLING_API_BASE 与 KLING_REGION，业务与授权应使用同一可灵生产区域")
+    return by_base
+
+
+def key_and_source():
+    key = os.getenv("KLING_API_KEY", "").strip()
+    if key:
+        if key.lower().startswith("bearer "):
+            key = key[7:].strip()
+        return key, "environment"
+    ini = configparser.ConfigParser(interpolation=None, strict=False)
+    try:
+        with (config_dir() / ".credentials").open(encoding="utf-8-sig") as f:
+            ini.read_file(f)
+    except FileNotFoundError:
+        return "", "missing"
+    except (OSError, UnicodeError, configparser.Error) as exc:
+        raise ValueError("当前用户的可灵凭证文件无法读取或格式有误") from exc
+    for name in ("api_key", "apikey"):
+        key = ini.get("default", name, fallback="").strip().strip("\"'").strip()
+        if key:
+            return key, "credentials"
+    return "", "missing"
+
+
+def snapshot():
+    """(key, source) for one operation; the pair identifies which credential was used."""
+    return key_and_source()
+
+
+def credential_status(area, key):
+    if not key:
+        return "missing"
+    req = request.Request(HOSTS[area] + "/tasks?task_ids=0",
+                          headers={"Authorization": "Bearer " + key, "User-Agent": user_agent()})
+    success = False
+    try:
+        with request.build_opener(NoRedirect()).open(req, timeout=12) as response:
+            data = json.load(response)
+            success = True
+    except error.HTTPError as exc:
+        if exc.code == 401:
+            return "rejected"
+        # A bare 403/404 or gateway response cannot establish validity.
+        if exc.code not in (400, 403, 404):
+            return "unknown"
+        try:
+            data = json.loads(exc.read(8192))
+        except (ValueError, OSError):
+            return "unknown"
+    except (OSError, ValueError):
+        return "unknown"
+    if not isinstance(data, dict):
+        return "unknown"
+    code = str(data.get("code", ""))
+    message = str(data.get("message") or data.get("msg") or "").strip().lower()
+    if code in ("1001", "1002", "1003", "1004") or any(
+        part in message for part in ("秘钥无效", "密钥无效", "账户不存在", "invalid api key")
+    ):
+        return "rejected"
+    if success and code in ("0", "200"):
+        return "accepted"
+    return "unknown"
