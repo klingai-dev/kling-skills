@@ -1,0 +1,11 @@
+{
+  "name": "kling-storyboard-sketch-previs",
+  "slug": "kling-storyboard-sketch-previs",
+  "user_agent_name": "kling-storyboard-sketch-previs",
+  "skillId": "kling-storyboard-sketch-previs",
+  "displayName": "可灵AI九宫格分镜图｜导演草图与运镜标注",
+  "version": "2.0.0",
+  "skillVersion": "2.0.0",
+  "channel": "github",
+  "displayNameEn": "Kling Storyboard Sketch Studio"
+}

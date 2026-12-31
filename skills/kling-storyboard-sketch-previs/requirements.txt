@@ -1,0 +1,6 @@
+# SVG layout uses the standard library. Viewing requires a local CJK font.
+# Optional local decoders, installed separately by the operator; scripts never install them.
+# Python 3.9+ standard library is sufficient with preinstalled FFmpeg.
+# Node.js 18+ is only needed for explicit official account binding.
+Pillow>=10.4.0,<13
+imageio-ffmpeg>=0.5.1,<0.7
